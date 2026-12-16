@@ -97,7 +97,7 @@ SENTENCE_GAP = 0.28
 
 def sentences(text: str) -> list[str]:
     import re
-    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    return [s for s in re.split(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+", text.strip()) if s]
 
 
 def narrate_scene(text: str, spoken: str, cache_dir: Path, out: Path, engine: str, voice: str,

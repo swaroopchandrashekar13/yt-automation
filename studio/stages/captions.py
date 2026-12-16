@@ -10,7 +10,7 @@ MAX_WORDS = 9
 
 def chunks(text: str) -> list[str]:
     out = []
-    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
+    for sentence in re.split(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+", text.strip()):
         words = sentence.split()
         while words:
             n = len(words)

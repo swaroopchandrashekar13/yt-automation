@@ -1,0 +1,106 @@
+# Pilot 2 for The Unseen Years. The famous "madness of people" line is shown
+# as unsourced, not as a quote, because no source from Newton's lifetime has
+# been found for it.
+id: newton-south-sea
+channel: the-unseen-years
+title: "What really happened to Isaac Newton's money in the South Sea Bubble"
+summary: >
+  Isaac Newton is said to have lost a fortune in the South Sea Bubble of
+  1720. The records tell a more careful story: he sold early, made a profit,
+  then went back in near the top.
+ai_disclosure: true
+tags: [isaac newton, south sea bubble, 1720, stock market, history, investing]
+sources:
+  - id: ox-mint
+    title: "Newton and the South Sea Bubble, Newton and the Mint, University of Oxford"
+    url: https://newtonandthemint.history.ox.ac.uk/global-financial-world/newton-and-the-south-sea-bubble
+    accessed: 2026-12-16
+  - id: odlyzko-pt
+    title: "Isaac Newton and the perils of the financial South Sea, Andrew Odlyzko, Physics Today"
+    url: https://physicstoday.aip.org/features/isaac-newton-and-the-perils-of-the-financial-south-sea
+    accessed: 2026-12-16
+  - id: odlyzko-paper
+    title: "Isaac Newton and the perils of the financial South Sea, Andrew Odlyzko, revised 5 March 2020"
+    url: https://www-users.cse.umn.edu/~odlyzko/doc/mania13c.pdf
+    accessed: 2026-12-16
+scenes:
+  - kind: title
+    title: "£20,000?"
+    subtitle: "Isaac Newton and the South Sea Bubble"
+    narration: "There is a famous story that Isaac Newton lost a fortune in a stock market bubble. Part of it is true. Part of it may not be. Here is what the records show."
+    fact: true
+    sources: [ox-mint, odlyzko-pt]
+  - kind: chapter
+    label: "Part one"
+    title: "The company"
+    narration: "Start with the company."
+  - kind: date
+    value: "1711"
+    label: "The South Sea Company is formed"
+    narration: "The South Sea Company was formed in 1711. In return for buying eleven million pounds of British government debt, it was given a monopoly on shipping enslaved Africans to Spanish America."
+    fact: true
+    sources: [ox-mint]
+  - kind: text
+    text: "Newton was not watching from a distance."
+    narration: "Newton was not watching from a distance. By 1713 he held South Sea stock. And as Master of the Royal Mint, he would later have to manage silver the company sent to the Mint."
+    fact: true
+    sources: [ox-mint]
+  - kind: chapter
+    label: "Part two"
+    title: "1720"
+    narration: "Then came 1720."
+  - kind: stat
+    value: "£1,050"
+    label: "the share price at its peak"
+    narration: "That year the share price soared. At its peak it reportedly reached about 1,050 pounds."
+    fact: true
+    sources: [ox-mint]
+  - kind: date
+    value: "April 1720"
+    label: "Newton sells"
+    narration: "Early in the rise, Newton sold. The researcher Andrew Odlyzko, who studied Newton's records, concludes that he sold almost his entire stake within about a week in April 1720, and made a profit of roughly 20,000 pounds."
+    fact: true
+    sources: [odlyzko-pt, odlyzko-paper]
+  - kind: text
+    text: "Then he went back in."
+    narration: "But the price kept climbing. In mid-June, he went back in. By September, essentially his whole fortune was in South Sea stock, much of it bought at very high prices."
+    fact: true
+    sources: [odlyzko-pt, odlyzko-paper]
+  - kind: stat
+    value: "£190"
+    label: "late summer 1720"
+    narration: "Then it fell. By late summer the shares were around 190 pounds. By December, about 124."
+    fact: true
+    sources: [ox-mint]
+  - kind: chapter
+    label: "Part three"
+    title: "The cost"
+    narration: "So what did it cost him?"
+  - kind: text
+    text: "About £30,000 before. About £20,000 after."
+    narration: "Odlyzko estimates that Newton was worth a little over 30,000 pounds before the bubble, and about 20,000 by the middle of 1721. He gave back his early profit, and lost more."
+    fact: true
+    sources: [odlyzko-pt]
+  - kind: text
+    text: "The famous £20,000 depends on how you count."
+    narration: "And the famous figure of 20,000 pounds? That is about twice his net loss. Losses can be counted in more than one way, and Odlyzko calls the figure plausible. Oxford's historians say the evidence is inconclusive."
+    fact: true
+    sources: [odlyzko-paper, ox-mint]
+  - kind: quote
+    text: "I lost very much by the South Sea company which makes my pockets empty"
+    attribution: "Isaac Newton, letter, 1724"
+    narration: "Newton did write about it, in a letter in 1724. I lost very much by the South Sea company, which makes my pockets empty. That part was an exaggeration. He was still a wealthy man."
+    fact: true
+    sources: [odlyzko-pt]
+  - kind: text
+    text: "And “the madness of people”?"
+    narration: "And the line everyone quotes, that he could calculate the motions of the heavenly bodies, but not the madness of people? The historians we read describe it only as something he supposedly said. We could not find a source for it from his lifetime."
+    fact: true
+    sources: [ox-mint, odlyzko-paper]
+  - kind: text
+    text: "He saw it early. Going back in cost him."
+    narration: "The real story is less tidy than the legend. Newton saw the danger early, and sold. What cost him was going back in."
+    fact: true
+    sources: [odlyzko-pt]
+  - kind: end
+    narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

@@ -87,3 +87,9 @@ def test_demo_story_passes_checks():
     from studio.story import load_story
     s = load_story(ROOT / "projects" / "dyson-trailer" / "story.yaml")
     assert errors(s) == []
+
+
+def test_initials_do_not_split_sentences():
+    from studio.stages.voice import sentences
+    parts = sentences("Among them were N. R. Narayana Murthy and Nandan Nilekani. Then he spoke.")
+    assert parts == ["Among them were N. R. Narayana Murthy and Nandan Nilekani.", "Then he spoke."]

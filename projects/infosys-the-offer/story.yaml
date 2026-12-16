@@ -1,0 +1,121 @@
+# Pilot 3 for The Unseen Years. The 1990 meeting is told from Narayana
+# Murthy's own account in a 2007 speech, and is attributed to him on screen.
+id: infosys-the-offer
+channel: the-unseen-years
+title: "The $1 million offer Infosys almost took"
+summary: >
+  In 1990, the founders of a small Indian software company met to decide
+  whether to sell it for one million dollars. This is the story of the years
+  before that meeting, and what happened after it.
+ai_disclosure: true
+tags: [infosys, narayana murthy, sudha murty, startup, india, business history]
+sources:
+  - id: wiki-infosys
+    title: "Infosys, Wikipedia (founding and listing history, with its cited sources)"
+    url: https://en.wikipedia.org/wiki/Infosys
+    accessed: 2026-12-16
+  - id: cw-2006
+    title: "Infosys at 25 faces new challenges, John Ribeiro, Computerworld, 1 August 2006"
+    url: https://www.computerworld.com/article/1647067/infosys-at-25-faces-new-challenges.html
+    accessed: 2026-12-16
+  - id: bs-sudha
+    title: "Took risk when I gave Narayana Rs 10,000 to start Infosys: Sudha Murty, PTI via Business Standard, 15 March 2024"
+    url: https://www.business-standard.com/india-news/took-risk-when-i-gave-narayana-rs-10-000-to-start-infosys-sudha-murty-124031500782_1.html
+    accessed: 2026-12-16
+  - id: murthy-nyu
+    title: "Narayana Murthy's speech at NYU, part 3 (transcript), sramanamitra.com, 6 July 2007"
+    url: https://sramanamitra.com/2007/07/06/narayan-murthys-speech-at-nyu-part-3/
+    accessed: 2026-12-16
+  - id: wiki-murthy
+    title: "N. R. Narayana Murthy, Wikipedia"
+    url: https://en.wikipedia.org/wiki/N._R._Narayana_Murthy
+    accessed: 2026-12-16
+scenes:
+  - kind: title
+    title: "$1 million"
+    subtitle: "The offer Infosys almost took"
+    narration: "In 1990, the founders of a small Indian software company sat down to decide whether to sell it for one million dollars. This is the story of the years before that meeting, and why they did not sell."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: chapter
+    label: "Part one"
+    title: "1981"
+    narration: "It starts in 1981."
+  - kind: date
+    value: "1981"
+    label: "Seven engineers start Infosys"
+    narration: "That year, seven engineers started a software company called Infosys. Among them were N. R. Narayana Murthy and Nandan Nilekani."
+    fact: true
+    sources: [wiki-infosys, cw-2006]
+  - kind: stat
+    value: "Rs 10,000"
+    label: "from Sudha Murty's savings"
+    narration: "Much of the money to start came from Murthy's wife, Sudha Murty. She had 10,250 rupees in savings. She kept 250, and gave him the rest."
+    fact: true
+    sources: [bs-sudha]
+  - kind: quote
+    text: "I took a risk."
+    attribution: "Sudha Murty, 2024"
+    narration: "Years later she said simply: I took a risk. His earlier venture had failed."
+    fact: true
+    sources: [bs-sudha, wiki-murthy]
+  - kind: text
+    text: "“Nine years of toil”"
+    narration: "What followed was, in Murthy's words, nine years of toil in the then business-unfriendly India. He has said they paid their way partly with advances collected from customers."
+    fact: true
+    sources: [murthy-nyu, cw-2006]
+  - kind: chapter
+    label: "Part two"
+    title: "The offer"
+    narration: "Then, in 1990, came the offer."
+  - kind: date
+    value: "1990"
+    label: "A chilly Saturday morning"
+    narration: "On a chilly Saturday morning in the winter of 1990, five of the seven founders met in their small office in a leafy Bangalore suburb. The question was whether to sell Infosys for one million dollars."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: text
+    text: "Four hours of talk."
+    narration: "By Murthy's account, he let his younger colleagues talk about their plans for about four hours. Then he spoke."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: quote
+    text: "If they were all bent upon selling the company, I said, I would buy out all my colleagues."
+    attribution: "N. R. Narayana Murthy, 2007"
+    narration: "In his words: if they were all bent upon selling the company, I said, I would buy out all my colleagues."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: text
+    text: "A stunned silence."
+    narration: "He remembers a stunned silence in the room. After about an hour of argument, the others changed their minds. Infosys was not sold."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: chapter
+    label: "Part three"
+    title: "After"
+    narration: "What came after is the part most people know."
+  - kind: date
+    value: "1993"
+    label: "Infosys goes public"
+    narration: "In 1993, Infosys went public."
+    fact: true
+    sources: [cw-2006, wiki-infosys]
+  - kind: date
+    value: "1999"
+    label: "First Indian company on Nasdaq"
+    narration: "In 1999, it became the first Indian company to list on Nasdaq."
+    fact: true
+    sources: [cw-2006, wiki-infosys]
+  - kind: stat
+    value: "$2.15 billion"
+    label: "revenue, year to March 2006"
+    narration: "And in the year to March 2006, its revenue was 2.15 billion dollars."
+    fact: true
+    sources: [cw-2006]
+  - kind: text
+    text: "The years before the headline."
+    narration: "The headline is the billion-dollar company. The unseen years are the nine before that meeting, and one Saturday morning when it nearly ended."
+    fact: true
+    sources: [murthy-nyu]
+  - kind: end
+    narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

@@ -41,7 +41,7 @@ def build(story: Story, channel: Channel, starts: list[float], total: float, iss
         "channel": channel.slug,
         "title": story.title[:100],
         "description": "\n".join(l for l in lines if l is not None).strip(),
-        "tags": [],
+        "tags": list(story.tags),
         "made_for_kids": False,
         "altered_or_synthetic_disclosure": story.ai_disclosure,
         "voice_engine": voice_engine,

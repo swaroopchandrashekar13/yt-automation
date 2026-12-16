@@ -24,7 +24,7 @@ scenes:
   - kind: date
     value: "1978"
     label: "The idea"
-    narration: "In 1978, James Dyson was frustrated. The bag in his new vacuum cleaner kept clogging with dust and dirt."
+    narration: "In 1978, powder paint from spraying his Ballbarrow frames kept clogging the filter."
     fact: true
     sources: [dyson-jd]
   - kind: text

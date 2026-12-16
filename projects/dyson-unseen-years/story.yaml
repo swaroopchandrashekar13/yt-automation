@@ -1,0 +1,121 @@
+# Pilot 1 for The Unseen Years. Every factual scene names its sources.
+# Direct quotes are short and attributed. dyson.com asks that its text not be
+# reproduced without permission, so narration paraphrases it.
+id: dyson-unseen-years
+channel: the-unseen-years
+title: "5,127 prototypes: the years before the first Dyson"
+summary: >
+  Before the DC01, James Dyson spent years building prototypes that did not
+  work. This is the story of those years, from a clogged paint filter in 1978
+  to his first vacuum cleaner in 1993.
+ai_disclosure: true
+tags: [james dyson, dyson, inventor, failure, persistence, business history]
+sources:
+  - id: dyson-jd
+    title: "James Dyson (dyson.com)"
+    url: https://www.dyson.com/james-dyson
+    accessed: 2026-12-16
+  - id: fc-2007
+    title: "Failure Doesn't Suck, Chuck Salter, Fast Company, 1 May 2007"
+    url: https://www.fastcompany.com/59549/failure-doesnt-suck
+    accessed: 2026-12-16
+  - id: sm-gforce
+    title: "G-Force cyclonic vacuum cleaner, Science Museum Group collection"
+    url: https://collection.sciencemuseumgroup.org.uk/objects/co49526
+    accessed: 2026-12-16
+scenes:
+  - kind: title
+    title: "5,127"
+    subtitle: "The years before the first Dyson"
+    narration: "Before the vacuum cleaner that made his name, James Dyson built 5,127 prototypes. By his own count, 5,126 of them failed. This is the story of the years nobody saw."
+    fact: true
+    sources: [dyson-jd]
+  - kind: chapter
+    label: "Part one"
+    title: "Going it alone"
+    narration: "To understand those years, start earlier."
+  - kind: text
+    text: "He lost his father at nine."
+    narration: "James Dyson grew up in rural Norfolk, in the east of England. He lost his father to cancer when he was nine."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "Art school, then a boat called the Sea Truck."
+    narration: "He went to art school, then to the Royal College of Art in London. There, the engineer Jeremy Fry asked him to help design a boat called the Sea Truck, and became his mentor."
+    fact: true
+    sources: [dyson-jd]
+  - kind: date
+    value: "1974"
+    label: "He goes it alone"
+    narration: "In 1974, Dyson went it alone, with a wheelbarrow he called the Ballbarrow."
+    fact: true
+    sources: [dyson-jd]
+  - kind: chapter
+    label: "Part two"
+    title: "A clogged filter"
+    narration: "The idea that changed his life started as a small, annoying problem."
+  - kind: date
+    value: "1978"
+    label: "A problem in the paint shop"
+    narration: "In 1978, the Ballbarrow frames were being sprayed with powder paint, and the excess powder kept clogging the filter. It was wasteful, so Dyson looked for a better way."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "A cyclone at a timber mill."
+    narration: "He remembered an expensive industrial cyclone he had seen at a local timber mill. So he built his own, 25 feet tall."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "Then he looked at his vacuum cleaner."
+    narration: "Then he turned to the vacuum cleaner at home. He made a rough cyclone out of cardboard, and fitted it to his upright vacuum in place of the bag."
+    fact: true
+    sources: [dyson-jd]
+  - kind: chapter
+    label: "Part three"
+    title: "5,127 attempts"
+    narration: "What came next took years."
+  - kind: stat
+    value: "5,127"
+    label: "prototypes before production"
+    narration: "Build, test, fail, start again. Dyson's own website puts it at four years and 5,127 prototypes before the first cyclonic vacuum was ready for production."
+    fact: true
+    sources: [dyson-jd]
+  - kind: quote
+    text: "I made 5,127 prototypes of my vacuum before I got it right."
+    attribution: "James Dyson, Fast Company, 2007"
+    narration: "He later told Fast Company: I made 5,127 prototypes of my vacuum before I got it right. And he said he learned from each one."
+    fact: true
+    sources: [fc-2007]
+  - kind: text
+    text: "Every major manufacturer said no."
+    narration: "The design worked. But when he offered it to the big vacuum makers, every major manufacturer turned it down."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "The G-Force, made in Japan."
+    narration: "The cyclone did reach shops, a long way from home. In Japan, a version called the G-Force was made by a company named Apex. Britain's Science Museum, which holds one, dates it to between 1985 and 1990."
+    fact: true
+    sources: [sm-gforce]
+  - kind: chapter
+    label: "Part four"
+    title: "In business"
+    narration: "So, once again, he did it himself."
+  - kind: date
+    value: "1993"
+    label: "DC01 launches"
+    narration: "In 1993, his first mass-produced vacuum cleaner, the DC01, was launched. Dyson was in business."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "Fifteen years after a clogged filter."
+    narration: "It is easy to look at the DC01 and see an overnight success. It came fifteen years after a clogged filter in a paint shop."
+    fact: true
+    sources: [dyson-jd]
+  - kind: quote
+    text: "Enjoy failure and learn from it. You never learn from success."
+    attribution: "James Dyson"
+    narration: "His advice is on his own website. Enjoy failure and learn from it. You never learn from success."
+    fact: true
+    sources: [dyson-jd]
+  - kind: end
+    narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

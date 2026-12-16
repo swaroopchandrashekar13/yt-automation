@@ -41,6 +41,7 @@ class Story:
     title: str
     summary: str = ""
     ai_disclosure: bool = True
+    tags: list[str] = field(default_factory=list)
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
