@@ -53,6 +53,10 @@ class Story:
     summary: str = ""
     ai_disclosure: bool = True
     tags: list[str] = field(default_factory=list)
+    # Per-video YouTube answers that only the owner decides. Leave a key out (or null)
+    # and the upload leaves it unset, so YouTube Studio asks you before you publish.
+    #   made_for_kids: true | false     altered_content: true | false
+    youtube: dict = field(default_factory=dict)
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
@@ -98,13 +102,36 @@ def _known(cls, data: dict, where: str) -> dict:
     return data
 
 
+YOUTUBE_ANSWERS = ("made_for_kids", "altered_content")
+
+
+def check_youtube_answers(raw) -> dict:
+    """The youtube: block of a story. Only true, false or null (unanswered) are accepted."""
+    if raw in (None, ""):
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError("youtube: should be a set of fields such as made_for_kids: false")
+    extra = sorted(set(raw) - set(YOUTUBE_ANSWERS))
+    if extra:
+        raise ValueError(f"youtube: unknown field{'s' if len(extra) > 1 else ''} {', '.join(extra)} "
+                         f"(allowed: {', '.join(YOUTUBE_ANSWERS)})")
+    out = {}
+    for key, value in raw.items():
+        if value is not None and not isinstance(value, bool):
+            raise ValueError(f"youtube.{key} should be true, false or left out, not {value!r}")
+        if value is not None:
+            out[key] = value
+    return out
+
+
 def load_story(path: Path) -> Story:
-    data = yaml.safe_load(Path(path).read_text())
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("The story file should be a set of fields such as id, channel, title and scenes.")
     sources = [Source(**_known(Source, s, f"source {i}")) for i, s in enumerate(data.pop("sources", None) or [], 1)]
     scenes = [Scene(**_known(Scene, s, f"scene {i}")) for i, s in enumerate(data.pop("scenes", None) or [], 1)]
     data["tags"] = [str(t) for t in data.get("tags") or []]
+    data["youtube"] = check_youtube_answers(data.get("youtube"))
     _known(Story, data | {"sources": 0, "scenes": 0, "path": 0}, "story")
     for key in ("accessed",):
         for s in sources:
@@ -117,4 +144,4 @@ def save_story(story: Story) -> None:
 
     data = asdict(story)
     data.pop("path")
-    story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+    story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")

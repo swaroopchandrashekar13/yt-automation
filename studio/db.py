@@ -49,6 +49,32 @@ CREATE TABLE IF NOT EXISTS costs (
   at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS uploads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  format TEXT NOT NULL,           -- main | short
+  file_sha256 TEXT NOT NULL,
+  title TEXT,
+  status TEXT NOT NULL,           -- uploading | uploaded | failed
+  youtube_video_id TEXT,
+  youtube_channel_id TEXT,
+  privacy TEXT NOT NULL DEFAULT 'private',
+  thumbnail TEXT,                 -- set | failed: ... | skipped
+  captions TEXT,                  -- uploaded | failed: ... | skipped
+  attempts INTEGER NOT NULL DEFAULT 0,
+  error TEXT,
+  started_at TEXT NOT NULL,
+  finished_at TEXT
+);
+CREATE TABLE IF NOT EXISTS quota (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,              -- the Pacific-time day Google counts quota in
+  method TEXT NOT NULL,
+  units INTEGER NOT NULL,
+  project_id TEXT,
+  at TEXT NOT NULL
+);
 """
 
 

@@ -8,11 +8,41 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(os.environ.get("STUDIO_ROOT", Path(__file__).resolve().parent.parent))
+
+
+def _load_local_env(path: Path) -> None:
+    """studio.env (written by scripts/setup.ps1, never committed): KEY=VALUE lines such as
+    CREATOR_OS_HOME. A variable already set in the environment wins."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"'))
+
+
+_load_local_env(ROOT / "studio.env")
 CHANNELS_DIR = ROOT / "channels"
 PROJECTS_DIR = ROOT / "projects"
 OUTPUT_DIR = Path(os.environ.get("STUDIO_OUTPUT", ROOT / "output"))
 DB_PATH = Path(os.environ.get("STUDIO_DB", OUTPUT_DIR / "studio.db"))
 MODELS_DIR = Path(os.environ.get("STUDIO_MODELS", ROOT / "models"))
+# OAuth client file and one token per channel. Never committed (see .gitignore).
+SECRETS_DIR = Path(os.environ.get("STUDIO_SECRETS", ROOT / "secrets"))
+
+# Channels on the same Google account that this studio must never upload to or
+# change, whatever a profile or a token says. Compared without "@" and case.
+BLOCKED_HANDLES = ("@fatalflawsdocs",)
+
+
+def norm_handle(handle: str | None) -> str:
+    return str(handle or "").strip().lstrip("@").lower()
+
+
+def is_blocked(handle: str | None) -> bool:
+    return norm_handle(handle) in {norm_handle(h) for h in BLOCKED_HANDLES}
 
 # Publishing stays off until the owner turns it on in settings. Even then,
 # each video still needs its own approval.
@@ -25,6 +55,13 @@ DEFAULT_SETTINGS = {
     "burn_captions": True,
     "make_shorts": True,
     "music_enabled": True,
+    # After a render finishes, upload the video and its Short to the channel as
+    # Private (only for channels you've connected). Off until you turn it on.
+    "auto_upload_private": False,
+    # YouTube Data API daily limits for your Google Cloud project (reset at midnight
+    # Pacific time). Google's defaults: 10,000 units, and 100 videos.insert calls.
+    "quota_units_per_day": 10000,
+    "quota_uploads_per_day": 100,
 }
 
 MOTIFS = ("timeline", "ledger", "beam")
@@ -51,6 +88,8 @@ class Channel:
     music: dict = field(default_factory=dict)
     transition: str = "fade"
     shorts: dict = field(default_factory=lambda: {"enabled": True})
+    # Upload settings: category_id (27 = Education), default_language.
+    youtube: dict = field(default_factory=dict)
 
     def color(self, key: str) -> tuple[int, int, int]:
         return hex_rgb(self.palette[key])
@@ -101,13 +140,18 @@ def validate_channel(ch: Channel) -> list[str]:
         problems.append("music.volume should be between 0 and 0.5")
     if not str(ch.handle).startswith("@"):
         problems.append("handle should start with @")
+    if is_blocked(ch.handle):
+        problems.append(f"{ch.handle} is a channel this studio must never touch")
+    cat = (ch.youtube or {}).get("category_id", 27)
+    if not str(cat).isdigit():
+        problems.append("youtube.category_id should be a number, like 27 for Education")
     return problems
 
 
 def load_channels() -> dict[str, Channel]:
     channels = {}
     for path in sorted(CHANNELS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text())
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
         channels[data["slug"]] = Channel(**data)
     return channels
 

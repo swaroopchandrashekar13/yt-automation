@@ -109,6 +109,26 @@
     {% else %}<p class="progress-note">No sources yet.</p>{% endfor %}
   </div>
 
+  <div class="panel">
+    <h2>YouTube</h2>
+    {% if yt_state.connected %}
+      <p class="progress-note" style="margin-top:0">Uploads go to {{ yt_state.identity.title }} ({{ yt_state.identity.handle }}) as Private. You publish in YouTube Studio.</p>
+    {% elif yt_state.problem %}
+      <p class="notice bad">{{ yt_state.problem }}</p>
+    {% else %}
+      <p class="progress-note" style="margin-top:0">{{ channel.name }} isn't connected. Run <code>python -m studio connect {{ channel.slug }}</code>.</p>
+    {% endif %}
+    {% for u in uploads %}
+      <p style="margin:0 0 8px;font-size:14px"><b>{{ 'Video' if u.format == 'main' else 'Short' }}</b> · {{ u.status }}{% if u.youtube_video_id %} · <a href="https://studio.youtube.com/video/{{ u.youtube_video_id }}/edit" target="_blank" rel="noopener">{{ u.youtube_video_id }}</a>{% endif %}
+      <br><span class="progress-note">{{ u.privacy }} · {{ u.started_at[:16].replace('T',' ') }} UTC{% if u.thumbnail %} · thumbnail {{ u.thumbnail.split(':')[0] }}{% endif %}{% if u.captions %} · captions {{ u.captions.split(':')[0] }}{% endif %}{% if u.error %}<br>{{ u.error.split('\n')[0][:160] }}{% endif %}</span></p>
+    {% endfor %}
+    <p class="progress-note">Made for kids: {{ {True:'yes', False:'no'}.get(story.youtube.get('made_for_kids'), 'not answered, left for you in YouTube Studio') }}<br>
+      Altered or synthetic content: {{ {True:'yes', False:'no'}.get(story.youtube.get('altered_content'), 'not answered, left for you in YouTube Studio') }}</p>
+    {% if p.video_url and yt_state.connected and not p.busy %}
+      <button onclick="uploadPrivate('{{ p.id }}', this)" {{ 'disabled' if upload_busy }}>{{ 'Uploading…' if upload_busy else 'Upload as Private' }}</button>
+    {% endif %}
+  </div>
+
   {% if meta %}
   <div class="panel">
     <h2>Upload details</h2>

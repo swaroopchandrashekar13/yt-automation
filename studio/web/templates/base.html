@@ -9,6 +9,7 @@
     <nav class="nav">
       <a href="/" class="{{ 'on' if request.url.path == '/' and not active }}">Overview</a>
       <a href="/new" class="{{ 'on' if request.url.path == '/new' }}">New story</a>
+      <a href="/uploads" class="{{ 'on' if request.url.path == '/uploads' }}">Uploads</a>
       <a href="/settings" class="{{ 'on' if request.url.path == '/settings' }}">Settings</a>
       <div class="head">Channels</div>
       {% for slug, ch in channels.items() %}
@@ -17,7 +18,8 @@
     </nav>
     <div class="foot">
       Spend this month: ${{ '%.2f'|format(spend) }} of ${{ '%.2f'|format(settings.monthly_budget_usd) }}<br>
-      Publishing: {{ 'on, each video needs approval' if settings.publish_enabled else 'off' }}
+      Publishing: {{ 'on, each video needs approval' if settings.publish_enabled else 'off' }}<br>
+      Uploads: always Private{{ ', after each render' if settings.auto_upload_private }}
     </div>
   </aside>
   <main>{% block main %}{% endblock %}</main>

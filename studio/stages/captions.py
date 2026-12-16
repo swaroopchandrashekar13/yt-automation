@@ -50,7 +50,7 @@ def write_srt(all_cues, path: Path) -> None:
     lines = []
     for i, (a, b, text) in enumerate(all_cues, 1):
         lines += [str(i), f"{_ts(a, ',')} --> {_ts(b, ',')}", text, ""]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_ass(all_cues, path: Path, font_name: str, width: int, height: int, text_hex: str) -> None:
@@ -75,4 +75,4 @@ Style: Default,{font_name},{size},{colour},{colour},&H64000000,&H96000000,0,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = [f"Dialogue: 0,{_ts(a, '.')},{_ts(b, '.')},Default,,0,0,0,,{{\\fad(120,120)}}{t}" for a, b, t in all_cues]
-    path.write_text(head + "\n".join(events) + "\n")
+    path.write_text(head + "\n".join(events) + "\n", encoding="utf-8")

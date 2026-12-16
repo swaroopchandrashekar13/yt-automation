@@ -9,3 +9,9 @@ soundfile>=0.12
 kokoro-onnx>=0.4
 pytest>=8.0
 httpx>=0.27
+# YouTube upload stage (free; uses your own Google Cloud OAuth client)
+google-api-python-client>=2.100
+google-auth>=2.23
+google-auth-oauthlib>=1.1
+# time zones on Windows (quota resets at midnight Pacific)
+tzdata>=2024.1

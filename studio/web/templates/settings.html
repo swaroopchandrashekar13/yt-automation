@@ -12,6 +12,7 @@
   <h2 style="margin-top:22px">Every video</h2>
   <div class="switch"><input type="checkbox" name="make_shorts" id="ms" {{ 'checked' if settings.get('make_shorts', True) }}><label for="ms" style="margin:0">Also make a vertical Short from each story (scenes marked <code>short: true</code>, or the strongest ones).</label></div>
   <div class="switch"><input type="checkbox" name="music_enabled" id="me" {{ 'checked' if settings.get('music_enabled', True) }}><label for="me" style="margin:0">Add each channel's background music. The default is an original bed generated on this computer, so there is nothing to license.</label></div>
+  <div class="switch"><input type="checkbox" name="auto_upload_private" id="aup" {{ 'checked' if settings.get('auto_upload_private') }}><label for="aup" style="margin:0">After each render, upload the video and its Short to the channel as <b>Private</b> (connected channels only). Nothing is made public or scheduled; you publish in YouTube Studio.</label></div>
   <h2 style="margin-top:22px">Publishing</h2>
   <div class="switch"><input type="checkbox" name="publish_enabled" id="pe" {{ 'checked' if settings.publish_enabled }}><label for="pe" style="margin:0">Allow publishing to YouTube. Each video still needs your approval first.</label></div>
   <div class="switch"><input type="checkbox" name="confirm_publish" id="cp"><label for="cp" style="margin:0">I understand published videos are public on my channel.</label></div>

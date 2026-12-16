@@ -1,0 +1,117 @@
+{
+  // One VS Code window for both repos. Open this file with File > Open Workspace from File.
+  // The second folder assumes ai-creator-os is cloned next to this repo; change its path if not.
+  "folders": [
+    { "name": "studio (yt-automation)", "path": "." },
+    { "name": "Creator OS (ai-creator-os)", "path": "../ai-creator-os" }
+  ],
+  "settings": {
+    // One shared Python environment for both repos, made by scripts\setup.ps1.
+    "python.defaultInterpreterPath": "${workspaceFolder:studio (yt-automation)}\\.venv\\Scripts\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.testing.pytestEnabled": true,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/*.egg-info": true
+    },
+    "search.exclude": {
+      "**/output": true,
+      "**/models": true,
+      "**/node_modules": true,
+      "**/data/media": true
+    },
+    "files.associations": { "story.yaml": "yaml" },
+    "terminal.integrated.defaultProfile.windows": "PowerShell"
+  },
+  "extensions": {
+    "recommendations": ["ms-python.python", "redhat.vscode-yaml"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder:studio (yt-automation)}" },
+    "inputs": [
+      { "id": "project", "type": "promptString", "description": "Story id (folder name under projects\\)" },
+      {
+        "id": "channel",
+        "type": "pickString",
+        "description": "Channel",
+        "options": ["the-unseen-years", "hard-light", "fortune-and-folly"]
+      },
+      { "id": "creatorOsSource", "type": "promptString", "description": "Creator OS run id, run folder or research pack .json" }
+    ],
+    "tasks": [
+      {
+        "label": "Setup (first time, safe to re-run)",
+        "type": "shell",
+        "command": "powershell -ExecutionPolicy Bypass -File scripts\\setup.ps1",
+        "problemMatcher": []
+      },
+      {
+        "label": "Start dashboard",
+        "type": "shell",
+        "command": "powershell -ExecutionPolicy Bypass -File scripts\\start.ps1",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Start dashboard + Creator OS",
+        "type": "shell",
+        "command": "powershell -ExecutionPolicy Bypass -File scripts\\start.ps1 -WithCreatorOs",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Doctor (check tools, models, channels)",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio doctor",
+        "problemMatcher": []
+      },
+      {
+        "label": "Render a story",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio render ${input:project}",
+        "problemMatcher": []
+      },
+      {
+        "label": "Make: render, then upload as Private",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio make ${input:project}",
+        "problemMatcher": []
+      },
+      {
+        "label": "Make from Creator OS: import, render, upload as Private",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio make --from-creator-os \"${input:creatorOsSource}\" --channel ${input:channel}",
+        "problemMatcher": []
+      },
+      {
+        "label": "Connect a channel to YouTube",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio connect ${input:channel}",
+        "problemMatcher": []
+      },
+      {
+        "label": "YouTube: connections and today's quota",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m studio youtube",
+        "problemMatcher": []
+      },
+      {
+        "label": "Tests: studio",
+        "type": "shell",
+        "command": ".venv\\Scripts\\python -m pytest -q",
+        "group": "test",
+        "problemMatcher": []
+      },
+      {
+        "label": "Tests: Creator OS",
+        "type": "shell",
+        "command": "${workspaceFolder:studio (yt-automation)}\\.venv\\Scripts\\python -m pytest -q",
+        "options": { "cwd": "${workspaceFolder:Creator OS (ai-creator-os)}\\backend" },
+        "group": "test",
+        "problemMatcher": []
+      }
+    ]
+  }
+}

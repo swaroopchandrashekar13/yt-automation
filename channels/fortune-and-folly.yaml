@@ -1,5 +1,5 @@
 slug: fortune-and-folly
-name: Fortune & Folly
+name: Fortune and Folly
 tagline: How fortunes are really made, and lost.
 handle: "@FortuneAndFollyDocs"
 palette:
@@ -25,3 +25,6 @@ music:
 transition: fadeblack
 shorts:
   enabled: true
+youtube:
+  category_id: 27          # Education. Uploads are always Private; you publish in YouTube Studio.
+  default_language: en

@@ -80,7 +80,8 @@ def test_full_render_for_every_channel(studio, channel):
     assert float(s["format"]["duration"]) < float(main["format"]["duration"])
 
     meta = json.loads((out / "metadata.json").read_text())
-    assert meta["privacy"] == "private" and meta["altered_or_synthetic_disclosure"] is True
+    assert meta["privacy"] == "private" and meta["synthetic_voice_disclosed"] is True
+    assert meta["made_for_kids"] is None and meta["altered_content"] is None  # owner decides per video
     assert "newtonandthemint.history.ox.ac.uk" in meta["description"]
     smeta = json.loads((out / "metadata-short.json").read_text())
     assert smeta["format"] == "short" and "shorts" in smeta["tags"]

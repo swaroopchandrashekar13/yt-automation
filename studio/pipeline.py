@@ -109,12 +109,31 @@ def storyboard(project_id: str) -> list[Path]:
 def generate(project_id: str, job: Job | None = None) -> Path:
     job = job or Job(project_id)
     try:
-        return _generate(project_id, job)
+        video = _generate(project_id, job)
     except Exception as exc:
         job.log("Stopped: " + str(exc).splitlines()[0])
         job.finish(False, f"{exc}\n\n{traceback.format_exc(limit=3)}")
         db.set_project(project_id, status="failed")
         raise
+    if db.get_settings().get("auto_upload_private"):
+        upload_after_render(project_id, job)
+    return video
+
+
+def upload_after_render(project_id: str, job: Job) -> list[dict]:
+    """Uploads the new video and Short as Private when the channel is connected.
+    A failed upload is logged but doesn't undo the render; upload again from the dashboard."""
+    from .youtube import auth, upload
+
+    p = db.row("SELECT channel FROM projects WHERE id=?", project_id)
+    if not auth.token_file(p["channel"]).exists():
+        job.log(f"Not uploaded: {p['channel']} isn't connected to YouTube yet.")
+        return []
+    try:
+        return upload.upload_project(project_id, say=lambda m: job.log("  " + m))
+    except Exception as exc:
+        job.log("Upload stopped: " + str(exc).splitlines()[0])
+        return []
 
 
 @dataclass

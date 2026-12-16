@@ -30,7 +30,8 @@ It costs nothing to run. No paid service is called.
 
 ## Set up (once)
 
-You need Python 3.11 or newer and FFmpeg (ffmpeg.org lists builds for
+On Windows, follow [WINDOWS.md](WINDOWS.md): one script sets up both repos.
+Elsewhere you need Python 3.11 or newer and FFmpeg (ffmpeg.org lists builds for
 Windows, Mac and Linux).
 
 ```
@@ -112,19 +113,43 @@ same check.
 ## Command line
 
 ```
+python -m studio doctor                       # check tools, voice model, Creator OS, YouTube connections
 python -m studio list
 python -m studio check dyson-trailer
 python -m studio storyboard dyson-trailer
 python -m studio render dyson-trailer
 python -m studio channels                     # check every channel profile
 python -m studio render-all --channel the-unseen-years
+python -m studio make dyson-trailer           # render, then upload the video and Short as Private
+python -m studio make --from-creator-os <run id or pack.json> --channel hard-light
+python -m studio connect the-unseen-years     # one YouTube token per channel (see WINDOWS.md)
+python -m studio youtube                      # connections and today's quota
+python -m studio upload dyson-trailer [--only main|short]
+python -m studio uploads [--channel hard-light]
 python -m pytest                              # includes a full render per channel
 ```
 
+## YouTube uploads
+
+Uploads always go up as **Private** with nothing scheduled; that is hard-coded.
+Each channel profile has its own token, checked against the profile's handle
+before every upload, and Fatal Flaws (@fatalflawsdocs) is blocked in the code.
+Made-for-kids and YouTube's altered-content question stay unset unless the story's
+`youtube:` block answers them. Setup and the OAuth client steps are in
+[WINDOWS.md](WINDOWS.md).
+
+## One story format for both repos
+
+Creator OS (ai-creator-os) researches and fact-checks; the studio renders. Its
+`creator-os export-story` command, or `python -m studio make --from-creator-os`,
+turns a Creator OS run or research pack into a studio `story.yaml`. Only verified
+facts with a source come across; anything else is dropped and listed at the top
+of the file.
+
 ## Not built yet
 
-- Uploading to YouTube. It needs your channel connected through Google's API,
-  and stays behind your approval.
-- Script drafting with a writing model (a free local one, or a paid one if you
-  approve a budget).
+- Publishing from the studio. You publish in YouTube Studio; the studio only
+  uploads Private.
+- Script drafting with a writing model in the studio itself (Creator OS does this;
+  bring its stories over with `make --from-creator-os`).
 - Licensed stock footage and archive images.

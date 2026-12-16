@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Uploads · Studio{% endblock %}
+{% block main %}
+<h1>Uploads</h1>
+<p class="sub">Everything goes up as Private. You make a video public yourself in YouTube Studio.</p>
+
+<div class="panel">
+  <h2>Today's YouTube quota <span class="progress-note">· Pacific day {{ quota.day }}, resets at midnight Pacific</span></h2>
+  <div class="kv">
+    <div>Uploads</div><div>{{ quota.uploads }} of {{ quota.uploads_limit }}</div>
+    <div>Other API units</div><div>{{ quota.units }} of {{ quota.units_limit }} (captions cost 400, a thumbnail 50)</div>
+    <div>OAuth client</div><div>{% if client_ok %}found{% else %}<span class="err">missing</span>: save it as {{ client_file }} (see WINDOWS.md){% endif %}</div>
+  </div>
+  {% if busy %}<p class="progress-note">Uploading now: {{ busy|join(', ') }}. Refresh to see the result.</p>{% endif %}
+</div>
+
+{% for slug, ch in channels.items() %}{% if not active or active == slug %}
+{% set st = state[slug] %}
+<div class="panel">
+  <h2><i class="dot" style="background:{{ ch.palette.accent }}"></i>&nbsp;{{ ch.name }} <span class="progress-note">· {{ ch.handle }}</span></h2>
+  {% if st.connected %}
+    <p class="progress-note" style="margin-top:0">Connected to {{ st.identity.title }} ({{ st.identity.handle }}, {{ st.identity.id }}).</p>
+  {% elif st.problem %}
+    <p class="notice bad">{{ st.problem }}</p>
+  {% else %}
+    <p class="progress-note" style="margin-top:0">Not connected. Run <code>python -m studio connect {{ slug }}</code> and pick {{ ch.handle }} on Google's channel list.</p>
+  {% endif %}
+  {% set rows = by_channel.get(slug, []) %}
+  {% if rows %}
+  <table class="uploads">
+    <thead><tr><th>Story</th><th>File</th><th>Status</th><th>Video ID</th><th>Thumbnail</th><th>Captions</th><th>Started (UTC)</th></tr></thead>
+    <tbody>
+    {% for u in rows %}
+      <tr>
+        <td><a href="/projects/{{ u.project_id }}">{{ titles.get(u.project_id, u.project_id) }}</a></td>
+        <td>{{ 'Video' if u.format == 'main' else 'Short' }}</td>
+        <td><span class="{{ 'ok' if u.status == 'uploaded' else ('err' if u.status == 'failed' else '') }}">{{ u.status }}</span> · {{ u.privacy }}{% if u.attempts > 1 %} · {{ u.attempts }} tries{% endif %}{% if u.error %}<br><span class="progress-note">{{ u.error.split('\n')[0][:140] }}</span>{% endif %}</td>
+        <td>{% if u.youtube_video_id %}<a href="https://studio.youtube.com/video/{{ u.youtube_video_id }}/edit" target="_blank" rel="noopener">{{ u.youtube_video_id }}</a>{% else %}-{% endif %}</td>
+        <td>{{ (u.thumbnail or '-').split(':')[0] }}</td>
+        <td>{{ (u.captions or '-').split(':')[0] }}</td>
+        <td>{{ u.started_at[:16].replace('T', ' ') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="progress-note">No uploads yet.</p>{% endif %}
+</div>
+{% endif %}{% endfor %}
+{% endblock %}
