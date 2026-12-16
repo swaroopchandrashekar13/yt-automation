@@ -9,6 +9,10 @@
   <input type="number" name="monthly_budget_usd" min="0" step="1" value="{{ settings.monthly_budget_usd|int }}">
   <p class="progress-note">At $0 the studio only uses free tools. Nothing paid runs without your approval.</p>
   <div class="switch"><input type="checkbox" name="burn_captions" id="bc" {{ 'checked' if settings.get('burn_captions', True) }}><label for="bc" style="margin:0">Burn captions into the video. A separate caption file is always made too.</label></div>
+  <h2 style="margin-top:22px">Every video</h2>
+  <div class="switch"><input type="checkbox" name="make_shorts" id="ms" {{ 'checked' if settings.get('make_shorts', True) }}><label for="ms" style="margin:0">Also make a vertical Short from each story (scenes marked <code>short: true</code>, or the strongest ones).</label></div>
+  <div class="switch"><input type="checkbox" name="music_enabled" id="me" {{ 'checked' if settings.get('music_enabled', True) }}><label for="me" style="margin:0">Add each channel's background music. The default is an original bed generated on this computer, so there is nothing to license.</label></div>
+  <h2 style="margin-top:22px">Publishing</h2>
   <div class="switch"><input type="checkbox" name="publish_enabled" id="pe" {{ 'checked' if settings.publish_enabled }}><label for="pe" style="margin:0">Allow publishing to YouTube. Each video still needs your approval first.</label></div>
   <div class="switch"><input type="checkbox" name="confirm_publish" id="cp"><label for="cp" style="margin:0">I understand published videos are public on my channel.</label></div>
   <button class="btn-primary" type="submit" style="margin-top:8px">Save</button>
@@ -20,6 +24,17 @@
       <li><span class="{{ 'ok' if engines.kokoro else 'wrn' }}">{{ '✓' if engines.kokoro else '!' }}</span>Kokoro voice{% if not engines.kokoro %}: model files not found in {{ models_dir }}{% endif %}</li>
       <li><span class="{{ 'ok' if engines.espeak else 'wrn' }}">{{ '✓' if engines.espeak else '!' }}</span>espeak-ng draft voice</li>
     </ul>
+  </div>
+  <div class="panel"><h2>Channel profiles</h2>
+    <ul class="checks">
+    {% for slug, ch in channels.items() %}
+      {% set problems = health[slug] %}
+      <li><span class="{{ 'ok' if not problems else 'err' }}">{{ '✓' if not problems else '✕' }}</span><div><strong>{{ ch.name }}</strong> {{ ch.handle }}<br>
+        <span class="progress-note">{{ ch.voice.get('voice') }} voice · {{ ch.music.get('generate', 'no') }} music · {{ ch.transition }} transitions · Shorts {{ 'on' if ch.shorts.get('enabled', True) else 'off' }}</span>
+        {% for pr in problems %}<br><span class="progress-note err">{{ pr }}</span>{% endfor %}</div></li>
+    {% endfor %}
+    </ul>
+    <p class="progress-note">Profiles live in the <code>channels</code> folder, one file per channel.</p>
   </div>
 </div>
 </div>

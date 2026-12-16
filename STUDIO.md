@@ -13,11 +13,18 @@ in Settings and approve that video.
 3. **Records** narration with Kokoro, a free voice that runs on your computer.
    If Kokoro isn't set up yet, it uses espeak-ng as a rough draft voice.
 4. **Times captions** sentence by sentence and writes an .srt file.
-5. **Animates** each scene with a slow push-in and cross-fades between scenes.
-6. **Mixes** narration (and a licensed music bed, if you add one) to YouTube's
-   loudness level and burns in captions.
-7. **Packages** a thumbnail and the upload details: title, description with
-   sources, chapters and the disclosure flag.
+5. **Animates** each scene with a slow push-in and the channel's own
+   transition between scenes. Unchanged scenes are reused from the last
+   render, so a one-scene fix re-renders in a fraction of the time.
+6. **Mixes** narration with a music bed to YouTube's loudness level and burns
+   in captions. The bed is either a licensed track you add, or an original
+   ambient bed the studio generates on your computer in the channel's mood
+   (warm, tense or minimal). The music dips automatically under the voice.
+7. **Cuts a Short**: a 9:16 vertical version from the story's strongest
+   scenes, laid out to stay clear of the Shorts buttons and caption area.
+8. **Packages** a thumbnail and the upload details for both videos: title,
+   description with sources, chapters and the disclosure flag. Both are
+   marked private until you publish.
 
 It costs nothing to run. No paid service is called.
 
@@ -49,11 +56,15 @@ half on a 4-core computer.
 - **Preview storyboard** draws every scene in a few seconds, without narration,
   so you can check the look before a full render.
 - **Generate** runs the whole pipeline in the background. You can close the
-  page; progress is saved.
+  page; progress is saved. Renders queue and run one at a time, and the
+  page shows each one's place in the queue.
+- **Render all waiting** on the overview queues every story that has no
+  video yet and no problems to fix.
 - **Review**: Approve, Request changes (with a note) or Reject. Approving
   doesn't publish.
-- **Settings**: monthly budget (starts at $0), captions on or off, and the
-  publishing switch, which needs a second confirmation box.
+- **Settings**: monthly budget (starts at $0), captions, Shorts and music on
+  or off, a health check of every channel profile, and the publishing
+  switch, which needs a second confirmation box.
 
 ## Story format
 
@@ -68,17 +79,35 @@ Each story lives in `projects/<id>/story.yaml`. See
 | stat | value, label (needs a source) |
 | text | text shown on screen |
 | quote | text, attribution (needs a source) |
+| list | title (optional), items: 2 to 5 points |
+| compare | title (optional), items: exactly 2, each `{value, label}` (needs a source) |
+| milestones | title (optional), items: 2 to 5, each `{value, label}` (needs a source) |
 | image | image file in the project folder, plus `<file>.licence.txt` |
 | end | channel end card |
 
 Every scene can have `narration`, an optional `speak` line for how the voice
-should pronounce it, `fact: true`, and `sources: [ids]`.
+should pronounce it, `fact: true`, `sources: [ids]`, `hold` (extra seconds on
+screen, up to 10) and `short: true` to put it in the Short. If no scene is
+marked, the Short takes the opening, the closing and the strongest number,
+date and quote scenes. A story can also list `tags`. A misspelled field is
+reported by name, so typos don't pass silently.
+
+`tests/fixtures/showcase/story.yaml` uses every scene kind.
 
 ## Channels
 
-`channels/*.yaml` holds each channel's name, palette, fonts, motif and voice.
-Kokoro voice names start with `a` (American) or `b` (British); change
-`voice:` to try another.
+`channels/*.yaml` holds each channel's name, handle, palette, fonts, motif,
+voice, transition (`fade`, `fadeblack`, `dissolve`, `slideleft`, and others
+listed in `studio/config.py`), music and Shorts setting. Kokoro voice names
+start with `a` (American) or `b` (British); change `voice:` to try another.
+
+For music, set `generate:` to a mood (`warm`, `tense` or `minimal`) for an
+original bed, or `track:` to a file in `assets/music/` with a
+`<file>.licence.txt` beside it. A track wins over a generated bed.
+
+Every profile is checked before each render: colours, font files, motif,
+transition, voice, music and handle. `python -m studio channels` runs the
+same check.
 
 ## Command line
 
@@ -87,7 +116,9 @@ python -m studio list
 python -m studio check dyson-trailer
 python -m studio storyboard dyson-trailer
 python -m studio render dyson-trailer
-python -m pytest
+python -m studio channels                     # check every channel profile
+python -m studio render-all --channel the-unseen-years
+python -m pytest                              # includes a full render per channel
 ```
 
 ## Not built yet

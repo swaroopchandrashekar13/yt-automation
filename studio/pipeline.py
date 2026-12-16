@@ -4,9 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import queue
 import threading
 import time
 import traceback
+from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image
@@ -14,16 +16,17 @@ from PIL import Image
 from . import config, db
 from .config import Channel, load_channel
 from .stages import assemble as asm
-from .stages import captions, compliance, package, visuals, voice
+from .stages import captions, compliance, music, package, visuals, voice
 from .story import Story, load_story
 
 STAGES = [
     ("check", "Checking facts and licences"),
-    ("frames", "Drawing scenes"),
     ("voice", "Recording narration"),
+    ("frames", "Drawing scenes"),
     ("captions", "Timing captions"),
     ("motion", "Animating scenes"),
     ("assemble", "Mixing the final video"),
+    ("short", "Making the vertical Short"),
     ("package", "Writing title, description and thumbnail"),
 ]
 STAGE_NAMES = dict(STAGES)
@@ -44,6 +47,9 @@ class Job:
     def stage(self, key: str, progress: float) -> None:
         db.execute("UPDATE jobs SET stage=?, progress=? WHERE id=?", key, progress, self.id)
         self.log(STAGE_NAMES.get(key, key))
+
+    def progress(self, value: float) -> None:
+        db.execute("UPDATE jobs SET progress=? WHERE id=?", round(value, 4), self.id)
 
     def finish(self, ok: bool, error: str | None = None) -> None:
         db.execute("UPDATE jobs SET status=?, progress=?, error=?, finished_at=? WHERE id=?",
@@ -111,84 +117,173 @@ def generate(project_id: str, job: Job | None = None) -> Path:
         raise
 
 
+@dataclass
+class Format:
+    name: str            # "main" or "short"
+    width: int
+    height: int
+    scenes: list[int]    # indexes into story.scenes, in order
+    lo: float            # progress range this format reports into
+    hi: float
+
+    @property
+    def suffix(self) -> str:
+        return "" if self.name == "main" else "-" + self.name
+
+
 def _generate(project_id: str, job: Job) -> Path:
     settings = db.get_settings()
-    W, H, fps = settings["width"], settings["height"], settings["fps"]
+    W, H, fps = int(settings["width"]), int(settings["height"]), int(settings["fps"])
     story, channel = story_for(project_id)
     out = out_dir(project_id)
     work = out / "work"
     (work / "voice").mkdir(parents=True, exist_ok=True)
     db.set_project(project_id, status="generating")
+    started = time.time()
 
     job.stage("check", 0.02)
+    problems = config.validate_channel(channel)
+    if problems:
+        raise RuntimeError(f"The {channel.name} channel profile needs fixing: " + "; ".join(problems))
     issues = compliance.check(story, channel)
     for i in issues:
         job.log(f"  {i.level}: " + (f"scene {i.scene}: " if i.scene else "") + i.message)
     if compliance.has_errors(issues):
         raise RuntimeError("The story has problems to fix before it can be rendered (see the checks).")
 
-    job.stage("frames", 0.08)
-    stills = visuals.render_scenes(story, channel, out / "frames", W, H)
+    formats = [Format("main", W, H, list(range(len(story.scenes))), 0.30, 0.86)]
+    if settings.get("make_shorts", True) and channel.shorts.get("enabled", True) and len(story.scenes) >= 2:
+        short_w = min(W, H) if W > H else W
+        formats.append(Format("short", short_w - short_w % 2, int(short_w * 16 / 9) // 2 * 2,
+                              story.short_scenes(), 0.86, 0.96))
+        formats[0].hi = 0.80
+        formats[1].lo = 0.80
 
-    job.stage("voice", 0.2)
+    # Narration once per scene, shared by every format (each sentence is cached on disk).
+    job.stage("voice", 0.05)
     vcfg = channel.voice
     engine = voice.pick_engine(vcfg.get("engine", "kokoro"))
     if engine != vcfg.get("engine"):
         job.log(f"  Using the {engine} voice, because {vcfg.get('engine')} isn't set up on this computer.")
-    audio, lengths, timings = [], [], []
+    needed = sorted({i for f in formats for i in f.scenes})
     speed = float(vcfg.get("speed", 1.0))
-    for i, scene in enumerate(story.scenes):
+    audio, lengths, timings = {}, {}, {}
+    for n, i in enumerate(needed):
+        scene = story.scenes[i]
         path = work / f"scene-{i + 1:02d}.wav"
         key = lambda line: _voice_cache(line, engine, vcfg)
-        timings.append(voice.narrate_scene(scene.narration, scene.speak, work / "voice", path, engine,
-                                           vcfg.get("voice", ""), speed, key))
-        audio.append(path)
-        lengths.append(voice.wav_duration(path))
-        db.execute("UPDATE jobs SET progress=? WHERE id=?", 0.2 + 0.2 * (i + 1) / len(story.scenes), job.id)
+        timings[i] = voice.narrate_scene(scene.narration, scene.speak, work / "voice", path, engine,
+                                         vcfg.get("voice", ""), speed, key)
+        audio[i] = path
+        lengths[i] = voice.wav_duration(path)
+        job.progress(0.05 + 0.25 * (n + 1) / len(needed))
 
-    job.stage("captions", 0.42)
-    shots = []
-    for i, scene in enumerate(story.scenes):
-        lead = 0.9 if i == 0 else 0.45
-        tail = 2.2 if i == len(story.scenes) - 1 else 0.65
-        shots.append(asm.Shot(stills[i], audio[i], lengths[i], lead, tail))
-    total = asm.plan(shots)
-    all_cues = []
-    for s, sentence_times in zip(shots, timings):
-        for a, b, text in sentence_times:
-            all_cues += captions.cues(text, s.start + s.lead + a, b - a)
-    captions.write_srt(all_cues, out / "captions.srt")
-    ass = work / "captions.ass"
-    body_family = _font_family(channel.font_path("body"))
-    captions.write_ass(all_cues, ass, body_family, W, H, channel.palette["text"])
+    used_clips: set[str] = set()
+    results = {}
+    for fmt in formats:
+        results[fmt.name] = _render_format(story, channel, fmt, job, out, work, audio, lengths, timings,
+                                           fps, settings, used_clips)
 
-    job.stage("motion", 0.45)
-    clips = []
-    for i, s in enumerate(shots):
-        clip = work / f"clip-{i + 1:02d}.mp4"
-        asm.render_shot(s, i, clip, W, H, fps)
-        clips.append(clip)
-        db.execute("UPDATE jobs SET progress=? WHERE id=?", 0.45 + 0.35 * (i + 1) / len(shots), job.id)
-
-    job.stage("assemble", 0.82)
-    video = out / f"{project_id}.mp4"
-    music = Path(channel.music["track"]) if channel.music.get("track") else None
-    burn = settings.get("burn_captions", True)
-    asm.assemble(shots, clips, video, total, ass if burn else None, channel.font_path("body").parent,
-                 music, float(channel.music.get("volume", 0.12)))
-
-    job.stage("package", 0.95)
+    job.stage("package", 0.97)
+    video, total, starts = results["main"]
     thumb = visuals.render_thumbnail(story, channel, out / "thumbnail.jpg")
-    package.build(story, channel, [s.start for s in shots], total, [i.as_dict() for i in issues], engine, out)
-    shutil.rmtree(work / "clips", ignore_errors=True)
-    for c in clips:
-        c.unlink(missing_ok=True)
+    package.build(story, channel, starts, total, [i.as_dict() for i in issues], engine, out)
+    if "short" in results:
+        package.build_short(story, channel, results["short"][1], engine, out)
+    else:
+        for stale in (out / f"{project_id}-short.mp4", out / "metadata-short.json"):
+            stale.unlink(missing_ok=True)
+    _prune_clip_cache(out / "cache" / "clips", used_clips)
 
     db.set_project(project_id, status="ready_for_review", video_path=str(video), thumb_path=str(thumb),
                    duration=total)
-    job.log(f"Ready for review: {total:.0f} seconds, voice: {engine}.")
+    took = time.time() - started
+    extra = f", plus a {results['short'][1]:.0f}-second Short" if "short" in results else ""
+    job.log(f"Ready for review: {total:.0f} seconds{extra}, voice: {engine}, made in {took / 60:.1f} minutes.")
     job.finish(True)
     return video
+
+
+def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path, audio, lengths, timings,
+                   fps: int, settings: dict, used_clips: set[str]):
+    lo, span = fmt.lo, fmt.hi - fmt.lo
+    is_short = fmt.name == "short"
+    if is_short:
+        job.stage("short", lo)
+    else:
+        job.stage("frames", lo)
+    stills = visuals.render_scenes(story, channel, out / ("frames" + fmt.suffix), fmt.width, fmt.height,
+                                   only=fmt.scenes)
+    music_cfg = channel.music or {}
+
+    if not is_short:
+        job.stage("captions", lo + span * 0.12)
+    shots = []
+    last = len(fmt.scenes) - 1
+    for pos, i in enumerate(fmt.scenes):
+        scene = story.scenes[i]
+        if is_short:
+            lead = 0.4 if pos == 0 else 0.3
+            tail = (1.6 if pos == last else 0.45) + scene.hold
+        else:
+            lead = 0.9 if pos == 0 else 0.45
+            tail = (2.2 if pos == last else 0.65) + scene.hold
+        shots.append(asm.Shot(stills[pos], audio[i], lengths[i], lead, tail))
+    total = asm.plan(shots)
+    all_cues = []
+    max_words = 5 if is_short else captions.MAX_WORDS
+    for s, i in zip(shots, fmt.scenes):
+        for a, b, text in timings[i]:
+            all_cues += captions.cues(text, s.start + s.lead + a, b - a, max_words)
+    captions.write_srt(all_cues, out / f"captions{fmt.suffix}.srt")
+    ass = work / f"captions{fmt.suffix}.ass"
+    captions.write_ass(all_cues, ass, _font_family(channel.font_path("body")), fmt.width, fmt.height,
+                       channel.palette["text"])
+
+    if not is_short:
+        job.stage("motion", lo + span * 0.15)
+    cache = out / "cache" / "clips"
+    cache.mkdir(parents=True, exist_ok=True)
+    clips, reused = [], 0
+    for pos, s in enumerate(shots):
+        key = asm.shot_key(s, pos, fmt.width, fmt.height, fps)
+        clip = cache / f"{key}.mp4"
+        used_clips.add(clip.name)
+        if clip.exists() and clip.stat().st_size > 0:
+            reused += 1
+        else:
+            tmp = cache / f"{key}.part.mp4"
+            asm.render_shot(s, pos, tmp, fmt.width, fmt.height, fps)
+            tmp.replace(clip)
+        clips.append(clip)
+        job.progress(lo + span * (0.15 + 0.65 * (pos + 1) / len(shots)))
+    if reused:
+        job.log(f"  Reused {reused} of {len(shots)} animated scenes that hadn't changed.")
+
+    if not is_short:
+        job.stage("assemble", lo + span * 0.82)
+    track, mood = music_cfg.get("track"), music_cfg.get("generate", "off")
+    bed = None
+    if settings.get("music_enabled", True):
+        if track:
+            bed = config.ROOT / track
+        elif mood and mood != "off":
+            bed = music.generate(mood, total + 1, out / "cache" / "music" / f"{mood}-{int(total + 1)}.wav")
+    video = out / f"{story.id}{fmt.suffix}.mp4"
+    tmp_video = out / f".{story.id}{fmt.suffix}.part.mp4"
+    asm.assemble(shots, clips, tmp_video, total, ass if settings.get("burn_captions", True) else None,
+                 channel.font_path("body").parent, bed, float(music_cfg.get("volume", 0.18)),
+                 channel.transition or "fade")
+    tmp_video.replace(video)
+    return video, total, [s.start for s in shots]
+
+
+def _prune_clip_cache(cache: Path, keep: set[str]) -> None:
+    if not cache.exists():
+        return
+    for f in cache.glob("*.mp4"):
+        if f.name not in keep:
+            f.unlink(missing_ok=True)
 
 
 def _font_family(path: Path) -> str:
@@ -196,18 +291,58 @@ def _font_family(path: Path) -> str:
     return ImageFont.truetype(str(path), 20).getname()[0]
 
 
+# --- render queue ---------------------------------------------------------------
+# One render at a time: each one already uses every CPU core, so running two at
+# once would only make both slower. Extra requests wait in line.
+
+_queue: "queue.Queue[tuple[str, int]]" = queue.Queue()
+_worker: threading.Thread | None = None
+_worker_lock = threading.Lock()
+
+
+def _work() -> None:
+    while True:
+        project_id, job_id = _queue.get()
+        try:
+            j = db.row("SELECT status FROM jobs WHERE id=?", job_id)
+            if j and j["status"] == "queued":
+                db.execute("UPDATE jobs SET status='running', started_at=? WHERE id=?", db.now(), job_id)
+                job = Job(project_id, job_id)
+                job.log("Started")
+                generate(project_id, job)
+        except Exception:
+            pass  # recorded on the job by generate()
+        finally:
+            _queue.task_done()
+
+
 def start_background(project_id: str) -> int:
-    """Starts a render on a worker thread and returns its job id."""
-    running = db.row("SELECT id FROM jobs WHERE project_id=? AND status='running'", project_id)
-    if running:
-        return running["id"]
-    job = Job(project_id)
-    threading.Thread(target=lambda: _safe(project_id, job), daemon=True).start()
-    return job.id
+    """Adds a render to the queue (or returns the one already waiting or running) and returns its job id."""
+    global _worker
+    active = db.row("SELECT id FROM jobs WHERE project_id=? AND status IN ('queued','running') "
+                    "ORDER BY id DESC LIMIT 1", project_id)
+    if active:
+        return active["id"]
+    job_id = db.execute("INSERT INTO jobs (project_id, status, started_at, log) VALUES (?, 'queued', ?, ?)",
+                        project_id, db.now(), time.strftime("%H:%M:%S") + "  Waiting for the renders ahead of it")
+    db.set_project(project_id, status="queued")
+    with _worker_lock:
+        if _worker is None or not _worker.is_alive():
+            _worker = threading.Thread(target=_work, daemon=True, name="render-queue")
+            _worker.start()
+    _queue.put((project_id, job_id))
+    return job_id
 
 
-def _safe(project_id, job):
-    try:
-        generate(project_id, job)
-    except Exception:
-        pass  # already recorded on the job
+def queue_position(job_id: int) -> int:
+    """1 for the next render to start, 0 if the job isn't waiting."""
+    j = db.row("SELECT status FROM jobs WHERE id=?", job_id)
+    if not j or j["status"] != "queued":
+        return 0
+    ahead = db.row("SELECT COUNT(*) AS n FROM jobs WHERE status='queued' AND id < ?", job_id)
+    return int(ahead["n"]) + 1
+
+
+def wait_for_queue() -> None:
+    """Blocks until every queued render has finished (used by tests and the command line)."""
+    _queue.join()

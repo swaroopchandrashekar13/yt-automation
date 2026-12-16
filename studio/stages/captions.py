@@ -8,13 +8,13 @@ from pathlib import Path
 MAX_WORDS = 9
 
 
-def chunks(text: str) -> list[str]:
+def chunks(text: str, max_words: int = MAX_WORDS) -> list[str]:
     out = []
     for sentence in re.split(r"(?<=[.!?])(?<!\b[A-Z]\.)\s+", text.strip()):
         words = sentence.split()
         while words:
             n = len(words)
-            take = n if n <= MAX_WORDS else (n + 1) // 2 if n <= MAX_WORDS * 2 else MAX_WORDS
+            take = n if n <= max_words else (n + 1) // 2 if n <= max_words * 2 else max_words
             out.append(" ".join(words[:take]))
             words = words[take:]
     return [c for c in out if c]
@@ -25,8 +25,8 @@ def weight(chunk: str) -> int:
     return len(chunk) + 5 * sum(c.isdigit() for c in chunk)
 
 
-def cues(text: str, start: float, duration: float) -> list[tuple[float, float, str]]:
-    parts = chunks(text)
+def cues(text: str, start: float, duration: float, max_words: int = MAX_WORDS) -> list[tuple[float, float, str]]:
+    parts = chunks(text, max_words)
     if not parts:
         return []
     total = sum(weight(p) for p in parts)
@@ -56,8 +56,11 @@ def write_srt(all_cues, path: Path) -> None:
 def write_ass(all_cues, path: Path, font_name: str, width: int, height: int, text_hex: str) -> None:
     r, g, b = text_hex[1:3], text_hex[3:5], text_hex[5:7]
     colour = f"&H00{b}{g}{r}".upper()
-    size = int(height * 0.04)
-    margin = int(height * 0.135)
+    vertical = height > width
+    # Shorts: bigger words, lifted clear of the player's buttons at the bottom.
+    size = int(min(width, height) * (0.058 if vertical else 0.04))
+    margin = int(height * (0.27 if vertical else 0.135))
+    side = int(width * (0.07 if vertical else 0.12))
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -66,7 +69,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{size},{colour},{colour},&H64000000,&H96000000,0,0,0,0,100,100,0,0,1,{max(1, size // 22)},{max(1, size // 18)},2,{int(width * 0.12)},{int(width * 0.12)},{margin},1
+Style: Default,{font_name},{size},{colour},{colour},&H64000000,&H96000000,0,0,0,0,100,100,0,0,1,{max(1, size // 22)},{max(1, size // 18)},2,{side},{side},{margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

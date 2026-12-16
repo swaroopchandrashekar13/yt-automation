@@ -25,6 +25,7 @@ sources:
     accessed: 2026-12-16
 scenes:
   - kind: title
+    short: true
     title: "£20,000?"
     subtitle: "Isaac Newton and the South Sea Bubble"
     narration: "There is a famous story that Isaac Newton lost a fortune in a stock market bubble. Part of it is true. Part of it may not be. Here is what the records show."
@@ -56,17 +57,20 @@ scenes:
     fact: true
     sources: [ox-mint]
   - kind: date
+    short: true
     value: "April 1720"
     label: "Newton sells"
     narration: "Early in the rise, Newton sold. The researcher Andrew Odlyzko, who studied Newton's records, concludes that he sold almost his entire stake within about a week in April 1720, and made a profit of roughly 20,000 pounds."
     fact: true
     sources: [odlyzko-pt, odlyzko-paper]
   - kind: text
+    short: true
     text: "Then he went back in."
     narration: "But the price kept climbing. In mid-June, he went back in. By September, essentially his whole fortune was in South Sea stock, much of it bought at very high prices."
     fact: true
     sources: [odlyzko-pt, odlyzko-paper]
   - kind: stat
+    short: true
     value: "£190"
     label: "late summer 1720"
     narration: "Then it fell. By late summer the shares were around 190 pounds. By December, about 124."
@@ -76,8 +80,12 @@ scenes:
     label: "Part three"
     title: "The cost"
     narration: "So what did it cost him?"
-  - kind: text
-    text: "About £30,000 before. About £20,000 after."
+  - kind: compare
+    short: true
+    title: "Newton's net worth"
+    items:
+      - {value: "£30,000", label: "before the bubble"}
+      - {value: "£20,000", label: "by mid-1721"}
     narration: "Odlyzko estimates that Newton was worth a little over 30,000 pounds before the bubble, and about 20,000 by the middle of 1721. He gave back his early profit, and lost more."
     fact: true
     sources: [odlyzko-pt]
@@ -98,9 +106,11 @@ scenes:
     fact: true
     sources: [ox-mint, odlyzko-paper]
   - kind: text
+    short: true
     text: "He saw it early. Going back in cost him."
     narration: "The real story is less tidy than the legend. Newton saw the danger early, and sold. What cost him was going back in."
     fact: true
     sources: [odlyzko-pt]
   - kind: end
+    short: true
     narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

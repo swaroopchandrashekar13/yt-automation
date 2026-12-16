@@ -13,15 +13,18 @@
 
 <div class="split">
 <div>
-  {% if p.status == 'generating' %}
+  {% if p.busy %}
   <div class="stage-wait" data-pid="{{ p.id }}">
-    <h2 style="margin:0">Making the video</h2>
+    <h2 style="margin:0">{{ 'Waiting to render' if p.status == 'queued' else 'Making the video' }}</h2>
     <div class="bar"><i style="width:{{ ((p.job.progress or 0) * 100)|int }}%"></i></div>
     <ul class="steps">{% for key, name in stages %}<li data-stage="{{ key }}"><span class="ic">○</span>{{ name }}</li>{% endfor %}</ul>
-    <p class="progress-note">You can leave this page. The render keeps going.</p>
+    <p class="progress-note">{% if p.status == 'queued' %}{{ p.stage_label }}. It starts by itself when the render ahead finishes.{% else %}You can leave this page. The render keeps going.{% endif %}</p>
   </div>
   {% elif p.video_url %}
-  <video class="player" controls preload="metadata" poster="{{ p.thumb_url }}" src="{{ p.video_url }}?v={{ p.updated_at }}"></video>
+  <div class="players{{ ' with-short' if p.short_url }}">
+    <video class="player" controls preload="metadata" poster="{{ p.thumb_url }}" src="{{ p.video_url }}?v={{ p.updated_at }}"></video>
+    {% if p.short_url %}<div class="short-col"><video class="player short" controls preload="metadata" src="{{ p.short_url }}?v={{ p.updated_at }}"></video><span class="progress-note">Vertical Short</span></div>{% endif %}
+  </div>
   {% else %}
   <div class="stage-wait">
     <h2 style="margin:0">No video yet</h2>
@@ -30,12 +33,13 @@
   {% endif %}
 
   <div class="row" style="margin:16px 0 22px">
-    {% if p.status != 'generating' %}
+    {% if not p.busy %}
     <button class="{{ 'btn-primary' if not p.video_url }}" onclick="generate('{{ p.id }}', this)" {{ 'disabled' if errors }}>{{ 'Generate video' if not p.video_url else 'Regenerate' }}</button>
     {% endif %}
     <button onclick="storyboard('{{ p.id }}', this)">Preview storyboard</button>
     <a class="btn" href="/projects/{{ p.id }}/edit">Edit story</a>
-    {% if p.video_url %}<a class="btn" href="{{ p.video_url }}" download>Download</a>{% endif %}
+    {% if p.video_url %}<a class="btn" href="{{ p.video_url }}" download>Download video</a>{% endif %}
+    {% if p.short_url %}<a class="btn" href="{{ p.short_url }}" download>Download Short</a>{% endif %}
     {% if errors %}<span class="progress-note err">Fix {{ errors|length }} problem{{ 's' if errors|length != 1 }} before generating.</span>{% endif %}
   </div>
 
@@ -48,7 +52,8 @@
     <ol class="scenes">
     {% for s in story.scenes %}
       <li><div class="no">{{ loop.index }}</div><div>
-        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}</div>
+        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}{% if loop.index0 in short_ids %} · <span style="color:var(--accent)">in Short</span>{% endif %}</div>
+        {% if s.items %}<div style="color:var(--text-2)">{% for k in range(s.items|length) %}{% set it = s.item(k) %}{{ it.value }}{{ ' ' if it.value and it.label }}{{ it.label }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}
         {% if s.text %}<div style="color:var(--text-2)">On screen: {{ s.text }}</div>{% endif %}
         <div class="say">{{ s.narration or '(no narration)' }}</div>
         {% for sid in s.sources %}{% set src = story.source(sid) %}<span class="chip">{{ src.title if src else sid ~ ' (missing)' }}</span>{% endfor %}
@@ -115,4 +120,4 @@
 </div>
 </div>
 {% endblock %}
-{% block scripts %}{% if p.status == 'generating' %}<script>document.addEventListener("DOMContentLoaded", () => watch("{{ p.id }}"));</script>{% endif %}{% endblock %}
+{% block scripts %}{% if p.busy %}<script>document.addEventListener("DOMContentLoaded", () => watch("{{ p.id }}"));</script>{% endif %}{% endblock %}

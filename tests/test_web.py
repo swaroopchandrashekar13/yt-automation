@@ -39,3 +39,37 @@ def test_publishing_is_off_by_default(client):
 def test_publish_needs_both_boxes(client):
     client.post("/settings", data={"monthly_budget_usd": "0", "publish_enabled": "on"})
     assert client.post("/api/projects/dyson-trailer/publish").status_code == 403
+
+
+def test_settings_toggles_are_saved(client):
+    from studio import db
+    client.post("/settings", data={"monthly_budget_usd": "0", "burn_captions": "on"})
+    s = db.get_settings()
+    assert s["burn_captions"] is True and s["make_shorts"] is False and s["music_enabled"] is False
+    client.post("/settings", data={"monthly_budget_usd": "0", "make_shorts": "on", "music_enabled": "on"})
+    s = db.get_settings()
+    assert s["make_shorts"] is True and s["music_enabled"] is True
+    page = client.get("/settings").text
+    assert "Channel profiles" in page
+
+
+def test_render_all_queues_only_waiting_stories(client, monkeypatch):
+    from studio import db, pipeline
+    started = []
+    monkeypatch.setattr(pipeline, "start_background", lambda pid: started.append(pid) or 1)
+    projects = [p["id"] for p in db.rows("SELECT id, channel FROM projects")]
+    assert projects, "the sample projects should be loaded"
+    r = client.post("/api/render-all").json()
+    assert r["ok"] and set(r["queued"]) | {s["id"] for s in r["skipped"]} <= set(projects)
+    assert started == r["queued"] and started
+    # one channel only
+    started.clear()
+    ch = db.row("SELECT channel FROM projects WHERE id=?", projects[0])["channel"]
+    r = client.post(f"/api/render-all?channel={ch}").json()
+    assert all(db.row("SELECT channel FROM projects WHERE id=?", pid)["channel"] == ch for pid in r["queued"])
+
+
+def test_status_reports_short_and_queue(client):
+    r = client.get("/api/projects/dyson-trailer/status").json()
+    for key in ("busy", "short_url", "queue_position", "video_url"):
+        assert key in r

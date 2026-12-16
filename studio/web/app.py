@@ -23,8 +23,8 @@ HERE = Path(__file__).parent
 async def lifespan(_app):
     pipeline.sync_projects()
     # a render that was running when the app stopped can't still be running
-    db.execute("UPDATE jobs SET status='failed', error='Stopped when the app closed' WHERE status='running'")
-    db.execute("UPDATE projects SET status='failed' WHERE status='generating'")
+    db.execute("UPDATE jobs SET status='failed', error='Stopped when the app closed' WHERE status IN ('running','queued')")
+    db.execute("UPDATE projects SET status='failed' WHERE status IN ('generating','queued')")
     yield
 
 
@@ -37,6 +37,7 @@ app.mount("/media", StaticFiles(directory=config.OUTPUT_DIR), name="media")
 
 STATUS = {
     "idea": ("Idea", "muted"),
+    "queued": ("Waiting to render", "info"),
     "generating": ("In production", "info"),
     "ready_for_review": ("Ready for review", "attention"),
     "changes_requested": ("Changes requested", "warn"),
@@ -45,6 +46,9 @@ STATUS = {
     "failed": ("Needs a fix", "bad"),
     "published": ("Published", "good"),
 }
+
+
+BUSY = ("queued", "generating")
 
 
 def media_url(path: str | None) -> str | None:
@@ -60,9 +64,15 @@ def media_url(path: str | None) -> str | None:
 def project_view(p: dict) -> dict:
     job = db.latest_job(p["id"])
     label, tone = STATUS.get(p["status"], (p["status"], "muted"))
-    return {**p, "status_label": label, "tone": tone, "job": job,
+    short = pipeline.out_dir(p["id"]) / f"{p['id']}-short.mp4"
+    position = pipeline.queue_position(job["id"]) if job else 0
+    stage = pipeline.STAGE_NAMES.get((job or {}).get("stage") or "", "")
+    if p["status"] == "queued":
+        stage = "Next in line" if position <= 1 else f"Waiting: {position - 1} ahead"
+    return {**p, "status_label": label, "tone": tone, "job": job, "busy": p["status"] in BUSY,
             "video_url": media_url(p["video_path"]), "thumb_url": media_url(p["thumb_path"]),
-            "stage_label": pipeline.STAGE_NAMES.get((job or {}).get("stage") or "", "")}
+            "short_url": media_url(str(short)) if short.exists() and p["video_path"] else None,
+            "queue_position": position, "stage_label": stage}
 
 
 def ctx(request: Request, **extra) -> dict:
@@ -99,7 +109,8 @@ def project_page(request: Request, pid: str):
     frames = sorted((pipeline.out_dir(pid) / "frames").glob("*-preview.jpg"))
     return templates.TemplateResponse(request, "project.html", ctx(
         request, p=project_view(p), story=story, channel=channel, issues=issues, meta=meta, reviews=reviews,
-        frames=[media_url(str(f)) for f in frames], stages=pipeline.STAGES))
+        frames=[media_url(str(f)) for f in frames], stages=pipeline.STAGES,
+        short_ids=story.short_scenes() if channel.shorts.get("enabled", True) else []))
 
 
 @app.get("/projects/{pid}/edit", response_class=HTMLResponse)
@@ -151,15 +162,19 @@ def create(channel: str = Form(...), title: str = Form(...), summary: str = Form
 
 @app.get("/settings", response_class=HTMLResponse)
 def settings_page(request: Request):
+    health = {slug: config.validate_channel(ch) for slug, ch in load_channels().items()}
     return templates.TemplateResponse(request, "settings.html", ctx(request, engines=voice.engine_status(),
-                                                            models_dir=config.MODELS_DIR))
+                                                            models_dir=config.MODELS_DIR, health=health))
 
 
 @app.post("/settings")
 def save_settings(monthly_budget_usd: float = Form(0.0), burn_captions: str = Form(""),
+                  make_shorts: str = Form(""), music_enabled: str = Form(""),
                   publish_enabled: str = Form(""), confirm_publish: str = Form("")):
     db.set_setting("monthly_budget_usd", max(0.0, monthly_budget_usd))
     db.set_setting("burn_captions", bool(burn_captions))
+    db.set_setting("make_shorts", bool(make_shorts))
+    db.set_setting("music_enabled", bool(music_enabled))
     # turning publishing on needs the extra confirmation box ticked as well
     db.set_setting("publish_enabled", bool(publish_enabled and confirm_publish))
     return RedirectResponse("/settings?saved=1", status_code=303)
@@ -173,8 +188,32 @@ def status(pid: str):
     if not p:
         raise HTTPException(404)
     v = project_view(p)
-    return {"status": v["status"], "status_label": v["status_label"], "tone": v["tone"],
-            "job": v["job"], "stage_label": v["stage_label"], "video_url": v["video_url"]}
+    return {"status": v["status"], "status_label": v["status_label"], "tone": v["tone"], "busy": v["busy"],
+            "job": v["job"], "stage_label": v["stage_label"], "video_url": v["video_url"],
+            "short_url": v["short_url"], "queue_position": v["queue_position"]}
+
+
+@app.post("/api/render-all")
+def render_all(request: Request):
+    """Queues every story on a channel (or all channels) that has no video waiting for review yet."""
+    channel = request.query_params.get("channel", "")
+    queued, skipped = [], []
+    for p in db.rows("SELECT * FROM projects ORDER BY updated_at"):
+        if channel and p["channel"] != channel:
+            continue
+        if p["status"] not in ("idea", "failed", "changes_requested"):
+            continue
+        try:
+            issues = pipeline.check(p["id"])
+        except Exception as exc:
+            skipped.append({"id": p["id"], "reason": str(exc)})
+            continue
+        if any(i["level"] == "error" for i in issues):
+            skipped.append({"id": p["id"], "reason": "has problems to fix"})
+            continue
+        pipeline.start_background(p["id"])
+        queued.append(p["id"])
+    return {"ok": True, "queued": queued, "skipped": skipped}
 
 
 @app.post("/api/projects/{pid}/generate")

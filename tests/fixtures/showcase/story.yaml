@@ -1,0 +1,77 @@
+# Test fixture: one scene of every kind, using facts from the Newton pilot.
+id: showcase
+channel: the-unseen-years
+title: "Every scene kind"
+summary: "A short test story that uses every scene kind."
+ai_disclosure: true
+tags: [test]
+sources:
+  - id: ox-mint
+    title: "Newton and the South Sea Bubble, Newton and the Mint, University of Oxford"
+    url: https://newtonandthemint.history.ox.ac.uk/global-financial-world/newton-and-the-south-sea-bubble
+    accessed: 2026-12-16
+  - id: odlyzko-pt
+    title: "Isaac Newton and the perils of the financial South Sea, Physics Today"
+    url: https://physicstoday.aip.org/features/isaac-newton-and-the-perils-of-the-financial-south-sea
+    accessed: 2026-12-16
+scenes:
+  - kind: title
+    title: "£20,000?"
+    subtitle: "Isaac Newton and the South Sea Bubble"
+    narration: "Newton and the bubble."
+    short: true
+  - kind: chapter
+    label: "Part one"
+    title: "1720"
+    narration: "Part one."
+  - kind: date
+    value: "April 1720"
+    label: "Newton sells"
+    narration: "In April, he sold."
+    fact: true
+    sources: [odlyzko-pt]
+    short: true
+  - kind: text
+    text: "Then he went back in."
+    narration: "Then he went back in."
+    fact: true
+    sources: [odlyzko-pt]
+  - kind: stat
+    value: "£1,050"
+    label: "the share price at its peak"
+    narration: "The peak."
+    sources: [ox-mint]
+  - kind: compare
+    title: "Newton's net worth"
+    items:
+      - {value: "£30,000", label: "before the bubble"}
+      - {value: "£20,000", label: "by mid-1721"}
+    narration: "Before, and after."
+    sources: [odlyzko-pt]
+    short: true
+  - kind: milestones
+    title: "The South Sea share price, 1720"
+    items:
+      - {value: "£1,050", label: "the peak"}
+      - {value: "£190", label: "late summer"}
+      - {value: "£124", label: "December"}
+    narration: "Up, then down."
+    sources: [ox-mint]
+  - kind: list
+    title: "What the records show"
+    items:
+      - "He sold early, in April 1720"
+      - "He went back in, in mid-June"
+      - "He lost about £10,000 overall"
+    narration: "Three things."
+    fact: true
+    sources: [odlyzko-pt]
+  - kind: quote
+    text: "I lost very much by the South Sea company which makes my pockets empty"
+    attribution: "Isaac Newton, letter, 1724"
+    narration: "His words."
+    sources: [odlyzko-pt]
+  - kind: end
+    narration: "The end."
+    hold: 0.5
+    short: true

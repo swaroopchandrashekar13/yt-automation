@@ -38,6 +38,14 @@ def run(cmd: list[str], log=None) -> None:
         raise RuntimeError(f"FFmpeg failed:\n{tail}")
 
 
+def shot_key(shot: Shot, index: int, width: int, height: int, fps: int) -> str:
+    """Identifies a rendered clip by its picture, length and motion, so unchanged scenes are reused."""
+    import hashlib
+    h = hashlib.sha1(Path(shot.still).read_bytes())
+    h.update(f"{shot.length:.3f}|{index % 2}|{width}x{height}|{fps}|v2".encode())
+    return h.hexdigest()[:20]
+
+
 def render_shot(shot: Shot, index: int, out: Path, width: int, height: int, fps: int) -> None:
     frames = max(2, round(shot.length * fps))
     zoom = "1.0+0.055*on/{n}" if index % 2 == 0 else "1.055-0.055*on/{n}"
@@ -48,7 +56,8 @@ def render_shot(shot: Shot, index: int, out: Path, width: int, height: int, fps:
 
 
 def assemble(shots: list[Shot], clips: list[Path], out: Path, total: float, subtitles: Path | None,
-             fonts_dir: Path, music: Path | None = None, music_volume: float = 0.12) -> None:
+             fonts_dir: Path, music: Path | None = None, music_volume: float = 0.18,
+             transition: str = "fade") -> None:
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for c in clips:
         cmd += ["-i", str(c)]
@@ -62,7 +71,7 @@ def assemble(shots: list[Shot], clips: list[Path], out: Path, total: float, subt
     prev = "[0:v]"
     for i in range(1, n):
         label = f"[v{i}]"
-        parts.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={shots[i].start:.3f}{label}")
+        parts.append(f"{prev}[{i}:v]xfade=transition={transition}:duration={XFADE}:offset={shots[i].start:.3f}{label}")
         prev = label
     video = prev
     if subtitles is not None:
@@ -76,11 +85,17 @@ def assemble(shots: list[Shot], clips: list[Path], out: Path, total: float, subt
         delay = int((s.start + s.lead) * 1000)
         parts.append(f"[{n + i}:a]aresample=48000,adelay={delay}|{delay}[a{i}]")
         mix_inputs.append(f"[a{i}]")
-    parts.append(f"{''.join(mix_inputs)}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={total:.3f}[voice]")
+    if n == 1:
+        parts.append(f"[a0]apad=whole_dur={total:.3f}[voice]")
+    else:
+        parts.append(f"{''.join(mix_inputs)}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={total:.3f}[voice]")
     if music:
-        parts.append(f"[{2 * n}:a]aresample=48000,volume={music_volume},atrim=0:{total:.3f},"
-                     f"afade=t=in:d=1.5,afade=t=out:st={max(0, total - 3):.3f}:d=3[bed]")
-        parts.append("[voice][bed]amix=inputs=2:normalize=0:duration=first[mixed]")
+        # The bed dips under the narration (side-chain ducking) and rises in the pauses.
+        parts.append(f"[{2 * n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={music_volume},"
+                     f"atrim=0:{total:.3f},afade=t=in:d=1.5,afade=t=out:st={max(0, total - 3):.3f}:d=3[bed]")
+        parts.append("[voice]aformat=channel_layouts=stereo,asplit=2[vmain][vkey]")
+        parts.append("[bed][vkey]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=700:makeup=1[ducked]")
+        parts.append("[vmain][ducked]amix=inputs=2:normalize=0:duration=first[mixed]")
         audio = "[mixed]"
     else:
         audio = "[voice]"

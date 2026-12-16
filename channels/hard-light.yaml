@@ -17,5 +17,11 @@ voice:
   voice: am_adam
   speed: 1.0
 music:
+  # An original ambient bed generated on this computer (warm, tense, minimal or off),
+  # or a licensed track: set track to its path and add <track>.licence.txt beside it.
+  generate: tense
   track: null
-  volume: 0.12
+  volume: 0.18           # gain on the bed; generated beds are made at -24 LUFS, like the narration
+transition: fadeblack
+shorts:
+  enabled: true

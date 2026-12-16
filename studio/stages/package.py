@@ -53,3 +53,32 @@ def build(story: Story, channel: Channel, starts: list[float], total: float, iss
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
     (out_dir / "description.txt").write_text(meta["description"])
     return meta
+
+
+def build_short(story: Story, channel: Channel, total: float, voice_engine: str, out_dir: Path) -> dict:
+    """Metadata for the vertical Short cut from the same story."""
+    title = story.title if len(story.title) <= 90 else story.title[:87].rstrip() + "..."
+    lines = []
+    if story.summary:
+        lines += [story.summary.strip(), ""]
+    lines.append(f"The full story is on {channel.handle or channel.name}.")
+    lines += ["", "Sources"]
+    for src in story.sources:
+        lines.append(f"- {src.title}" + (f": {src.url}" if src.url else ""))
+    if story.ai_disclosure:
+        lines += ["", "Narration in this video uses a synthetic voice."]
+    meta = {
+        "project": story.id,
+        "channel": channel.slug,
+        "format": "short",
+        "title": title,
+        "description": "\n".join(lines).strip(),
+        "tags": list(story.tags) + ["shorts"],
+        "made_for_kids": False,
+        "altered_or_synthetic_disclosure": story.ai_disclosure,
+        "voice_engine": voice_engine,
+        "duration_seconds": round(total, 2),
+        "privacy": "private",
+    }
+    (out_dir / "metadata-short.json").write_text(json.dumps(meta, indent=2))
+    return meta

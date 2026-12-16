@@ -6,7 +6,8 @@ from pathlib import Path
 
 import yaml
 
-SCENE_KINDS = {"title", "chapter", "date", "text", "stat", "quote", "image", "end"}
+SCENE_KINDS = {"title", "chapter", "date", "text", "stat", "quote", "image", "end",
+               "list", "compare", "milestones"}
 
 
 @dataclass
@@ -32,6 +33,16 @@ class Scene:
     image: str = ""
     fact: bool = False
     sources: list[str] = field(default_factory=list)
+    items: list = field(default_factory=list)   # list / compare / milestones: text or {value, label}
+    short: bool = False    # include this scene in the vertical Short
+    hold: float = 0.0      # extra seconds to linger on the scene after the narration
+
+    def item(self, i: int) -> dict:
+        """Items may be plain text or {value, label}; always returns a dict."""
+        raw = self.items[i]
+        if isinstance(raw, dict):
+            return {"value": str(raw.get("value", "")), "label": str(raw.get("label", raw.get("text", "")))}
+        return {"value": "", "label": str(raw)}
 
 
 @dataclass
@@ -54,15 +65,47 @@ class Story:
     def source(self, source_id: str) -> Source | None:
         return next((s for s in self.sources if s.id == source_id), None)
 
+    def short_scenes(self, max_seconds: float = 58.0, words_per_second: float = 2.6) -> list[int]:
+        """Scene indexes for the vertical Short. Scenes marked short: true win; otherwise the
+        opening, the numbers and quotes, and the ending, trimmed to about max_seconds."""
+        marked = [i for i, s in enumerate(self.scenes) if s.short]
+        if marked:
+            return marked
+        if not self.scenes:
+            return []
+        first, last = 0, len(self.scenes) - 1
+        picks = [i for i, s in enumerate(self.scenes)
+                 if 0 < i < last and s.kind in ("stat", "quote", "compare", "milestones", "date")]
+        def secs(ids):
+            return sum(len(self.scenes[i].narration.split()) / words_per_second + 1.0 for i in ids)
+        chosen = [first] + ([last] if last != first else [])
+        for i in picks:
+            if secs(chosen + [i]) <= max_seconds:
+                chosen.append(i)
+        return sorted(set(chosen))
+
     @property
     def word_count(self) -> int:
         return sum(len(s.narration.split()) for s in self.scenes)
 
 
+def _known(cls, data: dict, where: str) -> dict:
+    from dataclasses import fields
+    names = {f.name for f in fields(cls)}
+    extra = sorted(set(data) - names)
+    if extra:
+        raise ValueError(f"{where}: unknown field{'s' if len(extra) > 1 else ''} {', '.join(extra)}")
+    return data
+
+
 def load_story(path: Path) -> Story:
     data = yaml.safe_load(Path(path).read_text())
-    sources = [Source(**s) for s in data.pop("sources", [])]
-    scenes = [Scene(**s) for s in data.pop("scenes", [])]
+    if not isinstance(data, dict):
+        raise ValueError("The story file should be a set of fields such as id, channel, title and scenes.")
+    sources = [Source(**_known(Source, s, f"source {i}")) for i, s in enumerate(data.pop("sources", None) or [], 1)]
+    scenes = [Scene(**_known(Scene, s, f"scene {i}")) for i, s in enumerate(data.pop("scenes", None) or [], 1)]
+    data["tags"] = [str(t) for t in data.get("tags") or []]
+    _known(Story, data | {"sources": 0, "scenes": 0, "path": 0}, "story")
     for key in ("accessed",):
         for s in sources:
             s.accessed = str(s.accessed)

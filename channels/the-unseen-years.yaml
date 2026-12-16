@@ -1,7 +1,7 @@
 slug: the-unseen-years
 name: The Unseen Years
 tagline: Every overnight success took years nobody saw.
-handle: "@TheUnseenYears"
+handle: "@UnseenYearsStories"
 palette:
   bg: "#15171A"
   text: "#EFE6D2"
@@ -17,5 +17,11 @@ voice:
   voice: bm_george
   speed: 0.95
 music:
-  track: null            # path to a licensed track; needs a .licence.txt beside it
-  volume: 0.12
+  # An original ambient bed generated on this computer (warm, tense, minimal or off),
+  # or a licensed track: set track to its path and add <track>.licence.txt beside it.
+  generate: warm
+  track: null
+  volume: 0.18           # gain on the bed; generated beds are made at -24 LUFS, like the narration
+transition: fade         # fade | fadeblack | dissolve | smoothleft | wipeleft
+shorts:
+  enabled: true

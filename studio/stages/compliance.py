@@ -11,7 +11,7 @@ from pathlib import Path
 from ..config import Channel
 from ..story import SCENE_KINDS, Story
 
-NEEDS_SOURCE = {"stat", "quote", "date"}
+NEEDS_SOURCE = {"stat", "quote", "date", "compare", "milestones"}
 VAGUE_CLAIMS = re.compile(r"\b(studies show|scientists say|experts agree|research proves|statistics show)\b", re.I)
 HYPE = re.compile(r"\b(guaranteed|get rich|overnight millionaire|secret they don'?t want)\b", re.I)
 
@@ -61,6 +61,14 @@ def check(story: Story, channel: Channel) -> list[Issue]:
                 issues.append(Issue("error", n, f"Image file {scene.image!r} was not found."))
             elif not licence_file(path).exists():
                 issues.append(Issue("error", n, f"Image {scene.image!r} has no licence note ({licence_file(path).name})."))
+        if scene.kind == "compare" and (len(scene.items) != 2 or not all(scene.item(k)["value"] for k in range(len(scene.items)))):
+            issues.append(Issue("error", n, "A comparison needs exactly two items, each with a value."))
+        if scene.kind == "milestones" and not (2 <= len(scene.items) <= 5 and all(scene.item(k)["value"] for k in range(len(scene.items)))):
+            issues.append(Issue("error", n, "Milestones need 2 to 5 items, each with a value such as a year."))
+        if scene.kind == "list" and not 2 <= len(scene.items) <= 5:
+            issues.append(Issue("error", n, "A list needs 2 to 5 items."))
+        if scene.hold < 0 or scene.hold > 10:
+            issues.append(Issue("error", n, "hold should be between 0 and 10 seconds."))
         if scene.kind != "end" and not scene.narration.strip():
             issues.append(Issue("warning", n, "No narration, so the scene will run silent."))
         if len(scene.narration.split()) > 70:
@@ -70,6 +78,12 @@ def check(story: Story, channel: Channel) -> list[Issue]:
             issues.append(Issue("error", n, "Vague claim such as 'studies show' with no source."))
         if HYPE.search(text):
             issues.append(Issue("warning", n, "Hype wording can read as misleading. Consider rewording."))
+
+    if story.scenes:
+        short_ids = story.short_scenes()
+        est = sum(len(story.scenes[i].narration.split()) / 2.6 + 1.0 for i in short_ids)
+        if est > 175:
+            issues.append(Issue("warning", None, f"The Short would run about {est:.0f} seconds; YouTube Shorts can be up to 3 minutes. Mark fewer scenes with short: true."))
 
     track = channel.music.get("track")
     if track:

@@ -32,6 +32,7 @@ sources:
     accessed: 2026-12-16
 scenes:
   - kind: title
+    short: true
     title: "$1 million"
     subtitle: "The offer Infosys almost took"
     narration: "In 1990, the founders of a small Indian software company sat down to decide whether to sell it for one million dollars. This is the story of the years before that meeting, and why they did not sell."
@@ -48,6 +49,7 @@ scenes:
     fact: true
     sources: [wiki-infosys, cw-2006]
   - kind: stat
+    short: true
     value: "Rs 10,000"
     label: "from Sudha Murty's savings"
     narration: "Much of the money to start came from Murthy's wife, Sudha Murty. She had 10,250 rupees in savings. She kept 250, and gave him the rest."
@@ -69,6 +71,7 @@ scenes:
     title: "The offer"
     narration: "Then, in 1990, came the offer."
   - kind: date
+    short: true
     value: "1990"
     label: "A chilly Saturday morning"
     narration: "On a chilly Saturday morning in the winter of 1990, five of the seven founders met in their small office in a leafy Bangalore suburb. The question was whether to sell Infosys for one million dollars."
@@ -80,12 +83,14 @@ scenes:
     fact: true
     sources: [murthy-nyu]
   - kind: quote
+    short: true
     text: "If they were all bent upon selling the company, I said, I would buy out all my colleagues."
     attribution: "N. R. Narayana Murthy, 2007"
     narration: "In his words: if they were all bent upon selling the company, I said, I would buy out all my colleagues."
     fact: true
     sources: [murthy-nyu]
   - kind: text
+    short: true
     text: "A stunned silence."
     narration: "He remembers a stunned silence in the room. After about an hour of argument, the others changed their minds. Infosys was not sold."
     fact: true
@@ -118,4 +123,5 @@ scenes:
     fact: true
     sources: [murthy-nyu]
   - kind: end
+    short: true
     narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

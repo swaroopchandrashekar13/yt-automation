@@ -1,7 +1,7 @@
 slug: fortune-and-folly
 name: Fortune & Folly
 tagline: How fortunes are really made, and lost.
-handle: "@FortuneAndFolly"
+handle: "@FortuneAndFollyDocs"
 palette:
   bg: "#0F2A22"
   text: "#F4EFE3"
@@ -17,5 +17,11 @@ voice:
   voice: am_michael
   speed: 0.95
 music:
+  # An original ambient bed generated on this computer (warm, tense, minimal or off),
+  # or a licensed track: set track to its path and add <track>.licence.txt beside it.
+  generate: minimal
   track: null
-  volume: 0.12
+  volume: 0.18           # gain on the bed; generated beds are made at -24 LUFS, like the narration
+transition: fadeblack
+shorts:
+  enabled: true

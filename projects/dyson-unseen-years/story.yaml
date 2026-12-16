@@ -25,6 +25,7 @@ sources:
     accessed: 2026-12-16
 scenes:
   - kind: title
+    short: true
     title: "5,127"
     subtitle: "The years before the first Dyson"
     narration: "Before the vacuum cleaner that made his name, James Dyson built 5,127 prototypes. By his own count, 5,126 of them failed. This is the story of the years nobody saw."
@@ -55,12 +56,14 @@ scenes:
     title: "A clogged filter"
     narration: "The idea that changed his life started as a small, annoying problem."
   - kind: date
+    short: true
     value: "1978"
     label: "A problem in the paint shop"
     narration: "In 1978, the Ballbarrow frames were being sprayed with powder paint, and the excess powder kept clogging the filter. It was wasteful, so Dyson looked for a better way."
     fact: true
     sources: [dyson-jd]
   - kind: text
+    short: true
     text: "A cyclone at a timber mill."
     narration: "He remembered an expensive industrial cyclone he had seen at a local timber mill. So he built his own, 25 feet tall."
     fact: true
@@ -75,6 +78,7 @@ scenes:
     title: "5,127 attempts"
     narration: "What came next took years."
   - kind: stat
+    short: true
     value: "5,127"
     label: "prototypes before production"
     narration: "Build, test, fail, start again. Dyson's own website puts it at four years and 5,127 prototypes before the first cyclonic vacuum was ready for production."
@@ -101,12 +105,14 @@ scenes:
     title: "In business"
     narration: "So, once again, he did it himself."
   - kind: date
+    short: true
     value: "1993"
     label: "DC01 launches"
     narration: "In 1993, his first mass-produced vacuum cleaner, the DC01, was launched. Dyson was in business."
     fact: true
     sources: [dyson-jd]
   - kind: text
+    short: true
     text: "Fifteen years after a clogged filter."
     narration: "It is easy to look at the DC01 and see an overnight success. It came fifteen years after a clogged filter in a paint shop."
     fact: true
@@ -118,4 +124,5 @@ scenes:
     fact: true
     sources: [dyson-jd]
   - kind: end
+    short: true
     narration: "This is The Unseen Years. Every fact in this video is listed, with its source, in the description."

@@ -23,7 +23,7 @@ function watch(pid) {
     document.querySelectorAll(`[data-pid="${pid}"]`).forEach(el => {
       const bar = $(".bar > i", el), note = $(".progress-note", el), badge = $(".badge", el);
       if (badge) { badge.textContent = s.status_label; badge.className = `badge t-${s.tone}`; }
-      if (s.job && s.status === "generating") {
+      if (s.job && s.busy) {
         el.classList.add("running");
         if (bar) bar.style.width = Math.round((s.job.progress || 0) * 100) + "%";
         if (note) note.textContent = s.stage_label + "…";
@@ -36,7 +36,7 @@ function watch(pid) {
       steps.forEach(li => { const now = li.dataset.stage === s.job.stage; li.className = now ? "now" : (hit ? "" : "done"); if (now) hit = true;
         $(".ic", li).textContent = now ? "◉" : (li.className === "done" ? "✓" : "○"); });
     }
-    if (s.status === "generating") setTimeout(tick, 1500);
+    if (s.busy) setTimeout(tick, 1500);
     else if (document.body.dataset.watching === pid || document.querySelector(`[data-pid="${pid}"].running`)) location.reload();
   };
   document.body.dataset.watching = pid; tick();
@@ -59,4 +59,15 @@ async function review(pid, decision) {
 async function publish(pid) {
   const { data } = await api(`/api/projects/${pid}/publish`);
   toast(data.error || "Done");
+}
+
+async function renderAll(btn, channel) {
+  btn.disabled = true;
+  const { ok, data } = await api(`/api/render-all${channel ? "?channel=" + encodeURIComponent(channel) : ""}`);
+  btn.disabled = false;
+  if (!ok) { toast("Couldn't queue the renders"); return; }
+  const n = data.queued.length, k = data.skipped.length;
+  toast(n ? `Queued ${n} video${n > 1 ? "s" : ""}. They render one after another.` + (k ? ` ${k} need fixes first.` : "")
+          : (k ? `Nothing queued: ${k} stor${k > 1 ? "ies need" : "y needs"} fixes first.` : "Nothing waiting to render."));
+  if (n) setTimeout(() => location.reload(), 900);
 }
