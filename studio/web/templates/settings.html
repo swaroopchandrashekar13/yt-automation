@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Settings · Studio{% endblock %}
+{% block main %}
+<h1>Settings</h1><p class="sub">{% if request.query_params.get('saved') %}Saved.{% else %}How the studio runs on this computer.{% endif %}</p>
+<div class="split" style="grid-template-columns:minmax(0,1fr) 380px">
+<form method="post" action="/settings" class="panel">
+  <h2>Spending and publishing</h2>
+  <label>Monthly budget for paid tools (US dollars)</label>
+  <input type="number" name="monthly_budget_usd" min="0" step="1" value="{{ settings.monthly_budget_usd|int }}">
+  <p class="progress-note">At $0 the studio only uses free tools. Nothing paid runs without your approval.</p>
+  <div class="switch"><input type="checkbox" name="burn_captions" id="bc" {{ 'checked' if settings.get('burn_captions', True) }}><label for="bc" style="margin:0">Burn captions into the video. A separate caption file is always made too.</label></div>
+  <div class="switch"><input type="checkbox" name="publish_enabled" id="pe" {{ 'checked' if settings.publish_enabled }}><label for="pe" style="margin:0">Allow publishing to YouTube. Each video still needs your approval first.</label></div>
+  <div class="switch"><input type="checkbox" name="confirm_publish" id="cp"><label for="cp" style="margin:0">I understand published videos are public on my channel.</label></div>
+  <button class="btn-primary" type="submit" style="margin-top:8px">Save</button>
+</form>
+<div>
+  <div class="panel"><h2>Tools on this computer</h2>
+    <ul class="checks">
+      <li><span class="{{ 'ok' if engines.ffmpeg else 'err' }}">{{ '✓' if engines.ffmpeg else '✕' }}</span>FFmpeg (video)</li>
+      <li><span class="{{ 'ok' if engines.kokoro else 'wrn' }}">{{ '✓' if engines.kokoro else '!' }}</span>Kokoro voice{% if not engines.kokoro %}: model files not found in {{ models_dir }}{% endif %}</li>
+      <li><span class="{{ 'ok' if engines.espeak else 'wrn' }}">{{ '✓' if engines.espeak else '!' }}</span>espeak-ng draft voice</li>
+    </ul>
+  </div>
+</div>
+</div>
+{% endblock %}

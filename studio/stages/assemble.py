@@ -1,0 +1,91 @@
+"""Turns scene frames and narration into the finished video with FFmpeg."""
+from __future__ import annotations
+
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+XFADE = 0.5
+
+
+@dataclass
+class Shot:
+    still: Path
+    audio: Path
+    audio_len: float
+    lead: float
+    tail: float
+    start: float = 0.0   # filled in by plan()
+
+    @property
+    def length(self) -> float:
+        return self.lead + self.audio_len + self.tail
+
+
+def plan(shots: list[Shot]) -> float:
+    """Sets each shot's start time (shots overlap by the cross-fade) and returns the total length."""
+    t = 0.0
+    for i, s in enumerate(shots):
+        s.start = t
+        t += s.length - (XFADE if i < len(shots) - 1 else 0)
+    return t
+
+
+def run(cmd: list[str], log=None) -> None:
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        tail = "\n".join(proc.stderr.strip().splitlines()[-12:])
+        raise RuntimeError(f"FFmpeg failed:\n{tail}")
+
+
+def render_shot(shot: Shot, index: int, out: Path, width: int, height: int, fps: int) -> None:
+    frames = max(2, round(shot.length * fps))
+    zoom = "1.0+0.055*on/{n}" if index % 2 == 0 else "1.055-0.055*on/{n}"
+    vf = (f"zoompan=z='{zoom.format(n=frames)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          f":d={frames}:s={width}x{height}:fps={fps},format=yuv420p")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(shot.still), "-vf", vf, "-frames:v", str(frames),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-r", str(fps), str(out)])
+
+
+def assemble(shots: list[Shot], clips: list[Path], out: Path, total: float, subtitles: Path | None,
+             fonts_dir: Path, music: Path | None = None, music_volume: float = 0.12) -> None:
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for c in clips:
+        cmd += ["-i", str(c)]
+    for s in shots:
+        cmd += ["-i", str(s.audio)]
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", str(music)]
+    n = len(shots)
+    parts = []
+    # video: chain of cross-fades
+    prev = "[0:v]"
+    for i in range(1, n):
+        label = f"[v{i}]"
+        parts.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={shots[i].start:.3f}{label}")
+        prev = label
+    video = prev
+    if subtitles is not None:
+        sub = str(subtitles).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+        fd = str(fonts_dir).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+        parts.append(f"{video}subtitles='{sub}':fontsdir='{fd}'[vout]")
+        video = "[vout]"
+    # audio: each narration placed at its shot's start plus lead-in
+    mix_inputs = []
+    for i, s in enumerate(shots):
+        delay = int((s.start + s.lead) * 1000)
+        parts.append(f"[{n + i}:a]aresample=48000,adelay={delay}|{delay}[a{i}]")
+        mix_inputs.append(f"[a{i}]")
+    parts.append(f"{''.join(mix_inputs)}amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur={total:.3f}[voice]")
+    if music:
+        parts.append(f"[{2 * n}:a]aresample=48000,volume={music_volume},atrim=0:{total:.3f},"
+                     f"afade=t=in:d=1.5,afade=t=out:st={max(0, total - 3):.3f}:d=3[bed]")
+        parts.append("[voice][bed]amix=inputs=2:normalize=0:duration=first[mixed]")
+        audio = "[mixed]"
+    else:
+        audio = "[voice]"
+    parts.append(f"{audio}loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    cmd += ["-filter_complex", ";".join(parts), "-map", video, "-map", "[aout]",
+            "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+    run(cmd)

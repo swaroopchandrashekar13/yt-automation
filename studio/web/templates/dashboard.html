@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block main %}
+{% set ch = channels.get(active) %}
+<div class="row"><div>
+  <h1>{{ ch.name if ch else "Today" }}</h1>
+  <p class="sub">{% if ch %}{{ ch.tagline }}{% else %}
+    {% if counts.ready_for_review %}{{ counts.ready_for_review }} video{{ 's' if counts.ready_for_review != 1 }} ready for your review.
+    {% elif counts.generating %}Videos are in production. Nothing needs you yet.
+    {% else %}Nothing needs you right now. Pick a story and press Generate.{% endif %}{% endif %}</p>
+</div><div class="spacer"></div><a class="btn btn-primary" href="/new">New story</a></div>
+
+<div class="tiles">
+  <div class="tile"><div class="n">{{ counts.ready_for_review }}</div><div class="l">Ready for review</div></div>
+  <div class="tile"><div class="n">{{ counts.generating }}</div><div class="l">In production</div></div>
+  <div class="tile"><div class="n">{{ counts.approved }}</div><div class="l">Approved, not published</div></div>
+  <div class="tile"><div class="n">{{ counts.failed + counts.changes_requested }}</div><div class="l">Need a fix or changes</div></div>
+</div>
+
+{% if projects %}
+<div class="grid">
+{% for p in projects %}{% set c = channels.get(p.channel) %}
+  <div class="card {{ 'running' if p.status == 'generating' }}" data-pid="{{ p.id }}">
+    <a href="/projects/{{ p.id }}" class="thumb" style="{% if p.thumb_url %}background-image:url('{{ p.thumb_url }}'){% endif %}">
+      {% if not p.thumb_url %}No video yet{% endif %}
+      {% if p.duration %}<span class="dur">{{ (p.duration // 60)|int }}:{{ '%02d'|format((p.duration % 60)|int) }}</span>{% endif %}
+    </a>
+    <div class="body">
+      <div class="meta"><i class="dot" style="background:{{ c.palette.accent if c else '#888' }}"></i>{{ c.name if c else p.channel }}<span class="spacer"></span>
+        <span class="badge t-{{ p.tone }}">{{ p.status_label }}</span></div>
+      <a class="title" href="/projects/{{ p.id }}">{{ p.title }}</a>
+      {% if p.status == 'generating' %}
+        <div class="bar"><i style="width:{{ ((p.job.progress or 0) * 100)|int }}%"></i></div>
+        <div class="progress-note">{{ p.stage_label }}…</div>
+      {% endif %}
+      <div class="actions">
+        {% if p.status == 'ready_for_review' %}<a class="btn btn-primary btn-sm" href="/projects/{{ p.id }}">Review</a>
+        {% elif p.status != 'generating' %}<button class="btn-sm" onclick="generate('{{ p.id }}', this)">{{ 'Generate' if p.status == 'idea' else 'Regenerate' }}</button>{% endif %}
+        <a class="btn btn-sm" href="/projects/{{ p.id }}/edit">Edit story</a>
+      </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty">No stories here yet.<br><br><a class="btn btn-primary" href="/new">Start a story</a></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script>
+document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".card.running").forEach(c => watch(c.dataset.pid)));
+</script>{% endblock %}

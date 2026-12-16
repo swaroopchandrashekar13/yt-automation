@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}New story · Studio{% endblock %}
+{% block main %}
+<h1>New story</h1><p class="sub">Start with the sources. Every fact in the video has to point to one of them.</p>
+<form method="post" action="/new" class="panel" style="max-width:720px">
+  <label>Channel</label>
+  <select name="channel">{% for slug, ch in channels.items() %}<option value="{{ slug }}">{{ ch.name }}</option>{% endfor %}</select>
+  <label>Working title</label><input name="title" required placeholder="What really happened to Isaac Newton's money">
+  <label>One-line summary</label><input name="summary" placeholder="What the viewer learns, in a sentence">
+  <label>Sources, one per line as Title | link</label>
+  <textarea name="sources" rows="5" placeholder="Newton and the Mint (University of Oxford) | https://..."></textarea>
+  <div class="row" style="margin-top:18px"><button class="btn-primary" type="submit">Create and write scenes</button></div>
+</form>
+{% endblock %}

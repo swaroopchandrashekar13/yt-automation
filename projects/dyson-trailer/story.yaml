@@ -1,0 +1,54 @@
+# A short trailer-length demo for The Unseen Years.
+# Every factual line lists the source it rests on. Compliance fails a scene
+# that states a fact (fact: true) without a source, and a quote or stat
+# scene without one.
+id: dyson-trailer
+channel: the-unseen-years
+title: "5,127 prototypes: the years before the first Dyson"
+summary: >
+  A one-minute trailer for the Dyson pilot, built only from facts on
+  James Dyson's own page.
+ai_disclosure: true        # narration voice is synthetic
+sources:
+  - id: dyson-jd
+    title: "James Dyson (dyson.com)"
+    url: https://www.dyson.com/james-dyson
+    accessed: 2026-12-16
+scenes:
+  - kind: title
+    title: "5,127"
+    subtitle: "The years before the first Dyson"
+    narration: "5,127. That is how many prototypes it took."
+    fact: true
+    sources: [dyson-jd]
+  - kind: date
+    value: "1978"
+    label: "The idea"
+    narration: "In 1978, James Dyson was frustrated. The bag in his new vacuum cleaner kept clogging with dust and dirt."
+    fact: true
+    sources: [dyson-jd]
+  - kind: text
+    text: "A 25-foot cyclone at a timber mill."
+    narration: "He had seen an industrial cyclone at a local timber mill. So he built his own, 25 feet tall, to pull the waste powder away."
+    fact: true
+    sources: [dyson-jd]
+  - kind: stat
+    value: "5,127"
+    label: "prototypes over four years"
+    narration: "Then came four years and 5,127 prototypes, before the first cyclonic vacuum was ready for production."
+    fact: true
+    sources: [dyson-jd]
+  - kind: date
+    value: "1993"
+    label: "DC01 launches"
+    narration: "And in 1993, his first mass-produced vacuum, the DC01, finally launched."
+    fact: true
+    sources: [dyson-jd]
+  - kind: quote
+    text: "Enjoy failure and learn from it. You never learn from success."
+    attribution: "James Dyson"
+    narration: "His own words: enjoy failure and learn from it. You never learn from success."
+    fact: true
+    sources: [dyson-jd]
+  - kind: end
+    narration: "This is The Unseen Years. The full story is coming soon."

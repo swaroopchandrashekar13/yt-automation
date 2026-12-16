@@ -1,0 +1,55 @@
+"""Upload-ready metadata: title, description with sources, chapters, disclosure."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..config import Channel
+from ..story import Story
+
+
+def _clock(sec: float) -> str:
+    m, s = divmod(int(sec), 60)
+    return f"{m}:{s:02d}"
+
+
+def chapters(story: Story, starts: list[float], total: float) -> list[tuple[str, str]]:
+    """YouTube shows chapters only with at least 3, the first at 0:00, each 10 s or longer."""
+    marks = [(starts[i], s.title or s.label) for i, s in enumerate(story.scenes) if s.kind == "chapter"]
+    if not marks:
+        return []
+    marks = [(0.0, "Intro")] + [m for m in marks if m[0] > 0]
+    ends = [m[0] for m in marks[1:]] + [total]
+    if len(marks) < 3 or any(e - m[0] < 10 for m, e in zip(marks, ends)):
+        return []
+    return [(_clock(t), name) for t, name in marks]
+
+
+def build(story: Story, channel: Channel, starts: list[float], total: float, issues: list[dict],
+          voice_engine: str, out_dir: Path) -> dict:
+    lines = [story.summary.strip(), ""] if story.summary else []
+    chaps = chapters(story, starts, total)
+    if chaps:
+        lines += ["Chapters"] + [f"{t} {name}" for t, name in chaps] + [""]
+    lines.append("Sources")
+    for src in story.sources:
+        lines.append(f"- {src.title}" + (f": {src.url}" if src.url else "") + (f" (accessed {src.accessed})" if src.accessed else ""))
+    lines += ["", "Narration in this video uses a synthetic voice." if story.ai_disclosure else "",
+              f"{channel.name}: {channel.tagline}"]
+    meta = {
+        "project": story.id,
+        "channel": channel.slug,
+        "title": story.title[:100],
+        "description": "\n".join(l for l in lines if l is not None).strip(),
+        "tags": [],
+        "made_for_kids": False,
+        "altered_or_synthetic_disclosure": story.ai_disclosure,
+        "voice_engine": voice_engine,
+        "duration_seconds": round(total, 2),
+        "chapters": chaps,
+        "compliance": issues,
+        "privacy": "private",
+    }
+    (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
+    (out_dir / "description.txt").write_text(meta["description"])
+    return meta

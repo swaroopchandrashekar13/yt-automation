@@ -1,0 +1,21 @@
+slug: hard-light
+name: Hard Light
+tagline: Stories of people who did the hard thing.
+handle: "@HardLightStories"
+palette:
+  bg: "#0B0B0C"
+  text: "#F5F5F2"
+  accent: "#C8372D"
+  muted: "#8A9199"
+fonts:
+  title: brand/fonts/ArchivoNarrow.ttf
+  body: brand/fonts/SourceSerif4.ttf
+  body_strong: brand/fonts/SourceSerif4.ttf
+motif: beam
+voice:
+  engine: kokoro
+  voice: am_adam
+  speed: 1.0
+music:
+  track: null
+  volume: 0.12

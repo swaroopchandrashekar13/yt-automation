@@ -1,0 +1,133 @@
+"""SQLite records for projects, render jobs, reviews and costs."""
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+from contextlib import contextmanager
+from datetime import datetime, timezone
+
+from . import config
+
+_LOCK = threading.Lock()
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS projects (
+  id TEXT PRIMARY KEY,
+  channel TEXT NOT NULL,
+  title TEXT NOT NULL,
+  story_path TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'idea',
+  video_path TEXT,
+  thumb_path TEXT,
+  duration REAL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS jobs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT NOT NULL,
+  status TEXT NOT NULL,           -- queued | running | done | failed
+  stage TEXT,
+  progress REAL DEFAULT 0,
+  log TEXT DEFAULT '',
+  error TEXT,
+  started_at TEXT,
+  finished_at TEXT
+);
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT NOT NULL,
+  decision TEXT NOT NULL,         -- approve | revise | reject
+  note TEXT,
+  at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS costs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT,
+  item TEXT NOT NULL,
+  usd REAL NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+@contextmanager
+def connect():
+    config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with _LOCK:
+        con = sqlite3.connect(config.DB_PATH)
+        con.row_factory = sqlite3.Row
+        try:
+            con.executescript(SCHEMA)
+            yield con
+            con.commit()
+        finally:
+            con.close()
+
+
+def rows(sql: str, *args) -> list[dict]:
+    with connect() as con:
+        return [dict(r) for r in con.execute(sql, args).fetchall()]
+
+
+def row(sql: str, *args) -> dict | None:
+    found = rows(sql, *args)
+    return found[0] if found else None
+
+
+def execute(sql: str, *args) -> int:
+    with connect() as con:
+        return con.execute(sql, args).lastrowid
+
+
+# --- settings ---------------------------------------------------------------
+
+def get_settings() -> dict:
+    values = dict(config.DEFAULT_SETTINGS)
+    for r in rows("SELECT key, value FROM settings"):
+        values[r["key"]] = json.loads(r["value"])
+    return values
+
+
+def set_setting(key: str, value) -> None:
+    execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", key, json.dumps(value))
+
+
+# --- projects ---------------------------------------------------------------
+
+def upsert_project(pid: str, channel: str, title: str, story_path: str) -> None:
+    if row("SELECT id FROM projects WHERE id = ?", pid):
+        execute("UPDATE projects SET channel=?, title=?, story_path=?, updated_at=? WHERE id=?",
+                channel, title, story_path, now(), pid)
+    else:
+        execute("INSERT INTO projects (id, channel, title, story_path, updated_at) VALUES (?,?,?,?,?)",
+                pid, channel, title, story_path, now())
+
+
+def set_project(pid: str, **fields) -> None:
+    fields["updated_at"] = now()
+    cols = ", ".join(f"{k}=?" for k in fields)
+    execute(f"UPDATE projects SET {cols} WHERE id=?", *fields.values(), pid)
+
+
+def latest_job(pid: str) -> dict | None:
+    return row("SELECT * FROM jobs WHERE project_id=? ORDER BY id DESC LIMIT 1", pid)
+
+
+def add_review(pid: str, decision: str, note: str = "") -> None:
+    execute("INSERT INTO reviews (project_id, decision, note, at) VALUES (?,?,?,?)", pid, decision, note, now())
+
+
+def add_cost(pid: str | None, item: str, usd: float) -> None:
+    execute("INSERT INTO costs (project_id, item, usd, at) VALUES (?,?,?,?)", pid, item, usd, now())
+
+
+def month_spend() -> float:
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    r = row("SELECT COALESCE(SUM(usd),0) AS total FROM costs WHERE substr(at,1,7)=?", month)
+    return float(r["total"]) if r else 0.0

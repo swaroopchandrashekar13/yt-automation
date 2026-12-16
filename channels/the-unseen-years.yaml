@@ -1,0 +1,21 @@
+slug: the-unseen-years
+name: The Unseen Years
+tagline: Every overnight success took years nobody saw.
+handle: "@TheUnseenYears"
+palette:
+  bg: "#15171A"
+  text: "#EFE6D2"
+  accent: "#D98E2B"
+  muted: "#4A5A6A"
+fonts:
+  title: brand/fonts/Fraunces.ttf
+  body: brand/fonts/Inter-Regular.otf
+  body_strong: brand/fonts/Inter-SemiBold.otf
+motif: timeline          # timeline | ledger | beam
+voice:
+  engine: kokoro         # kokoro | espeak | silent
+  voice: bm_george
+  speed: 0.95
+music:
+  track: null            # path to a licensed track; needs a .licence.txt beside it
+  volume: 0.12

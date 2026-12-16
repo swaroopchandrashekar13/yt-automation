@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} · Studio{% endblock %}
+{% block main %}
+{% set errors = issues|selectattr('level', 'equalto', 'error')|list %}
+{% set warnings = issues|selectattr('level', 'equalto', 'warning')|list %}
+<div class="row" style="margin-bottom:6px">
+  <a href="/?channel={{ channel.slug }}" class="meta" style="color:var(--text-2)"><i class="dot" style="background:{{ channel.palette.accent }}"></i>&nbsp;{{ channel.name }}</a>
+</div>
+<div class="row" data-pid="{{ p.id }}">
+  <h1 style="max-width:820px">{{ p.title }}</h1><span class="spacer"></span><span class="badge t-{{ p.tone }}">{{ p.status_label }}</span>
+</div>
+<p class="sub">{{ story.summary }}</p>
+
+<div class="split">
+<div>
+  {% if p.status == 'generating' %}
+  <div class="stage-wait" data-pid="{{ p.id }}">
+    <h2 style="margin:0">Making the video</h2>
+    <div class="bar"><i style="width:{{ ((p.job.progress or 0) * 100)|int }}%"></i></div>
+    <ul class="steps">{% for key, name in stages %}<li data-stage="{{ key }}"><span class="ic">○</span>{{ name }}</li>{% endfor %}</ul>
+    <p class="progress-note">You can leave this page. The render keeps going.</p>
+  </div>
+  {% elif p.video_url %}
+  <video class="player" controls preload="metadata" poster="{{ p.thumb_url }}" src="{{ p.video_url }}?v={{ p.updated_at }}"></video>
+  {% else %}
+  <div class="stage-wait">
+    <h2 style="margin:0">No video yet</h2>
+    <p class="progress-note">Check the scenes with a storyboard first. It takes seconds and doesn't record any narration.</p>
+  </div>
+  {% endif %}
+
+  <div class="row" style="margin:16px 0 22px">
+    {% if p.status != 'generating' %}
+    <button class="{{ 'btn-primary' if not p.video_url }}" onclick="generate('{{ p.id }}', this)" {{ 'disabled' if errors }}>{{ 'Generate video' if not p.video_url else 'Regenerate' }}</button>
+    {% endif %}
+    <button onclick="storyboard('{{ p.id }}', this)">Preview storyboard</button>
+    <a class="btn" href="/projects/{{ p.id }}/edit">Edit story</a>
+    {% if p.video_url %}<a class="btn" href="{{ p.video_url }}" download>Download</a>{% endif %}
+    {% if errors %}<span class="progress-note err">Fix {{ errors|length }} problem{{ 's' if errors|length != 1 }} before generating.</span>{% endif %}
+  </div>
+
+  <div class="panel" id="frames-panel" {{ 'hidden' if not frames }}>
+    <h2>Storyboard</h2><div class="frames" id="frames">{% for f in frames %}<img src="{{ f }}">{% endfor %}</div>
+  </div>
+
+  <div class="panel">
+    <h2>Scenes <span class="progress-note">· {{ story.scenes|length }} scenes, {{ story.word_count }} words</span></h2>
+    <ol class="scenes">
+    {% for s in story.scenes %}
+      <li><div class="no">{{ loop.index }}</div><div>
+        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}</div>
+        {% if s.text %}<div style="color:var(--text-2)">On screen: {{ s.text }}</div>{% endif %}
+        <div class="say">{{ s.narration or '(no narration)' }}</div>
+        {% for sid in s.sources %}{% set src = story.source(sid) %}<span class="chip">{{ src.title if src else sid ~ ' (missing)' }}</span>{% endfor %}
+      </div></li>
+    {% endfor %}
+    </ol>
+  </div>
+
+  {% if p.job %}
+  <div class="panel"><h2>Production log</h2><div class="log" id="log">{{ p.job.log }}</div>
+  {% if p.job.status == 'failed' and p.job.error %}<p class="notice bad" style="margin-top:12px">{{ p.job.error.split('\n')[0] }}</p>{% endif %}</div>
+  {% endif %}
+</div>
+
+<div>
+  <div class="panel review">
+    <h2>Your review</h2>
+    {% if p.status == 'ready_for_review' %}
+      <p class="progress-note" style="margin-top:0">Watch it through, then decide. Approving doesn't publish anything.</p>
+      <textarea id="note" placeholder="What should change? Needed for Request changes."></textarea>
+      <div class="row">
+        <button class="btn-good" onclick="review('{{ p.id }}','approve')">Approve</button>
+        <button onclick="review('{{ p.id }}','revise')">Request changes</button>
+      </div>
+      <div style="margin-top:10px"><button class="btn-sm btn-danger" onclick="review('{{ p.id }}','reject')">Reject</button></div>
+    {% elif p.status == 'approved' %}
+      <p class="notice">Approved. It stays private until you publish it.</p>
+      <div style="margin-top:12px"><button onclick="publish('{{ p.id }}')" {{ 'disabled' if not settings.publish_enabled }}>Publish to YouTube</button></div>
+      {% if not settings.publish_enabled %}<p class="progress-note">Publishing is off. You can switch it on in Settings.</p>{% endif %}
+    {% elif p.status == 'changes_requested' %}
+      <p class="notice">You asked for changes. Edit the story, then regenerate.</p>
+    {% else %}
+      <p class="progress-note" style="margin:0">Review opens once the video is ready.</p>
+    {% endif %}
+    {% for r in reviews[:4] %}
+      <p class="progress-note" style="margin:12px 0 0"><b style="color:var(--text)">{{ {'approve':'Approved','revise':'Changes requested','reject':'Rejected'}[r.decision] }}</b> · {{ r.at[:16].replace('T',' ') }} UTC{% if r.note %}<br>{{ r.note }}{% endif %}</p>
+    {% endfor %}
+  </div>
+
+  <div class="panel">
+    <h2>Checks</h2>
+    <ul class="checks">
+      {% for i in issues %}<li><span class="{{ 'err' if i.level == 'error' else 'wrn' }}">{{ '✕' if i.level == 'error' else '!' }}</span><span>{% if i.scene %}Scene {{ i.scene }}: {% endif %}{{ i.message }}</span></li>{% endfor %}
+      {% if not errors %}<li><span class="ok">✓</span>Every factual scene names its source</li>{% endif %}
+      <li><span class="{{ 'ok' if story.ai_disclosure else 'err' }}">{{ '✓' if story.ai_disclosure else '✕' }}</span>Synthetic voice disclosed in the description</li>
+      <li><span class="ok">✓</span>No stock footage or music without a licence note</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Sources</h2>
+    {% for s in story.sources %}<p style="margin:0 0 10px;font-size:14px">{{ s.title }}<br>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener" style="color:var(--text-2);word-break:break-all">{{ s.url }}</a>{% endif %}{% if s.accessed %}<span class="progress-note"> · read {{ s.accessed }}</span>{% endif %}</p>
+    {% else %}<p class="progress-note">No sources yet.</p>{% endfor %}
+  </div>
+
+  {% if meta %}
+  <div class="panel">
+    <h2>Upload details</h2>
+    <div class="kv"><div>Title</div><div>{{ meta.title }}</div><div>Length</div><div>{{ (meta.duration_seconds // 60)|int }}:{{ '%02d'|format((meta.duration_seconds % 60)|int) }}</div>
+      <div>Voice</div><div>{{ meta.voice_engine }}{% if meta.voice_engine == 'espeak' %} (draft voice){% endif %}</div><div>Privacy</div><div>{{ meta.privacy }}</div></div>
+    <label>Description</label><div class="desc">{{ meta.description }}</div>
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}
+{% block scripts %}{% if p.status == 'generating' %}<script>document.addEventListener("DOMContentLoaded", () => watch("{{ p.id }}"));</script>{% endif %}{% endblock %}

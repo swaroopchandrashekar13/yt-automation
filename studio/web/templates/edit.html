@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit · {{ p.title }}{% endblock %}
+{% block main %}
+<div class="row"><div><h1>Edit story</h1><p class="sub">{{ p.title }}</p></div><span class="spacer"></span>
+  <a class="btn" href="/projects/{{ p.id }}">Back</a><button class="btn-primary" onclick="save(false)">Save</button></div>
+<div class="split">
+  <textarea id="story" class="editor" spellcheck="false">{{ text }}</textarea>
+  <div>
+    <div class="panel"><h2>Checks <span class="progress-note" id="stats"></span></h2><ul class="checks" id="checks"><li class="progress-note">Checking…</li></ul></div>
+    <div class="panel"><h2>Scene kinds</h2>
+      <div class="kv" style="grid-template-columns:90px 1fr;font-size:13px">
+        <div>title</div><div>title, subtitle</div><div>chapter</div><div>label, title</div>
+        <div>date</div><div>value (a year), label</div><div>stat</div><div>value, label</div>
+        <div>text</div><div>text on screen</div><div>quote</div><div>text, attribution</div>
+        <div>image</div><div>image file plus its .licence.txt</div><div>end</div><div>channel end card</div>
+      </div>
+      <p class="progress-note">Every scene can have narration, an optional speak line for how the voice should say it, fact: true, and sources: [ids].</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const pid = "{{ p.id }}"; let timer;
+function show(res) {
+  const ul = document.getElementById("checks");
+  if (!res.ok) { ul.innerHTML = `<li><span class="err">✕</span>${res.data.error || "Couldn't read the story"}</li>`; return; }
+  const d = res.data; document.getElementById("stats").textContent = `· ${d.scenes} scenes, ${d.words} words`;
+  ul.innerHTML = d.issues.length ? d.issues.map(i => `<li><span class="${i.level === 'error' ? 'err' : 'wrn'}">${i.level === 'error' ? '✕' : '!'}</span>${i.scene ? 'Scene ' + i.scene + ': ' : ''}${i.message}</li>`).join("")
+    : `<li><span class="ok">✓</span>Ready to generate</li>`;
+}
+async function save(dry) { const res = await api(`/api/projects/${pid}/story`, { text: document.getElementById("story").value, dry_run: dry }); show(res); if (!dry && res.ok) toast("Saved"); }
+document.addEventListener("DOMContentLoaded", () => {
+  const ta = document.getElementById("story");
+  ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => save(true), 600); });
+  ta.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save(false); }
+    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); } });
+  save(true);
+});
+</script>{% endblock %}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Studio{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">Studio<span>.</span></div>
+    <nav class="nav">
+      <a href="/" class="{{ 'on' if request.url.path == '/' and not active }}">Overview</a>
+      <a href="/new" class="{{ 'on' if request.url.path == '/new' }}">New story</a>
+      <a href="/settings" class="{{ 'on' if request.url.path == '/settings' }}">Settings</a>
+      <div class="head">Channels</div>
+      {% for slug, ch in channels.items() %}
+      <a href="/?channel={{ slug }}" class="{{ 'on' if active == slug }}"><i class="dot" style="background:{{ ch.palette.accent }}"></i>{{ ch.name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="foot">
+      Spend this month: ${{ '%.2f'|format(spend) }} of ${{ '%.2f'|format(settings.monthly_budget_usd) }}<br>
+      Publishing: {{ 'on, each video needs approval' if settings.publish_enabled else 'off' }}
+    </div>
+  </aside>
+  <main>{% block main %}{% endblock %}</main>
+</div>
+<div id="toast" class="toast"></div>
+{% block scripts %}{% endblock %}
+</body></html>

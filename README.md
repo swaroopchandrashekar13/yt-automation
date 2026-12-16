@@ -1,7 +1,14 @@
 # yt-automation
 
-Planning workspace for an approval-gated YouTube storytelling channel.
+An approval-gated studio for three documentary storytelling channels:
+The Unseen Years, Fortune & Folly and Hard Light.
 
-Status: Phase 16 (market validation) only. No production code yet; building starts after the brand, positioning and budget are approved.
+- `STUDIO.md`: how to set up and use the video pipeline and its dashboard.
+- `studio/`: the pipeline (checks, scenes, narration, captions, assembly, dashboard).
+- `channels/`: each channel's brand and voice settings.
+- `projects/`: sourced story packs, one folder per video.
+- `brand/`: logos, profile pictures, banners and the free fonts they use.
+- `research/phase-16-validation-report.md`: market research, positioning, risks and plans (16 Dec 2026).
 
-- `research/phase-16-validation-report.md`: market research, competitor analysis, positioning, SWOT, compliance risks, brand concepts, 30-day plan, production stack and pilot concepts (snapshot of 16 Dec 2026).
+Nothing is published automatically. Publishing is off until switched on in
+Settings, and each video still needs its own approval.
