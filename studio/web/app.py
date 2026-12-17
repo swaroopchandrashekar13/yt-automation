@@ -16,6 +16,8 @@ from .. import config, db, pipeline
 from ..config import load_channels
 from ..stages import compliance, voice
 from ..story import load_story
+from . import production_pages
+from .guard import guard
 
 HERE = Path(__file__).parent
 
@@ -26,10 +28,16 @@ async def lifespan(_app):
     # a render that was running when the app stopped can't still be running
     db.execute("UPDATE jobs SET status='failed', error='Stopped when the app closed' WHERE status IN ('running','queued')")
     db.execute("UPDATE projects SET status='failed' WHERE status IN ('generating','queued')")
+    # the production queue carries on from here: a story whose render was cut off is started again
+    production_pages.runner = production_pages.production.Runner()
+    production_pages.runner.start()
     yield
+    production_pages.runner.stop()
 
 
 app = FastAPI(title="Studio", lifespan=lifespan)
+app.middleware("http")(guard)
+app.include_router(production_pages.router)
 templates = Jinja2Templates(directory=HERE / "templates")
 config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
@@ -87,6 +95,13 @@ def ctx(request: Request, **extra) -> dict:
 # --- pages -------------------------------------------------------------------
 
 @app.get("/", response_class=HTMLResponse)
+def front(request: Request, channel: str = ""):
+    if channel:  # links from before the production page
+        return RedirectResponse(f"/stories?channel={channel}" if channel in load_channels() else "/stories")
+    return production_pages.front_page(request)
+
+
+@app.get("/stories", response_class=HTMLResponse)
 def dashboard(request: Request, channel: str = ""):
     pipeline.sync_projects()
     sql = "SELECT * FROM projects" + (" WHERE channel=?" if channel else "") + " ORDER BY updated_at DESC"

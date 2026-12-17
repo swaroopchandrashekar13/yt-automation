@@ -143,7 +143,7 @@ def check_thumbnail(raw, folder: Path) -> str:
         return ""
     name = str(raw).strip()
     rel = Path(name)
-    if rel.is_absolute() or ".." in rel.parts:
+    if rel.anchor or ".." in rel.parts:  # anchor: also catches /tmp/x.png on Windows
         raise ValueError(f"thumbnail: should be a file in the story's folder, such as thumbnail.png, not {name}")
     if rel.suffix.lower() not in THUMBNAIL_TYPES:
         raise ValueError(f"thumbnail: should be a PNG or JPG file, not {name}")

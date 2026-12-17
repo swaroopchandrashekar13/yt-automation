@@ -4,7 +4,7 @@
 {% set errors = issues|selectattr('level', 'equalto', 'error')|list %}
 {% set warnings = issues|selectattr('level', 'equalto', 'warning')|list %}
 <div class="row" style="margin-bottom:6px">
-  <a href="/?channel={{ channel.slug }}" class="meta" style="color:var(--text-2)"><i class="dot" style="background:{{ channel.palette.accent }}"></i>&nbsp;{{ channel.name }}</a>
+  <a href="/stories?channel={{ channel.slug }}" class="meta" style="color:var(--text-2)"><i class="dot" style="background:{{ channel.palette.accent }}"></i>&nbsp;{{ channel.name }}</a>
 </div>
 <div class="row" data-pid="{{ p.id }}">
   <h1 style="max-width:820px">{{ p.title }}</h1><span class="spacer"></span><span class="badge t-{{ p.tone }}">{{ p.status_label }}</span>

@@ -68,14 +68,18 @@ In VS Code: **File > Open Workspace from File** and pick
 story, Make (render then upload as Private), Make from Creator OS, Connect a
 channel, YouTube status, and both test suites.
 
-## 4. Start the dashboard
+## 4. Start both apps
 
 ```
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+start.cmd
 ```
 
-It opens http://127.0.0.1:8800. Add `-WithCreatorOs` to also start Creator OS on
-http://127.0.0.1:8000 in a second window. Its web pages need a one-time build with
+It starts Creator OS on http://127.0.0.1:8010 and the studio, and opens the dashboard at
+http://127.0.0.1:8800. Close the window, or press Ctrl+C, to stop both. `start.cmd -Phone` also
+shows a private link for your phone. [PRODUCTION.md](PRODUCTION.md) explains the production queue.
+
+`scripts\start.ps1` still starts the studio alone; its `-WithCreatorOs` starts Creator OS on
+http://127.0.0.1:8000 in a second window. Creator OS has its own web pages, which need a one-time build with
 Node.js (free): `cd ..\ai-creator-os\dashboard; npm ci; npm run build`.
 
 ## 5. Connect your channels (needed only to upload)

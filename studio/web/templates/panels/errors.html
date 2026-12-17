@@ -1,0 +1,10 @@
+{% set bad = s.videos|selectattr('status', 'in', ['failed', 'retrying', 'holding'])|list %}
+{% for v in bad %}
+<article class="entry" data-channel="{{ v.channel }}">
+  <h3>{{ v.title }}</h3>
+  <p class="quiet">{{ looks[v.channel].name }}, {{ v.stage_name|lower }}{% if v.status == 'failed' %}, failed after {{ v.attempts }} {{ 'try' if v.attempts == 1 else 'tries' }}{% elif v.status == 'retrying' %}, trying again{% else %}, on hold{% endif %}</p>
+  <p>{{ v.note }}</p>
+  {% if v.error and v.error != v.note %}<pre>{{ v.error }}</pre>{% endif %}
+  <div class="actions"><button data-post="/api/queue/{{ v.id }}/retry">Try again now</button></div>
+</article>
+{% else %}<p class="quiet">No errors, and nothing is on hold.</p>{% endfor %}

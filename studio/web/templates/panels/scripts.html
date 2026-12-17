@@ -1,0 +1,11 @@
+{% for p in projects %}
+<article class="entry" data-channel="{{ p.channel }}">
+  <h3>{{ p.title }}</h3>
+  <p class="quiet">{{ looks[p.channel].name if p.channel in looks else p.channel }}{% if p.story %}, {{ p.story.word_count }} words, {{ p.story.sources|length }} sources{% endif %}</p>
+  {% if p.story %}
+  <details class="inner"><summary>Script</summary>{% for sc in p.story.scenes if sc.narration %}<p>{{ sc.narration }}</p>{% endfor %}</details>
+  <details class="inner"><summary>Sources</summary><ul>{% for src in p.story.sources %}<li>{% if src.url.startswith('http') %}<a href="{{ src.url }}" target="_blank" rel="noopener noreferrer">{{ src.title }}</a>{% else %}{{ src.title }}{% endif %}</li>{% endfor %}</ul></details>
+  {% else %}<p>This story file has a mistake in it, so it can't be read.</p>{% endif %}
+  <div class="actions"><a href="/projects/{{ p.id }}">Open</a><a href="/projects/{{ p.id }}/edit">Edit the story</a></div>
+</article>
+{% else %}<p class="quiet">No scripts yet.</p>{% endfor %}

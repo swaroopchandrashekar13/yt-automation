@@ -27,7 +27,8 @@ STAGES = [
     ("motion", "Animating scenes"),
     ("assemble", "Mixing the final video"),
     ("short", "Making the vertical Short"),
-    ("package", "Writing title, description and thumbnail"),
+    ("thumbnail", "Making the thumbnail"),
+    ("package", "Writing title and description"),
 ]
 STAGE_NAMES = dict(STAGES)
 
@@ -203,9 +204,10 @@ def _generate(project_id: str, job: Job) -> Path:
         results[fmt.name] = _render_format(story, channel, fmt, job, out, work, audio, lengths, timings,
                                            fps, settings, used_clips)
 
-    job.stage("package", 0.97)
+    job.stage("thumbnail", 0.97)
     video, total, starts = results["main"]
     thumb = visuals.render_thumbnail(story, channel, out / "thumbnail.jpg")
+    job.stage("package", 0.98)
     package.build(story, channel, starts, total, [i.as_dict() for i in issues], engine, out)
     if "short" in results:
         package.build_short(story, channel, results["short"][1], engine, out)
@@ -247,7 +249,8 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
         else:
             lead = 0.9 if pos == 0 else 0.45
             tail = (2.2 if pos == last else 0.65) + scene.hold
-        shots.append(asm.Shot(stills[pos], audio[i], lengths[i], lead, tail))
+        shots.append(asm.Shot(stills[pos], audio[i], lengths[i], lead, tail,
+                              motion=(channel.look or {}).get("motion", "zoom")))
     total = asm.plan(shots)
     all_cues = []
     max_words = 5 if is_short else captions.MAX_WORDS
@@ -257,7 +260,7 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
     captions.write_srt(all_cues, out / f"captions{fmt.suffix}.srt")
     ass = work / f"captions{fmt.suffix}.ass"
     captions.write_ass(all_cues, ass, _font_family(channel.font_path("body")), fmt.width, fmt.height,
-                       channel.palette["text"])
+                       channel.palette["text"], (channel.look or {}).get("captions"))
 
     if not is_short:
         job.stage("motion", lo + span * 0.15)
@@ -287,7 +290,7 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
         if track:
             bed = config.ROOT / track
         elif mood and mood != "off":
-            bed = music.generate(mood, total + 1, out / "cache" / "music" / f"{mood}-{int(total + 1)}.wav")
+            bed = music.generate(mood, total + 1, out / "cache" / "music" / f"{mood}2-{int(total + 1)}.wav")
     video = out / f"{story.id}{fmt.suffix}.mp4"
     tmp_video = out / f".{story.id}{fmt.suffix}.part.mp4"
     asm.assemble(shots, clips, tmp_video, total, ass if settings.get("burn_captions", True) else None,

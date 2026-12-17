@@ -100,10 +100,16 @@ if ($HasCreatorOs) {
     & $VenvPy -m pip install -e (Join-Path $CreatorOsPath "backend") --quiet
     if ($LASTEXITCODE -ne 0) { throw "Installing Creator OS into .venv failed" }
     Ok "Creator OS installed into .venv (editable, so your changes there are picked up)"
+    # Creator OS gets its own port, so it never mixes with another one on port 8000.
+    $studioEnv = Join-Path $Root "studio.env"
+    if (-not ((Test-Path $studioEnv) -and (Select-String -Path $studioEnv -Pattern '^CREATOR_OS_URL=' -Quiet))) {
+        [System.IO.File]::AppendAllText($studioEnv, "CREATOR_OS_URL=http://127.0.0.1:8010`r`n")
+    }
     $default = Join-Path (Split-Path -Parent $Root) "ai-creator-os"
     if ((Resolve-Path $CreatorOsPath).Path -ne $default) {
         # Tell the studio where Creator OS lives (studio.env is never committed).
-        [System.IO.File]::WriteAllLines((Join-Path $Root "studio.env"), [string[]]@("CREATOR_OS_HOME=$((Resolve-Path $CreatorOsPath).Path)"))
+        $keep = @(Get-Content $studioEnv -Encoding UTF8 | Where-Object { $_ -notlike "CREATOR_OS_HOME=*" })
+        [System.IO.File]::WriteAllLines($studioEnv, [string[]](@("CREATOR_OS_HOME=$((Resolve-Path $CreatorOsPath).Path)") + $keep))
         Note "Creator OS isn't next to this repo; wrote its path to studio.env. Edit the second folder in creator-studio.code-workspace to match."
     }
 }
@@ -146,6 +152,7 @@ if ($HasCreatorOs) {
             "CREATOR_OS_KOKORO_MODEL_PATH"   = "$Root\models\kokoro-v1.0.onnx"
             "CREATOR_OS_KOKORO_VOICES_PATH"  = "$Root\models\voices-v1.0.bin"
             "CREATOR_OS_CALIBRATION_PRIVACY" = "private"
+            "CREATOR_OS_PRIVATE_ONLY"        = "true"
             "CREATOR_OS_STUDIO_DIR"          = "$Root"
         }
         $out = foreach ($l in $lines) {
@@ -163,6 +170,6 @@ if ($HasCreatorOs) {
 Step "Checking everything"
 & $VenvPy -m studio doctor
 Write-Host ""
-Write-Host "Next: open creator-studio.code-workspace in VS Code, or start the dashboard with" -ForegroundColor Cyan
-Write-Host "      powershell -ExecutionPolicy Bypass -File scripts\start.ps1"
+Write-Host "Next: open creator-studio.code-workspace in VS Code, or start both apps with" -ForegroundColor Cyan
+Write-Host "      start.cmd"
 Write-Host "To upload, connect your channels first (WINDOWS.md, 'Connect your channels')."
