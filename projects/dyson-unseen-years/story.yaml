@@ -9,6 +9,7 @@ summary: >
   work. This is the story of those years, from a clogged paint filter in 1978
   to his first vacuum cleaner in 1993.
 ai_disclosure: true
+thumbnail: thumbnail.png   # chosen Canva design, 1280x720
 tags: [james dyson, dyson, inventor, failure, persistence, business history]
 sources:
   - id: dyson-jd
