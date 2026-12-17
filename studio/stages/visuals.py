@@ -176,7 +176,7 @@ class Frame:
                 host = urlparse(src.url).netloc.removeprefix("www.") if src.url else src.title
                 if host not in names:
                     names.append(host)
-        return names
+        return names[:3]   # more don't fit on the line; the description lists them all
 
     def source_chip(self, d, scene: Scene):
         names = self.source_names(scene)

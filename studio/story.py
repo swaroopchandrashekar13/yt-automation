@@ -35,6 +35,7 @@ class Scene:
     sources: list[str] = field(default_factory=list)
     items: list = field(default_factory=list)   # list / compare / milestones: text or {value, label}
     short: bool = False    # include this scene in the vertical Short
+    short_only: bool = False   # only in the Short: a story can have a Short written as one. These come last in the list
     hold: float = 0.0      # extra seconds to linger on the scene after the narration
 
     def item(self, i: int) -> dict:
@@ -60,6 +61,7 @@ class Story:
     # Your own finished thumbnail (for example a Canva export), as a file name in the
     # story's folder: thumbnail: thumbnail.png. Leave it out and one is drawn for you.
     thumbnail: str = ""
+    short_title: str = ""  # the Short's own title; blank uses the story's title
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
@@ -82,6 +84,9 @@ class Story:
     def short_scenes(self, max_seconds: float = 58.0, words_per_second: float = 2.6) -> list[int]:
         """Scene indexes for the vertical Short. Scenes marked short: true win; otherwise the
         opening, the numbers and quotes, and the ending, trimmed to about max_seconds."""
+        own = [i for i, s in enumerate(self.scenes) if s.short_only]
+        if own:
+            return own
         marked = [i for i, s in enumerate(self.scenes) if s.short]
         if marked:
             return marked
@@ -98,9 +103,13 @@ class Story:
                 chosen.append(i)
         return sorted(set(chosen))
 
+    def main_scenes(self) -> list[int]:
+        """Scene indexes for the full video."""
+        return [i for i, s in enumerate(self.scenes) if not s.short_only]
+
     @property
     def word_count(self) -> int:
-        return sum(len(s.narration.split()) for s in self.scenes)
+        return sum(len(s.narration.split()) for s in self.scenes if not s.short_only)
 
 
 def _known(cls, data: dict, where: str) -> dict:
@@ -162,6 +171,9 @@ def load_story(path: Path) -> Story:
     data["youtube"] = check_youtube_answers(data.get("youtube"))
     data["thumbnail"] = check_thumbnail(data.get("thumbnail"), Path(path).parent)
     _known(Story, data | {"sources": 0, "scenes": 0, "path": 0}, "story")
+    first_own = next((i for i, s in enumerate(scenes) if s.short_only), len(scenes))
+    if any(not s.short_only for s in scenes[first_own:]):
+        raise ValueError("Scenes with short_only: true should come after all the others")
     for key in ("accessed",):
         for s in sources:
             s.accessed = str(s.accessed)

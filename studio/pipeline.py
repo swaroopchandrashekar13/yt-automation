@@ -171,7 +171,7 @@ def _generate(project_id: str, job: Job) -> Path:
     if compliance.has_errors(issues):
         raise RuntimeError("The story has problems to fix before it can be rendered (see the checks).")
 
-    formats = [Format("main", W, H, list(range(len(story.scenes))), 0.30, 0.86)]
+    formats = [Format("main", W, H, story.main_scenes(), 0.30, 0.86)]
     if settings.get("make_shorts", True) and channel.shorts.get("enabled", True) and len(story.scenes) >= 2:
         short_w = min(W, H) if W > H else W
         formats.append(Format("short", short_w - short_w % 2, int(short_w * 16 / 9) // 2 * 2,

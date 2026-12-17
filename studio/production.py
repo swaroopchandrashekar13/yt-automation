@@ -255,7 +255,8 @@ def _ready(it: dict, now: datetime) -> bool:
 
 # --- research, fact-check, script ------------------------------------------------------
 
-NEEDS_A_PERSON = ("was already produced", "claims survived fact-checking")
+NEEDS_A_PERSON = ("was already produced",)
+THIN_RESEARCH = "claims survived fact-checking"
 NOBODY_TO_ASK = "that can search the web is set up"   # Claude Code and Codex are signed out: every topic would fail the same way
 
 
@@ -292,6 +293,12 @@ def _write(it: dict, now: datetime) -> None:
         if NOBODY_TO_ASK in error:
             raise Hold("Creator OS has no signed-in Claude Code or Codex to research with. Open a terminal, run claude, and sign in "
                        "with /login.", now + timedelta(minutes=30))
+        if THIN_RESEARCH in error:
+            if it["attempts"]:
+                raise Permanent(f"{error} Two rounds of research didn't find enough. Try a different topic or angle.")
+            creator_api.cancel(it["run_id"])   # checking the same research again would end the same way: look for better sources once
+            update(it["id"], run_id=None, stage="research")
+            raise RuntimeError("Too few claims passed the fact-check, so it's researched again from the start.")
         raise (Permanent if any(s in error for s in NEEDS_A_PERSON) else RuntimeError)(error)
     if status == "cancelled":
         raise Permanent("The run was cancelled in Creator OS.")
@@ -329,7 +336,7 @@ def channel_wording(path: Path, ch: config.Channel) -> None:
             n += 1
             if ch.wording.get("chapter_label"):
                 scene["label"] = str(ch.wording["chapter_label"]).format(n=n)
-        elif scene["kind"] == "end" and ch.wording.get("sign_off"):
+        elif scene["kind"] == "end" and not scene.get("short_only") and ch.wording.get("sign_off"):
             scene["narration"] = ch.wording["sign_off"]
     path.write_text(head + yaml.safe_dump(story, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
 

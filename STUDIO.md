@@ -92,7 +92,9 @@ Every scene can have `narration`, an optional `speak` line for how the voice
 should pronounce it, `fact: true`, `sources: [ids]`, `hold` (extra seconds on
 screen, up to 10) and `short: true` to put it in the Short. If no scene is
 marked, the Short takes the opening, the closing and the strongest number,
-date and quote scenes. A story can also list `tags`. A misspelled field is
+date and quote scenes. A Short can also be written as its own piece: scenes with
+`short_only: true`, after all the others, appear only there, and `short_title` is its title.
+Stories from the production queue do this. A story can also list `tags`. A misspelled field is
 reported by name, so typos don't pass silently.
 
 `tests/fixtures/showcase/story.yaml` uses every scene kind.

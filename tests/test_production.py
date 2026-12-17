@@ -310,6 +310,27 @@ def test_a_usage_limit_or_budget_pause_is_a_hold(s):
     assert s.row("hard-light")["status"] == "running"
 
 
+def test_thin_research_is_done_once_more_then_given_up(s):
+    s.tick()
+    first = s.row("hard-light")["run_id"]
+    thin = "NonRetryable: Only 5 claims survived fact-checking; not enough for a video."
+    s.creator.all(status="failed", current_step="fact_check", error=thin)
+    s.tick()
+    it = s.row("hard-light")
+    assert (it["status"], it["stage"], it["run_id"]) == ("retrying", "research", None) and s.creator.runs[first]["status"] == "cancelled"
+    s.tick(later=timedelta(minutes=3))
+    second = s.row("hard-light")["run_id"]
+    assert second and second != first
+    s.creator.runs[second].update(status="failed", current_step="fact_check", error=thin)
+    s.tick()
+    assert s.row("hard-light")["status"] == "failed" and "Two rounds" in s.row("hard-light")["note"]
+    s.p.retry(it["id"])                                       # you can still ask for another round
+    s.tick(2)
+    s.creator.runs[second].update(status="failed", error=thin)
+    s.tick()
+    assert s.row("hard-light")["run_id"] is None
+
+
 def test_being_signed_out_of_claude_does_not_use_up_topics(s):
     s.tick()
     s.creator.all(status="failed", error="NonRetryable: No research provider could research 'X': No LLM provider that can search the web is set up")

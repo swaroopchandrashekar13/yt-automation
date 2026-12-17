@@ -52,7 +52,7 @@
     <ol class="scenes">
     {% for s in story.scenes %}
       <li><div class="no">{{ loop.index }}</div><div>
-        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}{% if loop.index0 in short_ids %} · <span style="color:var(--accent)">in Short</span>{% endif %}</div>
+        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}{% if s.short_only %} · <span style="color:var(--accent)">only in Short</span>{% elif loop.index0 in short_ids %} · <span style="color:var(--accent)">in Short</span>{% endif %}</div>
         {% if s.items %}<div style="color:var(--text-2)">{% for k in range(s.items|length) %}{% set it = s.item(k) %}{{ it.value }}{{ ' ' if it.value and it.label }}{{ it.label }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}
         {% if s.text %}<div style="color:var(--text-2)">On screen: {{ s.text }}</div>{% endif %}
         <div class="say">{{ s.narration or '(no narration)' }}</div>

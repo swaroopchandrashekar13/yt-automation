@@ -50,6 +50,8 @@ script brings that's new counts too. Read every script before you publish.
 
 - **Trying again:** a failed stage is retried after 2 and then 15 minutes. After the third failure the
   video is marked Failed, with the reason under **Errors and holds** and a **Try again now** button.
+- **Too few facts:** if fewer than 6 claims pass the fact-check, the topic is researched once more from the
+  start, then marked Failed. Claims that rest only on news reports don't count; an interview with the person does.
 - **On hold:** nothing is wrong with the video; it's waiting for something. It uses up no tries and
   carries on by itself. Reasons: today's YouTube quota, a channel that isn't connected, Creator OS not
   running, your plan's usage limit, a budget cap, or a missing Kokoro voice (the robotic draft voice is
