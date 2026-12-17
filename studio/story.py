@@ -57,6 +57,9 @@ class Story:
     # and the upload leaves it unset, so YouTube Studio asks you before you publish.
     #   made_for_kids: true | false     altered_content: true | false
     youtube: dict = field(default_factory=dict)
+    # Your own finished thumbnail (for example a Canva export), as a file name in the
+    # story's folder: thumbnail: thumbnail.png. Leave it out and one is drawn for you.
+    thumbnail: str = ""
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
@@ -65,6 +68,13 @@ class Story:
     def folder(self) -> Path:
         assert self.path is not None
         return self.path.parent
+
+    @property
+    def thumbnail_file(self) -> Path | None:
+        """The story's own thumbnail image, or None when the pipeline should draw one."""
+        if not self.thumbnail or self.path is None:
+            return None
+        return self.folder / self.thumbnail
 
     def source(self, source_id: str) -> Source | None:
         return next((s for s in self.sources if s.id == source_id), None)
@@ -124,6 +134,24 @@ def check_youtube_answers(raw) -> dict:
     return out
 
 
+THUMBNAIL_TYPES = (".png", ".jpg", ".jpeg")
+
+
+def check_thumbnail(raw, folder: Path) -> str:
+    """The thumbnail: field of a story: an image file inside the story's own folder."""
+    if raw in (None, ""):
+        return ""
+    name = str(raw).strip()
+    rel = Path(name)
+    if rel.is_absolute() or ".." in rel.parts:
+        raise ValueError(f"thumbnail: should be a file in the story's folder, such as thumbnail.png, not {name}")
+    if rel.suffix.lower() not in THUMBNAIL_TYPES:
+        raise ValueError(f"thumbnail: should be a PNG or JPG file, not {name}")
+    if not (Path(folder) / rel).is_file():
+        raise ValueError(f"thumbnail: {name} was not found next to story.yaml")
+    return rel.as_posix()
+
+
 def load_story(path: Path) -> Story:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -132,6 +160,7 @@ def load_story(path: Path) -> Story:
     scenes = [Scene(**_known(Scene, s, f"scene {i}")) for i, s in enumerate(data.pop("scenes", None) or [], 1)]
     data["tags"] = [str(t) for t in data.get("tags") or []]
     data["youtube"] = check_youtube_answers(data.get("youtube"))
+    data["thumbnail"] = check_thumbnail(data.get("thumbnail"), Path(path).parent)
     _known(Story, data | {"sources": 0, "scenes": 0, "path": 0}, "story")
     for key in ("accessed",):
         for s in sources:
@@ -144,4 +173,6 @@ def save_story(story: Story) -> None:
 
     data = asdict(story)
     data.pop("path")
+    if not data.get("thumbnail"):
+        data.pop("thumbnail", None)
     story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")

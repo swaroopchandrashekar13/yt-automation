@@ -372,8 +372,16 @@ def render_scenes(story: Story, channel: Channel, out_dir: Path, width=1920, hei
     return paths
 
 
+# YouTube refuses custom thumbnails over 2 MB.
+THUMBNAIL_MAX_BYTES = 2 * 1024 * 1024
+
+
 def render_thumbnail(story: Story, channel: Channel, path: Path) -> Path:
-    """1280x720 thumbnail: the first scene's big text over the brand background."""
+    """1280x720 JPEG thumbnail. Uses the story's own image (thumbnail: in story.yaml) when
+    it has one; otherwise draws the first scene's big text over the brand background."""
+    own = story.thumbnail_file
+    if own is not None:
+        return _use_own_thumbnail(own, path)
     frame = Frame(story, channel, 1280, 720)
     img = frame.background(0.5)
     d = ImageDraw.Draw(img)
@@ -385,4 +393,15 @@ def render_thumbnail(story: Story, channel: Channel, path: Path) -> Path:
     frame.centered(d, [(bl, bf, frame.accent, frame.px(20)), (sl, sf, frame.fg, 0)])
     frame.corner_label(d)
     img.resize((1280, 720), Image.LANCZOS).save(path, quality=92)
+    return path
+
+
+def _use_own_thumbnail(src: Path, path: Path) -> Path:
+    """Fit the story's own image to 1280x720 and save it as a JPEG under YouTube's 2 MB limit."""
+    with Image.open(src) as im:
+        img = ImageOps.fit(im.convert("RGB"), (1280, 720), Image.LANCZOS)
+    for quality in (95, 90, 85, 80, 75, 70):
+        img.save(path, quality=quality, optimize=True)
+        if path.stat().st_size <= THUMBNAIL_MAX_BYTES:
+            break
     return path
