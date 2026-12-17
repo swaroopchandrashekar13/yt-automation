@@ -38,7 +38,7 @@ def call(method: str, path: str, body: dict | None = None, timeout: float = 20):
         r = httpx.request(method, base_url() + path, json=body, timeout=timeout,
                           headers={"Authorization": f"Bearer {owner_token()}"})
     except httpx.HTTPError as exc:
-        raise Unavailable(f"Creator OS isn't answering at {base_url()}. Start both apps with start.cmd.") from exc
+        raise Unavailable(f"Creator OS isn't answering at {base_url()}. Start both apps with .\\start.cmd.") from exc
     if r.status_code == 401:
         raise Unavailable(f"The Creator OS at {base_url()} isn't the one this studio is set up with (owner token refused). "
                           "Check CREATOR_OS_HOME and CREATOR_OS_URL in studio.env.")

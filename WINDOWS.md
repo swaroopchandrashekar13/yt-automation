@@ -71,11 +71,11 @@ channel, YouTube status, and both test suites.
 ## 4. Start both apps
 
 ```
-start.cmd
+.\start.cmd
 ```
 
 It starts Creator OS on http://127.0.0.1:8010 and the studio, and opens the dashboard at
-http://127.0.0.1:8800. Close the window, or press Ctrl+C, to stop both. `start.cmd -Phone` also
+http://127.0.0.1:8800. Close the window, or press Ctrl+C, to stop both. `.\start.cmd -Phone` also
 shows a private link for your phone. [PRODUCTION.md](PRODUCTION.md) explains the production queue.
 
 `scripts\start.ps1` still starts the studio alone; its `-WithCreatorOs` starts Creator OS on

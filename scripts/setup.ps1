@@ -171,5 +171,5 @@ Step "Checking everything"
 & $VenvPy -m studio doctor
 Write-Host ""
 Write-Host "Next: open creator-studio.code-workspace in VS Code, or start both apps with" -ForegroundColor Cyan
-Write-Host "      start.cmd"
+Write-Host "      .\start.cmd"
 Write-Host "To upload, connect your channels first (WINDOWS.md, 'Connect your channels')."

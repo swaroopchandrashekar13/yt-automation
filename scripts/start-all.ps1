@@ -3,8 +3,8 @@
   Starts Creator OS (research and scripts) and the studio (video, uploads, dashboard) together.
 
 .DESCRIPTION
-      start.cmd            on this computer: http://127.0.0.1:8800
-      start.cmd -Phone     also on your phone, on the same Wi-Fi, with a private link shown here
+      .\start.cmd            on this computer: http://127.0.0.1:8800
+      .\start.cmd -Phone     also on your phone, on the same Wi-Fi, with a private link shown here
 
   Both run in this one window. Close it, or press Ctrl+C, to stop both. Work in progress is kept and
   carries on the next time you start.

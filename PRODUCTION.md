@@ -4,12 +4,12 @@ The studio and Creator OS work as one line. Each channel's stories move by thems
 its topic pool to a Private upload, and you publish in YouTube Studio.
 
 ```
-start.cmd            both apps, and the dashboard at http://127.0.0.1:8800
-start.cmd -Phone     the same, plus a private link for your phone on the same Wi-Fi
+.\start.cmd          both apps, and the dashboard at http://127.0.0.1:8800
+.\start.cmd -Phone   the same, plus a private link for your phone on the same Wi-Fi
 ```
 
 Press **Start production** once. The choice is remembered, so after a restart the queue carries
-on as soon as `start.cmd` runs. It works only while the computer is on and that window is open.
+on as soon as `.\start.cmd` runs. It works only while the computer is on and that window is open.
 
 | Stage | Where |
 |---|---|
