@@ -256,7 +256,7 @@ def _ready(it: dict, now: datetime) -> bool:
 # --- research, fact-check, script ------------------------------------------------------
 
 NEEDS_A_PERSON = ("was already produced",)
-THIN_RESEARCH = "claims survived fact-checking"
+THIN_RESEARCH = ("claims survived fact-checking", "script too short")
 NOBODY_TO_ASK = "that can search the web is set up"   # Claude Code and Codex are signed out: every topic would fail the same way
 
 
@@ -293,12 +293,12 @@ def _write(it: dict, now: datetime) -> None:
         if NOBODY_TO_ASK in error:
             raise Hold("Creator OS has no signed-in Claude Code or Codex to research with. Open a terminal, run claude, and sign in "
                        "with /login.", now + timedelta(minutes=30))
-        if THIN_RESEARCH in error:
+        if any(s in error for s in THIN_RESEARCH):
             if it["attempts"]:
                 raise Permanent(f"{error} Two rounds of research didn't find enough. Try a different topic or angle.")
             creator_api.cancel(it["run_id"])   # checking the same research again would end the same way: look for better sources once
             update(it["id"], run_id=None, stage="research")
-            raise RuntimeError("Too few claims passed the fact-check, so it's researched again from the start.")
+            raise RuntimeError("Too few facts for a full story, so it's researched again from the start.")
         raise (Permanent if any(s in error for s in NEEDS_A_PERSON) else RuntimeError)(error)
     if status == "cancelled":
         raise Permanent("The run was cancelled in Creator OS.")
@@ -320,7 +320,11 @@ def _import(it: dict, ch: config.Channel) -> str:
             path = import_story(it["run_id"], it["channel"], sid)
         except SystemExit as exc:
             raise RuntimeError(str(exc)) from exc
-        channel_wording(path, ch)
+        try:
+            channel_wording(path, ch)
+        except Exception:
+            path.unlink()   # or the next try would take the half-finished story for a finished one
+            raise
     pipeline.sync_projects()
     return sid
 

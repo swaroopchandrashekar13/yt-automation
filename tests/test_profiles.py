@@ -63,6 +63,7 @@ def test_a_channel_that_copies_another_is_not_produced(channels, change, shared,
     (lambda c: c.cadence.update(per_week=0), "per_week"),
     (lambda c: c.cadence.update(max_waiting_review=0), "max_waiting_review"),
     (lambda c: c.script.update(mood="dark"), "script"),
+    (lambda c: c.wording.update(chapter_label="{title}"), "chapter_label"),
     (lambda c: c.topics.append({"angle": "no title"}), "topics"),
 ])
 def test_mistakes_in_a_profile_are_explained(channels, change, message):

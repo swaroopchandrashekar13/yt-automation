@@ -313,7 +313,7 @@ def test_a_usage_limit_or_budget_pause_is_a_hold(s):
 def test_thin_research_is_done_once_more_then_given_up(s):
     s.tick()
     first = s.row("hard-light")["run_id"]
-    thin = "NonRetryable: Only 5 claims survived fact-checking; not enough for a video."
+    thin = ("RuntimeError: Script rejected by Content Quality: script too short for long-form (376 words); this channel needs at least 450")
     s.creator.all(status="failed", current_step="fact_check", error=thin)
     s.tick()
     it = s.row("hard-light")
@@ -520,6 +520,35 @@ def test_removing_a_story_cancels_its_run_and_it_stays_away(s):
     assert s.creator.runs[it["run_id"]]["status"] == "cancelled"
     s.tick(2)
     assert s.p.item(it["id"])["status"] == "removed"
+
+
+def test_every_channels_own_closing_line_and_chapters_are_used(tmp_path):
+    import yaml
+
+    from studio import config, production
+    for slug, ch in config.load_channels().items():
+        path = tmp_path / f"{slug}.yaml"
+        path.write_text(yaml.safe_dump({"scenes": [{"kind": "chapter", "label": "Part 1", "title": "A"}, {"kind": "end", "narration": "Generic."},
+                                                   {"kind": "end", "short_only": True, "narration": "See the full story."}]}), encoding="utf-8")
+        production.channel_wording(path, ch)
+        chapter, end, short = yaml.safe_load(path.read_text(encoding="utf-8"))["scenes"]
+        assert end["narration"] == ch.wording["sign_off"] and "1" in chapter["label"] and short["narration"] == "See the full story."
+
+
+def test_a_story_that_could_not_be_worded_is_not_left_half_done(tmp_path, monkeypatch):
+    from studio import config, creator_os, pipeline, production
+    monkeypatch.setattr(config, "PROJECTS_DIR", tmp_path)
+    monkeypatch.setattr(pipeline, "sync_projects", lambda: None)
+
+    def export(run, channel, sid):
+        path = tmp_path / sid / "story.yaml"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("not: a story", encoding="utf-8")
+        return path
+    monkeypatch.setattr(creator_os, "import_story", export)
+    with pytest.raises(KeyError):
+        production._import({"id": 1, "title": "T", "run_id": "r", "channel": "hard-light"}, config.load_channel("hard-light"))
+    assert not (tmp_path / "t-1" / "story.yaml").exists()
 
 
 def test_imported_stories_get_the_channels_wording(tmp_path):

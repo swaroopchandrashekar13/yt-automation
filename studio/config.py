@@ -199,6 +199,10 @@ def _validate_pipeline(ch: Channel) -> list[str]:
     waiting = ch.cadence.get("max_waiting_review", 3)
     if not (isinstance(waiting, int) and not isinstance(waiting, bool) and 1 <= waiting <= 50):
         problems.append("cadence.max_waiting_review should be a whole number from 1 to 50")
+    try:
+        str(ch.wording.get("chapter_label") or "").format(n=1)
+    except (KeyError, IndexError, ValueError):
+        problems.append("wording.chapter_label can only contain {n}, the number of the chapter, like: Part {n}")
     extra = sorted(set(ch.script) - set(SCRIPT_FIELDS))
     if extra:
         problems.append(f"script: unknown field {', '.join(extra)} (allowed: {', '.join(SCRIPT_FIELDS)})")

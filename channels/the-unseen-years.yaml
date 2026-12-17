@@ -43,7 +43,7 @@ cadence:
   max_waiting_review: 4  # stop starting new ones while this many wait for you in YouTube Studio
 wording:
   sign_off: "The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is in the description."
-  chapter_label: "{title}"
+  chapter_label: "Part {n}"
 script:
   about: "the years before a famous founder made it: the jobs, debts and rejections that came before anyone was watching"
   tone: "warm, patient and curious, like a good biography read aloud; dry understatement rather than drama"
