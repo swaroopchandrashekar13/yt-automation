@@ -41,8 +41,8 @@ length:
   min_minutes: 7
   max_minutes: 11
 cadence:
-  per_week: 7            # how many new videos to start a week
-  max_waiting_review: 7  # stop starting new ones while this many wait for you in YouTube Studio
+  per_week: 14           # how many new videos to start a week (14, the most a profile allows: one every 12 hours)
+  max_waiting_review: 50 # stop starting new ones while this many finished videos wait to be uploaded or reviewed (50 is the most)
 wording:
   sign_off: "The account is closed. That was Fortune and Folly. You can check every figure in the description."
   chapter_label: "Entry {n}"
