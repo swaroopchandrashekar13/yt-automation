@@ -19,5 +19,6 @@ def nothing_real(tmp_path_factory, monkeypatch):
     creator_api._seen.clear()                                             # nothing remembered from another test
     from studio import ondemand
     monkeypatch.setattr(ondemand, "_set_state", lambda flags: None)       # never touches the computer's sleep
+    monkeypatch.setattr(ondemand, "stay_awake", lambda *a, **k: None)     # no thread outliving its test
     monkeypatch.setattr(ondemand, "book", lambda when, run=None: "booked (test)")
     monkeypatch.setattr(ondemand, "keep_running", lambda run=None: "kept (test)")
