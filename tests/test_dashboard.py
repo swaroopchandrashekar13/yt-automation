@@ -42,10 +42,12 @@ def test_the_page_shows_every_channel_with_its_videos_and_stages(web):
     video("fortune-and-folly", stage="render", status="failed", note="No space left")
     video("the-unseen-years", stage="upload", status="uploaded")
     page = web.get("/").text
-    kpis = re.search(r'data-part="kpis">.*?</section>', page, re.S).group(0)
-    values = dict(re.findall(r'data-set-state="(\w+)".*?<span class="value">(\d+)</span>', kpis, re.S))
-    queued = web.get("/api/overview").json()["total"]["queued"]
-    assert values == {"in_production": "1", "upload": "0", "review": "1", "youtube": "0", "queued": str(queued), "failed": "1"}
+    look = re.search(r'data-part="look">.*?</section>', page, re.S).group(0)
+    assert "1 video failed and needs a look." in look and 'data-set-state="failed"' in look
+    assert "1 video is on YouTube as Private, waiting for your review." in look
+    assert "Nothing to upload" in page
+    card = re.search(r'<button class="channel"[^>]*data-set-channel="fortune-and-folly".*?</button>', page, re.S).group(0)
+    assert [n for n in re.findall(r"<b>(\d+)</b>", card)] == ["0", "0", "0"] and "1 failed" in card
     for name in ("The Unseen Years", "Hard Light", "Fortune and Folly", "Fatal Flaws"):
         assert name in page
     assert "Creator OS isn't running" in page                     # Fatal Flaws gets a card even when it can't be read
