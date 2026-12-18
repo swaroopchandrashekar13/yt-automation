@@ -1,5 +1,6 @@
 """Every test runs in its own folders and can't reach anything real: no running Creator OS, no YouTube sign-in,
-no videos, database or upload log of yours. A test that needs one of these sets up a fake itself."""
+no videos, database or upload log of yours, no Windows scheduled task or sleep setting. A test that needs one of these
+sets up a fake itself."""
 import pytest
 
 
@@ -16,3 +17,7 @@ def nothing_real(tmp_path_factory, monkeypatch):
     monkeypatch.delenv("STUDIO_ACCESS_KEY", raising=False)
     from studio import creator_api
     creator_api._seen.clear()                                             # nothing remembered from another test
+    from studio import ondemand
+    monkeypatch.setattr(ondemand, "_set_state", lambda flags: None)       # never touches the computer's sleep
+    monkeypatch.setattr(ondemand, "book", lambda when, run=None: "booked (test)")
+    monkeypatch.setattr(ondemand, "keep_running", lambda run=None: "kept (test)")

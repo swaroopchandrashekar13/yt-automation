@@ -1,7 +1,10 @@
 """Command line: python -m studio <command>
 
   serve                       open the dashboard (http://127.0.0.1:8800) and run the production queue
-  together [--stay-on]        Creator OS (:8000) and the dashboard (:8800) in one process; stops itself when idle
+  together [--on-demand]      Creator OS (:8000) and the dashboard (:8800) in one process, always on
+                              (--on-demand: stop when idle and let Windows start it when the next video is due)
+  keep-on [--off]             what Windows runs at sign-in and every 10 minutes: start it if it isn't running
+                              (--off: stop starting it automatically)
   queue [start|stop]          the production queue: every video and its stage; start or stop it
   setup                       download the free Kokoro voice and check tools
   doctor                      check Python packages, ffmpeg, espeak-ng, Kokoro, OAuth client and tokens
@@ -37,7 +40,10 @@ def main() -> None:
     tg.add_argument("--host", default="127.0.0.1")
     tg.add_argument("--port", type=int, default=8800)
     tg.add_argument("--creator-port", type=int, default=8000)
-    tg.add_argument("--stay-on", action="store_true", help="don't stop when idle")
+    tg.add_argument("--on-demand", action="store_true", help="stop when idle; Windows starts it when work is due")
+    tg.add_argument("--stay-on", action="store_true", help=argparse.SUPPRESS)   # the default now
+    ko = sub.add_parser("keep-on", help="start it if it isn't running (Windows runs this every 10 minutes)")
+    ko.add_argument("--off", action="store_true", help="stop starting it automatically")
     q = sub.add_parser("queue", help="show the production queue, or start or stop it")
     q.add_argument("action", nargs="?", choices=["start", "stop"], default="")
     sub.add_parser("setup", help="download the free Kokoro voice and check tools")
@@ -72,6 +78,13 @@ def main() -> None:
     if args.cmd == "doctor":
         from .setup import doctor
         raise SystemExit(0 if doctor() else 1)
+    if args.cmd == "keep-on":
+        from . import ondemand
+        if args.off:
+            print(ondemand.book(None).replace("Nothing is due, so it", "It"))
+        else:
+            ondemand.start_if_stopped()
+        return
     pipeline.sync_projects()
     if args.cmd == "serve":
         import uvicorn
@@ -82,13 +95,17 @@ def main() -> None:
         from . import together
         from .creator_os import creator_os_home
         print(f"Creator OS: http://127.0.0.1:{args.creator_port}   Studio: http://{args.host}:{args.port}", flush=True)
-        together.run(creator_os_home(), args.host, args.port, args.creator_port, on_demand=not args.stay_on)
+        on_demand = args.on_demand and not args.stay_on
+        if not on_demand:
+            from . import ondemand
+            print(ondemand.keep_running(), flush=True)
+        together.run(creator_os_home(), args.host, args.port, args.creator_port, on_demand=on_demand)
     elif args.cmd == "queue":
         from . import production
         if args.action:
             production.set_production(args.action == "start")
         s = production.summary()
-        print(f"Production is {'on (it runs while the dashboard is open)' if s['on'] else 'off'}.")
+        print(f"Production is {'on (it runs while the studio is running)' if s['on'] else 'off'}.")
         for c in s["channels"]:
             print(f"{c['name']:<18} {c['in_progress']} in progress, {c['waiting']} waiting, {c['review']} to review, {c['failed']} failed")
         for v in s["videos"]:

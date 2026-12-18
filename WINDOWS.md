@@ -75,8 +75,8 @@ channel, YouTube status, and both test suites.
 ```
 
 It starts Creator OS (http://127.0.0.1:8000) and the studio in one process, and opens the dashboard at
-http://127.0.0.1:8800. Close the window, or press Ctrl+C, to stop it. It also stops by itself when there's nothing
-to do, and Windows starts it again when the next video is due. `.\start.cmd -Phone` also shows a private link for
+http://127.0.0.1:8800. It stays on: Windows starts it again, minimized, when you sign in or
+if it has stopped (`.venv\Scripts\python -m studio keep-on --off` turns that off). `.\start.cmd -Phone` also shows a private link for
 your phone. [PRODUCTION.md](PRODUCTION.md) explains the production queue.
 
 `scripts\start.ps1` still starts the studio alone; its `-WithCreatorOs` starts Creator OS on
