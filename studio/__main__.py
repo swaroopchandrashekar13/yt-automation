@@ -1,6 +1,7 @@
 """Command line: python -m studio <command>
 
   serve                       open the dashboard (http://127.0.0.1:8800) and run the production queue
+  together [--stay-on]        Creator OS (:8000) and the dashboard (:8800) in one process; stops itself when idle
   queue [start|stop]          the production queue: every video and its stage; start or stop it
   setup                       download the free Kokoro voice and check tools
   doctor                      check Python packages, ffmpeg, espeak-ng, Kokoro, OAuth client and tokens
@@ -32,6 +33,11 @@ def main() -> None:
     s = sub.add_parser("serve", help="open the dashboard")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8800)
+    tg = sub.add_parser("together", help="Creator OS and the dashboard in one process")
+    tg.add_argument("--host", default="127.0.0.1")
+    tg.add_argument("--port", type=int, default=8800)
+    tg.add_argument("--creator-port", type=int, default=8000)
+    tg.add_argument("--stay-on", action="store_true", help="don't stop when idle")
     q = sub.add_parser("queue", help="show the production queue, or start or stop it")
     q.add_argument("action", nargs="?", choices=["start", "stop"], default="")
     sub.add_parser("setup", help="download the free Kokoro voice and check tools")
@@ -70,10 +76,13 @@ def main() -> None:
     if args.cmd == "serve":
         import uvicorn
 
-        from .setup import lower_priority
-        lower_priority()
         print(f"Studio dashboard: http://{args.host}:{args.port}")
         uvicorn.run("studio.web.app:app", host=args.host, port=args.port, log_level="warning")
+    elif args.cmd == "together":
+        from . import together
+        from .creator_os import creator_os_home
+        print(f"Creator OS: http://127.0.0.1:{args.creator_port}   Studio: http://{args.host}:{args.port}", flush=True)
+        together.run(creator_os_home(), args.host, args.port, args.creator_port, on_demand=not args.stay_on)
     elif args.cmd == "queue":
         from . import production
         if args.action:
@@ -119,8 +128,6 @@ def main() -> None:
         for path in pipeline.storyboard(args.project):
             print(path)
     elif args.cmd == "render":
-        from .setup import lower_priority
-        lower_priority()
         job = pipeline.Job(args.project)
         try:
             print(pipeline.generate(args.project, job))

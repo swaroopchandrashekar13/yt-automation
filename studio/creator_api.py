@@ -1,7 +1,7 @@
 """A small client for Creator OS's HTTP API: start a research-and-script run, follow it, resume it.
 
-The address is CREATOR_OS_URL (studio.env), http://127.0.0.1:8010 by default, so it never mixes with
-another Creator OS on port 8000. The owner token is read from that Creator OS's own backend/.env."""
+The address is CREATOR_OS_URL (studio.env), http://127.0.0.1:8000 by default: the Creator OS that `studio together`
+runs in the same process. The owner token is read from that Creator OS's own backend/.env."""
 from __future__ import annotations
 
 import os
@@ -19,7 +19,7 @@ class Refused(RuntimeError):
 
 
 def base_url() -> str:
-    return os.environ.get("CREATOR_OS_URL", "http://127.0.0.1:8010").rstrip("/")
+    return os.environ.get("CREATOR_OS_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
 def owner_token() -> str:
@@ -38,7 +38,7 @@ def call(method: str, path: str, body: dict | None = None, timeout: float = 20):
         r = httpx.request(method, base_url() + path, json=body, timeout=timeout,
                           headers={"Authorization": f"Bearer {owner_token()}"})
     except httpx.HTTPError as exc:
-        raise Unavailable(f"Creator OS isn't answering at {base_url()}. Start both apps with .\\start.cmd.") from exc
+        raise Unavailable(f"Creator OS isn't answering at {base_url()}. Start everything with .\\start.cmd.") from exc
     if r.status_code == 401:
         raise Unavailable(f"The Creator OS at {base_url()} isn't the one this studio is set up with (owner token refused). "
                           "Check CREATOR_OS_HOME and CREATOR_OS_URL in studio.env.")
@@ -69,6 +69,25 @@ def resume(run_id: str) -> None:
 
 def cancel(run_id: str) -> None:
     call("POST", f"/api/runs/{run_id}/cancel")
+
+
+_seen: dict = {}
+
+
+def recent_runs(fresh: float = 8, gone: float = 30) -> list[dict] | None:
+    """Creator OS's latest runs, remembered for a few seconds; None when it isn't running. Asking a stopped server takes
+    Windows about two seconds, so a failed look is remembered a little longer."""
+    import time
+
+    now = time.monotonic()
+    if _seen and now - _seen["at"] < (fresh if _seen["runs"] is not None else gone):
+        return _seen["runs"]
+    try:
+        runs = call("GET", "/api/runs?limit=100", timeout=5)
+    except (Unavailable, Refused):
+        runs = None
+    _seen.update(at=now, runs=runs)
+    return runs
 
 
 def costs() -> dict:

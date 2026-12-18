@@ -417,8 +417,26 @@ def _upload(it: dict, now: datetime) -> None:
     except (auth.WrongChannel, upload.NotPrivate) as exc:
         raise Permanent(str(exc)) from exc
     ids = ", ".join(r["youtube_video_id"] for r in results)
+    freed = tidy(it["project_id"])
     update(it["id"], status="uploaded", uploaded_at=db.now(), attempts=0, note=None, error=None, next_try_at=None)
-    log(it["id"], f"Uploaded to {ch.name} as Private ({ids}). It's yours to review and publish in YouTube Studio.")
+    log(it["id"], f"Uploaded to {ch.name} as Private ({ids}). It's yours to review and publish in YouTube Studio."
+        + (f" Freed {freed / 1e9:.1f} GB of working files." if freed > 50e6 else ""))
+
+
+def tidy(project_id: str) -> int:
+    """Deletes a finished story's working files: the animated scene clips and the voice parts. The video, the Short,
+    the captions, the thumbnail and the scene pictures stay. A re-render makes the deleted files again, identically,
+    so nothing about the video changes; it only takes longer. Returns the bytes freed."""
+    import shutil
+
+    out = config.OUTPUT_DIR / project_id
+    freed = 0
+    for sub in ("cache", "work"):
+        d = out / sub
+        if d.is_dir() and d.parent == out:
+            freed += sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
+            shutil.rmtree(d, ignore_errors=True)
+    return freed
 
 
 def _step(it: dict, fn, now: datetime) -> None:
@@ -572,11 +590,47 @@ def summary(now: datetime | None = None) -> dict:
                          "reviewed": len(by.get("reviewed", [])), **channel_state(ch, now)})
         videos += [view(r) for r in rows if r["status"] not in ("waiting", "reviewed")]
         waiting += [{k: r[k] for k in ("id", "channel", "title", "angle", "source")} for r in by.get("waiting", [])]
-    order = {"failed": 0, "uploaded": 1}
+    ff = fatal_flaws(now)
+    if ff:
+        channels.append(ff[0])
+        videos += ff[1]
+    order = {"failed": 0, "uploaded": 1, "approval": 1}
     videos.sort(key=lambda v: (order.get(v["status"], 2), -v["stage_index"], v["id"]))
     total = {k: sum(c[k] for c in channels) for k in ("in_progress", "waiting", "review", "failed")}
     return {"on": bool(db.get_settings()["production_on"]), "stages": [n for _, n in STAGES], "total": total,
             "channels": channels, "videos": videos, "waiting": waiting}
+
+
+# Fatal Flaws is made in Creator OS, start to finish, and approved there. The front page only shows where it is.
+FATAL_FLAWS = {"slug": "fatal-flaws", "name": "Fatal Flaws", "handle": "@fatalflawsdocs"}
+CREATOR_STAGES = {**CREATOR_STEPS, "voice": "voice", "keyframes": "visuals", "ai_clips": "visuals", "opening": "visuals",
+                  "render_scenes": "visuals", "edit_video": "render", "shorts": "render", "thumbnails": "thumbnail", "seo": "package",
+                  "register_videos": "package", "video_qa": "package", "compliance": "package", "await_approval": "package",
+                  "publish": "upload", "done": "upload"}
+
+
+def fatal_flaws(now: datetime | None = None) -> tuple[dict, list[dict]] | None:
+    """Fatal Flaws' runs in Creator OS (not the studio's script runs), as a channel row and video rows. None if
+    Creator OS isn't running."""
+    runs = creator_api.recent_runs()
+    if runs is None:
+        return None
+    mine = [r for r in runs if (r.get("params") or {}).get("stop_after") != "script"]
+    active = [r for r in mine if r["status"] in ("queued", "running", "paused", "awaiting_gpu", "awaiting_script")]
+    review = [r for r in mine if r["status"] == "awaiting_approval"]
+    failed = [r for r in mine if r["status"] == "failed"]
+    stage = lambda r: CREATOR_STAGES.get(r.get("current_step") or "", "research")  # noqa: E731
+    row = {**FATAL_FLAWS, "external": True, "per_week": 0, "in_progress": len(active), "stages": [STAGE_NAMES[stage(r)] for r in active],
+           "waiting": 0, "review": len(review), "failed": len(failed), "reviewed": 0, "reason": "Made and approved in Creator OS",
+           "next_due": None, "next_title": None}
+    videos = []
+    for r in active + review + failed:
+        status = {"awaiting_approval": "approval", "failed": "failed", "paused": "holding"}.get(r["status"], "running")
+        videos.append({"id": f"ff-{r['id']}", "channel": "fatal-flaws", "external": True, "title": r.get("title") or "A Fatal Flaws video",
+                       "stage": stage(r), "stage_index": STAGE_KEYS.index(stage(r)), "stage_name": STAGE_NAMES[stage(r)], "status": status,
+                       "attempts": 0, "next_try_at": None, "note": (r.get("error") or "")[:300] or None, "error": r.get("error"),
+                       "project_id": None, "started_at": r.get("created_at"), "uploaded_at": None, "uploads": []})
+    return row, videos
 
 
 def activity(limit: int = 80) -> list[dict]:

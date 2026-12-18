@@ -27,8 +27,12 @@ def look(ch: config.Channel) -> dict:
     return {"name": ch.name, "mark": ch.palette.get("mark") or ch.palette["accent"], "font": Path(ch.fonts["title"]).stem}
 
 
+FATAL_FLAWS_LOOK = {"name": "Fatal Flaws", "mark": "#4F6D7A", "font": "Inter"}
+
+
 def page_context() -> dict:
-    return {"looks": {slug: look(ch) for slug, ch in config.load_channels().items()}, "s": production.summary(),
+    looks = {slug: look(ch) for slug, ch in config.load_channels().items()}
+    return {"looks": {**looks, "fatal-flaws": FATAL_FLAWS_LOOK}, "s": production.summary(), "creator_url": creator_api.base_url(),
             "problem": runner.problem, "sections": SECTIONS}
 
 

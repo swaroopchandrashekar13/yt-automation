@@ -1,19 +1,23 @@
 <#
 .SYNOPSIS
-  Starts Creator OS (research and scripts) and the studio (video, uploads, dashboard) together.
+  Starts Creator OS and the studio together, in one process.
 
 .DESCRIPTION
-      .\start.cmd            on this computer: http://127.0.0.1:8800
+      .\start.cmd            on this computer: the dashboard is http://127.0.0.1:8800
       .\start.cmd -Phone     also on your phone, on the same Wi-Fi, with a private link shown here
+      .\start.cmd -StayOn    don't stop when there's nothing to do
 
-  Both run in this one window. Close it, or press Ctrl+C, to stop both. Work in progress is kept and
-  carries on the next time you start.
+  Creator OS (all four channels, Fatal Flaws included) answers on http://127.0.0.1:8000, as it always has.
+  Close this window, or press Ctrl+C, to stop it. Work in progress is kept.
 
-  Creator OS uses port 8010, so it doesn't collide with another Creator OS on port 8000.
+  When nothing is running or due within the hour and the dashboard has been closed for 10 minutes, it stops by
+  itself, and Windows starts it again (minimized, with -Background) when the next video is due.
 #>
 param(
     [switch]$Phone,
     [switch]$NoBrowser,
+    [switch]$Background,
+    [switch]$StayOn,
     [int]$Port = 8800
 )
 $ErrorActionPreference = "Stop"
@@ -25,6 +29,7 @@ if (-not (Test-Path $Python)) {
     Write-Host "  powershell -ExecutionPolicy Bypass -File scripts\setup.ps1"
     exit 1
 }
+if ($Background) { $NoBrowser = $true }
 
 # studio.env holds this computer's own settings (never committed)
 $EnvFile = Join-Path $Root "studio.env"
@@ -34,8 +39,7 @@ if (Test-Path $EnvFile) {
         if ($line -match '^\s*([A-Z_]+)\s*=\s*(.*)$') { $Local[$Matches[1]] = $Matches[2].Trim().Trim('"') }
     }
 }
-$Home2 = if ($Local["CREATOR_OS_HOME"]) { $Local["CREATOR_OS_HOME"] } else { Join-Path (Split-Path -Parent $Root) "ai-creator-os" }
-$Url = if ($Local["CREATOR_OS_URL"]) { $Local["CREATOR_OS_URL"].TrimEnd("/") } else { "http://127.0.0.1:8010" }
+$Url = if ($Local["CREATOR_OS_URL"]) { $Local["CREATOR_OS_URL"].TrimEnd("/") } else { "http://127.0.0.1:8000" }
 $CreatorPort = ([Uri]$Url).Port
 
 function Test-Port([int]$p) {
@@ -44,61 +48,40 @@ function Test-Port([int]$p) {
 }
 
 if (Test-Port $Port) {
-    Write-Host "Something is already running on port $Port, most likely the studio itself. Opening it." -ForegroundColor Yellow
+    Write-Host "It's already running. Opening the dashboard."
     if (-not $NoBrowser) { Start-Process "http://127.0.0.1:$Port" }
     exit 0
 }
 
-$Logs = Join-Path $Root "output\logs"
-New-Item -ItemType Directory -Force $Logs | Out-Null
-$Creator = $null
-try {
-    $Backend = Join-Path $Home2 "backend"
-    if (Test-Port $CreatorPort) {
-        Write-Host "Creator OS is already running on port $CreatorPort."
-    } elseif (-not (Test-Path (Join-Path $Backend ".env"))) {
-        Write-Host "Creator OS isn't set up at $Home2, so no new scripts can be written. Run scripts\setup.ps1." -ForegroundColor Yellow
-    } else {
-        $CreatorPython = Join-Path $Backend ".venv\Scripts\python.exe"
-        if (-not (Test-Path $CreatorPython)) { $CreatorPython = $Python }
-        $Creator = Start-Process -FilePath $CreatorPython -WorkingDirectory $Backend -NoNewWindow -PassThru `
-            -ArgumentList @("-m", "uvicorn", "creator_os.api.main:app", "--host", "127.0.0.1", "--port", "$CreatorPort") `
-            -RedirectStandardOutput (Join-Path $Logs "creator-os.log") -RedirectStandardError (Join-Path $Logs "creator-os-errors.log")
-        Write-Host "Starting Creator OS..." -NoNewline
-        $up = $false
-        foreach ($i in 1..60) {
-            if ($Creator.HasExited) { break }
-            if (Test-Port $CreatorPort) { $up = $true; break }
-            Start-Sleep -Milliseconds 500
-        }
-        if ($up) { Write-Host " ready." }
-        else { Write-Host " it didn't start. See output\logs\creator-os-errors.log. The studio works without it, but no new scripts are written." -ForegroundColor Yellow }
+$BindTo = "127.0.0.1"
+if ($Phone) {
+    $Key = $Local["STUDIO_ACCESS_KEY"]
+    if (-not $Key) {
+        $Key = & $Python -c "import secrets; print(secrets.token_urlsafe(18))"
+        [System.IO.File]::AppendAllText($EnvFile, "STUDIO_ACCESS_KEY=$Key`r`n")
     }
-
-    $BindTo = "127.0.0.1"
-    if ($Phone) {
-        $Key = $Local["STUDIO_ACCESS_KEY"]
-        if (-not $Key) {
-            $Key = & $Python -c "import secrets; print(secrets.token_urlsafe(18))"
-            [System.IO.File]::AppendAllText($EnvFile, "STUDIO_ACCESS_KEY=$Key`r`n")
-        }
-        $env:STUDIO_ACCESS_KEY = $Key
-        $BindTo = "0.0.0.0"
-        $Ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq "Up" } | Select-Object -First 1).IPv4Address.IPAddress
-        Write-Host ""
-        Write-Host "On your phone (same Wi-Fi), open this private link once:" -ForegroundColor Cyan
-        Write-Host "  http://${Ip}:$Port/?key=$Key"
-        Write-Host "If Windows asks, allow Python on private networks only."
-    }
+    $env:STUDIO_ACCESS_KEY = $Key
+    $BindTo = "0.0.0.0"
+    $Ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq "Up" } | Select-Object -First 1).IPv4Address.IPAddress
     Write-Host ""
-    Write-Host "Studio: http://127.0.0.1:$Port   (close this window or press Ctrl+C to stop both apps)" -ForegroundColor Cyan
-    if (-not $NoBrowser) {
-        Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 3; Start-Process $u } -ArgumentList "http://127.0.0.1:$Port" | Out-Null
-    }
+    Write-Host "On your phone (same Wi-Fi), open this private link once:" -ForegroundColor Cyan
+    Write-Host "  http://${Ip}:$Port/?key=$Key"
+    Write-Host "If Windows asks, allow Python on private networks only."
+}
+
+if (-not $NoBrowser) {
+    Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 4; Start-Process $u } -ArgumentList "http://127.0.0.1:$Port" | Out-Null
+}
+Write-Host ""
+Write-Host "Studio: http://127.0.0.1:$Port   Creator OS: $Url" -ForegroundColor Cyan
+Write-Host "Close this window or press Ctrl+C to stop." -ForegroundColor Cyan
+
+if (Test-Port $CreatorPort) {
+    # A Creator OS started some other way is already on its port: use it, and run the studio on its own.
+    Write-Host "Creator OS is already running on port $CreatorPort, so only the studio starts here." -ForegroundColor Yellow
     & $Python -m studio serve --host $BindTo --port $Port
-} finally {
-    if ($Creator -and -not $Creator.HasExited) {
-        # /T: the venv's python.exe starts the real one as a child
-        & taskkill.exe /PID $Creator.Id /T /F 2>&1 | Out-Null
-    }
+} else {
+    $flags = @("-m", "studio", "together", "--host", $BindTo, "--port", "$Port", "--creator-port", "$CreatorPort")
+    if ($StayOn) { $flags += "--stay-on" }
+    & $Python @flags
 }

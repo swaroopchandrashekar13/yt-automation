@@ -17,6 +17,8 @@ COOKIE = "studio_key"
 
 
 async def guard(request: Request, call_next):
+    from .. import ondemand
+    ondemand.seen()
     origin = request.headers.get("origin")
     if request.method not in ("GET", "HEAD", "OPTIONS") and origin and urlparse(origin).netloc != request.headers.get("host"):
         return PlainTextResponse("This request came from another site, so it was refused.", status_code=403)

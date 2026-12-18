@@ -33,16 +33,3 @@ def test_a_quiet_queue_pass_is_quick():
         production.summary()
     assert (time.perf_counter() - started) / 10 < 0.5
 
-
-def test_making_videos_gives_way_to_other_work():
-    import os
-    import subprocess
-    import sys
-
-    from studio.setup import lower_priority
-    code = ("import os, sys; sys.path.insert(0, os.getcwd()); from studio.setup import lower_priority; lower_priority(); import subprocess; "
-            "print(subprocess.run(['powershell', '-NoProfile', '-Command', '(Get-Process -Id %d).PriorityClass' % os.getpid()], "
-            "capture_output=True, text=True).stdout.strip() if sys.platform == 'win32' else os.nice(0))")
-    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=config.ROOT).stdout.strip()
-    assert out in ("BelowNormal", "10"), out
-    assert lower_priority  # and the child FFmpeg runs inherit it

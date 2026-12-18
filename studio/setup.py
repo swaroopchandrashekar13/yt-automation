@@ -14,25 +14,6 @@ FILES = {
 }
 
 
-def lower_priority() -> None:
-    """Below-normal priority for this process and the FFmpeg runs it starts, so the computer stays responsive while
-    videos are made. They still use every core that's free; they just give way to whatever you're doing."""
-    import os
-    import sys
-
-    if sys.platform == "win32":
-        import ctypes
-
-        from ctypes import wintypes
-
-        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
-        k32.GetCurrentProcess.restype = wintypes.HANDLE          # a 64-bit handle: the default int would cut it in half
-        k32.SetPriorityClass.argtypes = (wintypes.HANDLE, wintypes.DWORD)
-        k32.SetPriorityClass(k32.GetCurrentProcess(), 0x00004000)  # BELOW_NORMAL_PRIORITY_CLASS
-    else:
-        os.nice(10)
-
-
 def sha256(path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:

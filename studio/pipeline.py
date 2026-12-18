@@ -107,10 +107,22 @@ def storyboard(project_id: str) -> list[Path]:
     return previews
 
 
+def _heavy(project_id: str):
+    """Creator OS's lock (creator_os/heavy.py): with both in one process, a Fatal Flaws render and a studio render
+    never run at the same time. Without Creator OS installed, nothing to share."""
+    try:
+        from creator_os.heavy import heavy
+    except ImportError:
+        from contextlib import nullcontext
+        return nullcontext()
+    return heavy("studio", project_id)
+
+
 def generate(project_id: str, job: Job | None = None) -> Path:
     job = job or Job(project_id)
     try:
-        video = _generate(project_id, job)
+        with _heavy(project_id):
+            video = _generate(project_id, job)
     except Exception as exc:
         job.log("Stopped: " + str(exc).splitlines()[0])
         job.finish(False, f"{exc}\n\n{traceback.format_exc(limit=3)}")

@@ -4,12 +4,21 @@ The studio and Creator OS work as one line. Each channel's stories move by thems
 its topic pool to a Private upload, and you publish in YouTube Studio.
 
 ```
-.\start.cmd          both apps, and the dashboard at http://127.0.0.1:8800
+.\start.cmd          Creator OS and the studio in one process; the dashboard is http://127.0.0.1:8800
 .\start.cmd -Phone   the same, plus a private link for your phone on the same Wi-Fi
+.\start.cmd -StayOn  don't stop when there's nothing to do
 ```
 
-Press **Start production** once. The choice is remembered, so after a restart the queue carries
-on as soon as `.\start.cmd` runs. It works only while the computer is on and that window is open.
+Press **Start production** once. The choice is remembered.
+
+**It runs only when there's work.** When no video is being made or uploaded, nothing is due within the hour, no Creator OS
+run (Fatal Flaws included) is in progress, and the dashboard has been closed for 10 minutes, it books its next start
+with Windows Task Scheduler ("Creator Studio", wakes the computer if it can) and stops. Windows then starts it, minimized,
+when the next video is due. Run `.\start.cmd` yourself whenever you want it sooner. Videos are made one at a time across
+all four channels, so a Fatal Flaws render and a studio render never compete for the processor.
+
+**Fatal Flaws** is made in Creator OS exactly as before: its own research, look and approval, at http://127.0.0.1:8000.
+The dashboard shows it as a fourth row. The studio's three channels can never upload to it.
 
 | Stage | Where |
 |---|---|
@@ -76,6 +85,11 @@ a day, so a video with its Short uses about 850. If Google changes this, edit `C
 studio can't see what that app used.
 
 After you've dealt with a video in YouTube Studio, press **Mark as reviewed** so the channel can go on.
+
+## Disk space
+
+When a video and its Short are uploaded, the animated scene clips and voice parts used to make them are deleted. The
+video, the Short, captions, thumbnail and scene pictures stay. Making it again recreates them identically.
 
 ## Costs
 

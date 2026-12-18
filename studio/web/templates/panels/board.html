@@ -15,7 +15,7 @@
     {% for c in s.channels %}
     <tr data-channel="{{ c.slug }}"><th scope="row" class="name">{{ c.name }}</th>
       <td data-label="In progress">{{ c.in_progress }}{% if c.stages %} <span class="stage">{{ c.stages|join(', ') }}</span>{% endif %}</td>
-      <td data-label="Waiting">{{ c.waiting }}</td><td data-label="To review">{{ c.review }}</td><td data-label="Failed">{{ c.failed }}</td></tr>
+      <td data-label="Waiting">{{ '–' if c.external else c.waiting }}</td><td data-label="To review">{{ c.review }}</td><td data-label="Failed">{{ c.failed }}</td></tr>
     {% endfor %}
   </tbody>
 </table>
@@ -33,6 +33,7 @@
       </span>
       <span class="where">
         {%- if v.status == 'uploaded' %}Ready for your review
+        {%- elif v.status == 'approval' %}Waiting for your approval
         {%- elif v.status == 'failed' %}Failed at {{ v.stage_name|lower }}
         {%- elif v.status == 'retrying' %}{{ v.stage_name }}, trying again
         {%- elif v.status == 'holding' %}{{ v.stage_name }}, on hold
@@ -42,6 +43,9 @@
     <div class="content">
       {% if v.note %}<p>{{ v.note }}</p>{% endif %}
       {% if v.next_try_at and v.status in ('retrying', 'holding') %}<p class="quiet">Looks again <time data-t="{{ v.next_try_at }}">{{ v.next_try_at }}</time></p>{% endif %}
+      {% if v.external %}<p>Fatal Flaws videos are made and approved in Creator OS, the way they always have been.</p>
+      <div class="actions"><a href="{{ creator_url }}/" target="_blank" rel="noopener">Open Creator OS</a></div>
+      {% else %}
       {% if v.status == 'uploaded' %}<p>It's on YouTube as Private. Watch it in YouTube Studio and publish it there if you're happy with it, then mark it as reviewed here.</p>{% endif %}
       <div class="actions">
         {% for u in v.uploads %}<a href="https://studio.youtube.com/video/{{ u.youtube_video_id }}/edit" target="_blank" rel="noopener">Open the {{ 'video' if u.format == 'main' else 'Short' }} in YouTube Studio</a>{% endfor %}
@@ -50,6 +54,7 @@
         {% if v.status in ('failed', 'retrying', 'holding') %}<button data-post="/api/queue/{{ v.id }}/retry">Try again now</button>{% endif %}
         {% if v.status != 'uploaded' %}<button data-post="/api/queue/{{ v.id }}/remove" data-confirm="Take “{{ v.title }}” out of production? Its files stay on this computer.">Remove from queue</button>{% endif %}
       </div>
+      {% endif %}
     </div>
   </details>
   {% else %}
