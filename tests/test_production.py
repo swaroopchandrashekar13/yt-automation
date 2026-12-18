@@ -173,7 +173,11 @@ def test_each_channel_is_briefed_from_its_own_profile(s):
 
 # --- cadence --------------------------------------------------------------------------
 
-def test_one_video_at_a_time_and_the_next_one_on_the_channels_cadence(s):
+def test_one_video_at_a_time_and_the_next_one_on_the_channels_cadence(s, monkeypatch):
+    chans = s.config.load_channels()
+    for slug, n in (("fortune-and-folly", 1), ("hard-light", 2), ("the-unseen-years", 2)):
+        chans[slug].cadence["per_week"] = n
+    monkeypatch.setattr(s.config, "load_channels", lambda: chans)
     s.to_upload_stage()
     s.tick(4)
     count = lambda slug: len(s.p.items("channel=? AND status != 'waiting'", slug))  # noqa: E731

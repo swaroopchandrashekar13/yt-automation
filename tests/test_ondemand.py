@@ -8,7 +8,16 @@ import pytest
 from studio import ondemand, production
 
 NOW = datetime(2027, 1, 12, 9, 0, tzinfo=timezone.utc)
-REAL_BOOK, REAL_KEEP_RUNNING = ondemand.book, ondemand.keep_running   # conftest swaps them for harmless ones
+REAL_BOOK, REAL_KEEP_RUNNING, REAL_STAY_AWAKE = ondemand.book, ondemand.keep_running, ondemand.stay_awake  # conftest swaps them
+
+
+def cadence(monkeypatch, **per_week):
+    """Fixes each channel's videos a week for the test, whatever the profiles say today."""
+    from studio import config
+    chans = config.load_channels()
+    for slug, n in per_week.items():
+        chans[slug.replace("_", "-")].cadence["per_week"] = n
+    monkeypatch.setattr(config, "load_channels", lambda: chans)
 
 
 @pytest.fixture()
@@ -20,6 +29,7 @@ def quiet(monkeypatch):
 
 
 def test_idle_with_nothing_due(quiet):
+    cadence(quiet, hard_light=2, the_unseen_years=2, fortune_and_folly=1)
     production.set_production(True)
     for it in production.items():                              # every channel made a video yesterday
         production.update(it["id"], status="reviewed", started_at=production.stamp(NOW - timedelta(hours=20)))
@@ -172,7 +182,7 @@ def test_the_check_starts_it_only_when_it_is_not_running(monkeypatch):
 
 def test_the_computer_stays_awake_only_while_a_video_is_being_made(quiet):
     states = []
-    ondemand.stay_awake(sleep=lambda s: None, set_state=states.append, rounds=1)
+    REAL_STAY_AWAKE(sleep=lambda s: None, set_state=states.append, rounds=1)
     production.start_item(production.add_topic("hard-light", "X"), "go")
-    ondemand.stay_awake(sleep=lambda s: None, set_state=states.append, rounds=1)
+    REAL_STAY_AWAKE(sleep=lambda s: None, set_state=states.append, rounds=1)
     assert states == [ondemand.ES_CONTINUOUS, ondemand.ES_CONTINUOUS | ondemand.ES_SYSTEM_REQUIRED]
