@@ -1,0 +1,105 @@
+# Continuous production
+
+The studio and Creator OS work as one line. Each channel's stories move by themselves from
+its topic pool to a Private upload, and you publish in YouTube Studio.
+
+```
+.\start.cmd          Creator OS and the studio in one process; the dashboard is http://127.0.0.1:8800
+.\start.cmd -Phone   the same, plus a private link for your phone on the same Wi-Fi
+.\start.cmd -StayOn  don't stop when there's nothing to do
+```
+
+Press **Start production** once. The choice is remembered.
+
+**It runs only when there's work.** When no video is being made or uploaded, nothing is due within the hour, no Creator OS
+run (Fatal Flaws included) is in progress, and the dashboard has been closed for 10 minutes, it books its next start
+with Windows Task Scheduler ("Creator Studio", wakes the computer if it can) and stops. Windows then starts it, minimized,
+when the next video is due. Run `.\start.cmd` yourself whenever you want it sooner. Videos are made one at a time across
+all four channels, so a Fatal Flaws render and a studio render never compete for the processor.
+
+**Fatal Flaws** is made in Creator OS exactly as before: its own research, look and approval, at http://127.0.0.1:8000.
+The dashboard shows it as a fourth row. The studio's three channels can never upload to it.
+
+| Stage | Where |
+|---|---|
+| Research, Fact-check, Script | Creator OS, through your Claude or ChatGPT plan |
+| Voice, Visuals, Render, Thumbnail, Package | the studio, on this computer |
+| Upload | YouTube, always Private |
+
+Facts are checked before the script is written, so the script only ever sees verified ones.
+
+## What a channel is
+
+`channels/<slug>.yaml` is the channel's whole pipeline:
+
+| Field | What it sets |
+|---|---|
+| `voice`, `music` | narrator and background music |
+| `palette`, `fonts` | colours and typefaces (`palette.mark` is its colour on the dashboard) |
+| `look.layout` | `centred`, `stark` or `ledger`: how every scene is composed |
+| `look.motion`, `look.captions`, `transition` | camera movement, caption style, cuts |
+| `thumbnail.style` | `spotlight`, `headline` or `account`. A `thumbnail.png` in a story's folder wins |
+| `length` | `min_minutes` and `max_minutes`, which set how long a script to ask for |
+| `shorts.enabled` | whether each video also gets a vertical Short |
+| `cadence.per_week` | how many new videos to start a week |
+| `cadence.max_waiting_review` | stop starting new ones while this many wait for you |
+| `script` | what the channel is, its tone, how its stories open, are built and end, and what research it needs |
+| `wording` | the closing line and the chapter labels |
+| `topics` | the topic pool, worked through from the top |
+
+Changes are picked up within seconds; no restart is needed. `python -m studio channels` checks every profile.
+
+**No two channels may share** a voice, music, layout, camera movement, caption style, transition, title
+font, background or accent colour, thumbnail style, script opening, script structure or sign-off. If two
+do, production stops for both until one is changed. This keeps the channels from looking like one template
+with the topic swapped. It can't promise monetisation: YouTube judges whole channels, and how much each
+script brings that's new counts too. Read every script before you publish.
+
+## When something goes wrong
+
+- **Trying again:** a failed stage is retried after 2 and then 15 minutes. After the third failure the
+  video is marked Failed, with the reason under **Errors and holds** and a **Try again now** button.
+- **Too few facts:** if fewer than 6 claims pass the fact-check, or the script comes out more than a quarter under
+  the channel's shortest length, the topic is researched once more from the
+  start, then marked Failed. Claims that rest only on news reports don't count; an interview with the person does.
+- **On hold:** nothing is wrong with the video; it's waiting for something. It uses up no tries and
+  carries on by itself. Reasons: today's YouTube quota, a channel that isn't connected, Creator OS not
+  running, your plan's usage limit, a budget cap, or a missing Kokoro voice (the robotic draft voice is
+  never used for production).
+- **Restarts:** every stage is saved. A render that was cut off starts again and reuses its finished
+  scenes. An upload that was cut off is looked up on the channel first, so it isn't sent twice.
+
+## Uploads
+
+Always Private, with nothing scheduled, and only to the channel the story belongs to; the channel is
+checked with YouTube before every upload. No setting changes that. Fatal Flaws (@fatalflawsdocs) is
+blocked in the code of both apps.
+
+Channels take turns: the one with the fewest uploads that day goes first. When the quota can't cover an
+upload, it waits for the reset at midnight Pacific.
+
+Google's table (read 17 Dec 2026) gives uploads their own allowance of 100 a day, at 1 unit each. The old
+figure of about 1,600 units no longer applies. Captions cost 400 units and a thumbnail 50, out of 10,000
+a day, so a video with its Short uses about 850. If Google changes this, edit `COSTS` in
+`studio/youtube/quota.py`. Another app on the same Google Cloud project shares the allowance, and the
+studio can't see what that app used.
+
+After you've dealt with a video in YouTube Studio, press **Mark as reviewed** so the channel can go on.
+
+## Disk space
+
+When a video and its Short are uploaded, the working files used to make them (animated scene clips, voice parts and
+full-size scene pictures) are deleted. The video, the Short, captions, thumbnail and small scene previews stay. Making it
+again recreates the working files identically, so the video doesn't change.
+
+## Costs
+
+Paid calls are off, and Creator OS's daily and monthly caps (`CREATOR_OS_DAILY_BUDGET_USD`,
+`CREATOR_OS_MONTHLY_BUDGET_USD`) still apply. The queue always asks for the free visuals, so it never rents a GPU.
+Research and scripts count against your Claude or ChatGPT plan's usage limits.
+
+## Who can open the dashboard
+
+Only this computer, unless you start with `-Phone`. Then other devices on your Wi-Fi need the private link,
+which holds an access key kept in `studio.env`. Don't share the link. To change the key, delete the
+`STUDIO_ACCESS_KEY` line and start again.

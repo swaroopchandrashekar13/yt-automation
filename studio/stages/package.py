@@ -62,7 +62,8 @@ def build(story: Story, channel: Channel, starts: list[float], total: float, iss
 
 def build_short(story: Story, channel: Channel, total: float, voice_engine: str, out_dir: Path) -> dict:
     """Metadata for the vertical Short cut from the same story."""
-    title = story.title if len(story.title) <= 90 else story.title[:87].rstrip() + "..."
+    title = story.short_title or story.title
+    title = title if len(title) <= 90 else title[:87].rstrip() + "..."
     lines = []
     if story.summary:
         lines += [story.summary.strip(), ""]

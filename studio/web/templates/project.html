@@ -4,7 +4,7 @@
 {% set errors = issues|selectattr('level', 'equalto', 'error')|list %}
 {% set warnings = issues|selectattr('level', 'equalto', 'warning')|list %}
 <div class="row" style="margin-bottom:6px">
-  <a href="/?channel={{ channel.slug }}" class="meta" style="color:var(--text-2)"><i class="dot" style="background:{{ channel.palette.accent }}"></i>&nbsp;{{ channel.name }}</a>
+  <a href="/stories?channel={{ channel.slug }}" class="meta" style="color:var(--text-2)"><i class="dot" style="background:{{ channel.palette.accent }}"></i>&nbsp;{{ channel.name }}</a>
 </div>
 <div class="row" data-pid="{{ p.id }}">
   <h1 style="max-width:820px">{{ p.title }}</h1><span class="spacer"></span><span class="badge t-{{ p.tone }}">{{ p.status_label }}</span>
@@ -52,7 +52,7 @@
     <ol class="scenes">
     {% for s in story.scenes %}
       <li><div class="no">{{ loop.index }}</div><div>
-        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}{% if loop.index0 in short_ids %} · <span style="color:var(--accent)">in Short</span>{% endif %}</div>
+        <div class="kind">{{ s.kind }}{% if s.value %} · {{ s.value }}{% endif %}{% if s.title %} · {{ s.title }}{% endif %}{% if s.short_only %} · <span style="color:var(--accent)">only in Short</span>{% elif loop.index0 in short_ids %} · <span style="color:var(--accent)">in Short</span>{% endif %}</div>
         {% if s.items %}<div style="color:var(--text-2)">{% for k in range(s.items|length) %}{% set it = s.item(k) %}{{ it.value }}{{ ' ' if it.value and it.label }}{{ it.label }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}
         {% if s.text %}<div style="color:var(--text-2)">On screen: {{ s.text }}</div>{% endif %}
         <div class="say">{{ s.narration or '(no narration)' }}</div>

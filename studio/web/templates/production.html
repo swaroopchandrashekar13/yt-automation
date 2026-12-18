@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Creator Studio</title>
+<link rel="stylesheet" href="/static/production.css">
+<style>
+{% for slug, l in looks.items() %}[data-channel="{{ slug }}"] { --mark: {{ l.mark }}; --face: "{{ l.font }}"; }
+{% endfor %}</style>
+<script src="/static/production.js" defer></script></head>
+<body>
+<main>
+  <div id="board" aria-live="off">{% include "panels/board.html" %}</div>
+
+  <section class="more" aria-label="Details">
+    {% for name, title in sections %}
+    <details class="section" id="section-{{ name }}" data-panel="{{ name }}">
+      <summary>{{ title }}</summary>
+      <div class="content"><p class="quiet">Loading…</p></div>
+    </details>
+    {% endfor %}
+  </section>
+</main>
+<div id="toast" role="status"></div>
+</body></html>

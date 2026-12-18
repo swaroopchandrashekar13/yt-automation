@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import threading
 import time
 from pathlib import Path
 
@@ -32,6 +33,13 @@ RENDERED = ("ready_for_review", "approved", "changes_requested", "published")
 
 class UploadError(RuntimeError):
     pass
+
+
+class NotPrivate(UploadError):
+    """YouTube reported something other than Private. Never retried: look at it in YouTube Studio."""
+
+
+_one_at_a_time = threading.Lock()  # the queue and the Upload button never send the same file twice
 
 
 def log_path() -> Path:
@@ -183,6 +191,11 @@ def _files(project_id: str) -> list[dict]:
 def upload_project(project_id: str, formats: tuple[str, ...] = ("main", "short"), build=None,
                    sleep=time.sleep, say=print) -> list[dict]:
     """Uploads a rendered project's video and Short to its channel as Private. Returns one result per file."""
+    with _one_at_a_time:
+        return _upload_project(project_id, formats, build, sleep, say)
+
+
+def _upload_project(project_id: str, formats, build, sleep, say) -> list[dict]:
     p = db.row("SELECT * FROM projects WHERE id=?", project_id)
     if not p:
         raise UploadError(f"No project named {project_id!r}.")
@@ -222,11 +235,12 @@ def _upload_one(yt, project_id: str, channel, identity: dict, f: dict, sleep, sa
     meta, fmt = f["meta"], f["format"]
     body = build_body(meta, channel)
     title = body["snippet"]["title"]
-    interrupted = db.row("SELECT * FROM uploads WHERE project_id=? AND format=? AND file_sha256=? AND status='uploading' "
+    # A failed attempt may have reached YouTube after all (a connection lost at the very end), so look before sending again.
+    interrupted = db.row("SELECT * FROM uploads WHERE project_id=? AND format=? AND file_sha256=? AND status IN ('uploading','failed') "
                          "ORDER BY id DESC LIMIT 1", project_id, fmt, f["sha"])
     if interrupted:
         row_id = interrupted["id"]
-        db.execute("UPDATE uploads SET attempts=attempts+1 WHERE id=?", row_id)
+        db.execute("UPDATE uploads SET attempts=attempts+1, status='uploading' WHERE id=?", row_id)
         found = find_existing(yt, title, project_id)
         if found:
             db.execute("UPDATE uploads SET status='uploaded', youtube_video_id=?, finished_at=?, error=NULL WHERE id=?",
@@ -251,7 +265,7 @@ def _upload_one(yt, project_id: str, channel, identity: dict, f: dict, sleep, sa
         vid = resp["id"]
         got = (resp.get("status") or {}).get("privacyStatus", PRIVACY)
         if got != PRIVACY:  # should never happen; say so loudly rather than quietly
-            raise UploadError(f"YouTube reports video {vid} as {got}, not private. Check it in YouTube Studio now.")
+            raise NotPrivate(f"YouTube reports video {vid} as {got}, not private. Check it in YouTube Studio now.")
     except Exception as exc:
         db.execute("UPDATE uploads SET status='failed', error=?, finished_at=? WHERE id=?", str(exc)[:2000], db.now(), row_id)
         _log({"event": "failed", "project": project_id, "channel": channel.slug, "format": fmt, "error": str(exc)[:500]})

@@ -1,0 +1,22 @@
+{% for slug, ch in profiles.items() %}
+<article class="entry" data-channel="{{ slug }}">
+  <h3 class="name">{{ ch.name }}</h3>
+  {% for p in problems[slug] %}<p class="alert">{{ p }}</p>{% endfor %}
+  <dl>
+    <dt>Voice</dt><dd>{{ ch.voice.get('voice') }}</dd>
+    <dt>Music</dt><dd>{{ ch.music.get('track') or ch.music.get('generate', 'off') }}</dd>
+    <dt>Look</dt><dd>{{ ch.look.get('layout', 'centred') }} layout, {{ ch.look.get('motion', 'zoom') }} movement, {{ ch.transition }} transitions</dd>
+    <dt>Thumbnails</dt><dd>{{ ch.thumbnail.get('style', 'spotlight') }}</dd>
+    <dt>Length</dt><dd>{{ '%g'|format(ch.length.get('min_minutes', 4)) }} to {{ '%g'|format(ch.length.get('max_minutes', 8)) }} minutes</dd>
+    <dt>Shorts</dt><dd>{{ 'on' if ch.shorts.get('enabled', True) else 'off' }}</dd>
+    <dt>Cadence</dt><dd>{{ '%g'|format(ch.per_week) }} a week, at most {{ ch.max_waiting_review }} waiting for your review</dd>
+    <dt>Profile file</dt><dd><code>channels\{{ slug }}.yaml</code></dd>
+  </dl>
+  <div class="actions">{% if slug in paused %}<button data-post="/api/production/channels/{{ slug }}/resume">Resume channel</button>{% else %}<button data-post="/api/production/channels/{{ slug }}/pause">Pause channel</button>{% endif %}</div>
+</article>
+{% endfor %}
+<article class="entry">
+  <h3>This computer</h3>
+  <dl><dt>FFmpeg</dt><dd>{{ 'ready' if engines.ffmpeg else 'missing' }}</dd><dt>Kokoro voice</dt><dd>{{ 'ready' if engines.kokoro else 'missing, run: .venv\\Scripts\\python -m studio setup' }}</dd></dl>
+  <div class="actions"><a href="/settings">Captions, music and budget</a><a href="/stories">All stories</a><a href="/new">Write a story by hand</a></div>
+</article>

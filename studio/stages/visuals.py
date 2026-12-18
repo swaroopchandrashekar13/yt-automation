@@ -26,6 +26,7 @@ def font(path: str, size: int, weight: int | None = None) -> ImageFont.FreeTypeF
             f.set_variation_by_axes(values)
         except (OSError, AttributeError):
             pass  # not a variable font
+    f.studio = (path, weight)  # so a layout can ask for the same face in another size
     return f
 
 
@@ -167,7 +168,7 @@ class Frame:
             d.text((x, y), ch, font=f, fill=mix(self.bg, self.fg, 0.55))
             x += d.textlength(ch, font=f) + self.px(4)
 
-    def source_chip(self, d, scene: Scene):
+    def source_names(self, scene: Scene) -> list[str]:
         names = []
         for sid in scene.sources:
             src = self.story.source(sid)
@@ -175,6 +176,10 @@ class Frame:
                 host = urlparse(src.url).netloc.removeprefix("www.") if src.url else src.title
                 if host not in names:
                     names.append(host)
+        return names[:3]   # more don't fit on the line; the description lists them all
+
+    def source_chip(self, d, scene: Scene):
+        names = self.source_names(scene)
         if not names:
             return
         f = font(self.body_font, self.px(22), 400)
@@ -358,11 +363,29 @@ class Frame:
             draw_block(d, tl, tf, self.fg, self.W / 2, top)
 
 
+    def thumbnail_words(self) -> tuple[str, str]:
+        """The big words and the line under them, from the story's first scene."""
+        first = self.story.scenes[0] if self.story.scenes else Scene(kind="title")
+        return first.value or first.title or self.story.title, first.subtitle or first.label or self.story.title
+
+    def thumbnail_image(self) -> Image.Image:
+        img = self.background(0.5)
+        d = ImageDraw.Draw(img)
+        big, small = self.thumbnail_words()
+        bf, bl = fit_font(d, big, self.title_font, self.px(330), self.px(120), int(self.W * 0.86), 2, 700)
+        sf, sl = fit_font(d, small, self.strong_font, self.px(70), self.px(40), int(self.W * 0.8), 2, 600)
+        self.centered(d, [(bl, bf, self.accent, self.px(20)), (sl, sf, self.fg, 0)])
+        self.corner_label(d)
+        return img
+
+
 def render_scenes(story: Story, channel: Channel, out_dir: Path, width=1920, height=1080,
                   only: list[int] | None = None) -> list[Path]:
     """Draws each scene (or only the listed scene indexes, in order) and returns the PNG paths."""
+    from .looks import frame_for
+
     out_dir.mkdir(parents=True, exist_ok=True)
-    frame = Frame(story, channel, width, height)
+    frame = frame_for(channel)(story, channel, width, height)
     ids = list(range(len(story.scenes))) if only is None else list(only)
     paths = []
     for pos, i in enumerate(ids):
@@ -378,20 +401,13 @@ THUMBNAIL_MAX_BYTES = 2 * 1024 * 1024
 
 def render_thumbnail(story: Story, channel: Channel, path: Path) -> Path:
     """1280x720 JPEG thumbnail. Uses the story's own image (thumbnail: in story.yaml) when
-    it has one; otherwise draws the first scene's big text over the brand background."""
+    it has one; otherwise draws the first scene's big text in the channel's thumbnail style."""
     own = story.thumbnail_file
     if own is not None:
         return _use_own_thumbnail(own, path)
-    frame = Frame(story, channel, 1280, 720)
-    img = frame.background(0.5)
-    d = ImageDraw.Draw(img)
-    first = story.scenes[0] if story.scenes else Scene(kind="title")
-    big = first.value or first.title or story.title
-    bf, bl = fit_font(d, big, frame.title_font, frame.px(330), frame.px(120), int(frame.W * 0.86), 2, 700)
-    sf, sl = fit_font(d, first.subtitle or first.label or story.title, frame.strong_font,
-                      frame.px(70), frame.px(40), int(frame.W * 0.8), 2, 600)
-    frame.centered(d, [(bl, bf, frame.accent, frame.px(20)), (sl, sf, frame.fg, 0)])
-    frame.corner_label(d)
+    from .looks import thumbnail_frame_for
+
+    img = thumbnail_frame_for(channel)(story, channel, 1280, 720).thumbnail_image()
     img.resize((1280, 720), Image.LANCZOS).save(path, quality=92)
     return path
 

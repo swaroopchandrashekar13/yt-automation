@@ -6,6 +6,7 @@ palette:
   bg: "#0B0B0C"
   text: "#F5F5F2"
   accent: "#C8372D"
+  mark: "#C8372D"        # the channel's colour on the dashboard
   muted: "#8A9199"
 fonts:
   title: brand/fonts/ArchivoNarrow.ttf
@@ -22,9 +23,57 @@ music:
   generate: tense
   track: null
   volume: 0.18           # gain on the bed; generated beds are made at -24 LUFS, like the narration
-transition: fadeblack
+transition: wipeleft
 shorts:
   enabled: true
 youtube:
   category_id: 27          # Education. Uploads are always Private; you publish in YouTube Studio.
   default_language: en
+look:
+  layout: stark          # centred | stark | ledger: how every scene is composed (studio/stages/looks.py)
+  motion: push           # zoom | push | drift
+  captions:              # capitals in a box, hard left
+    case: upper
+    align: left
+    weight: bold
+    box: true
+thumbnail:
+  style: headline        # spotlight | headline | account. A thumbnail.png in the story's folder wins over this.
+length:
+  min_minutes: 4
+  max_minutes: 6.5
+cadence:
+  per_week: 2            # how many new videos to start a week
+  max_waiting_review: 4  # stop starting new ones while this many wait for you in YouTube Studio
+wording:
+  sign_off: "One decision, made in hard light. The sources are in the description."
+  chapter_label: "{n}"
+script:
+  about: "one turning point in a real crisis, and the person who had to decide with too little time and too little information"
+  tone: "tense, spare and present; short sentences; never gory, never exaggerated, respectful of anyone who died"
+  opening: "inside the worst minute, in the present tense, with the clock time or the countdown, and no explanation yet"
+  structure: "a countdown: cut back to how it began, then move forward in shrinking steps of time until the decision, saying the time at each step"
+  ending: "on the decision and its documented result in two or three plain sentences, with no moral"
+  research: "a minute-by-minute timeline, what each person knew at each moment, the options they had, and the official findings, from inquiry reports, logs, transcripts and first-hand accounts"
+# The topic pool. The queue works down this list; add to the end. Each topic is made once.
+topics:
+  - title: "Stanislav Petrov and the false alarm of 1983"
+    angle: "The minutes in which one duty officer had to decide whether five missiles were real"
+  - title: "Vasili Arkhipov and submarine B-59"
+    angle: "Depth charges, rising heat and the argument over a nuclear torpedo in October 1962"
+  - title: "Vince Coleman's last telegraph message, Halifax 1917"
+    angle: "A dispatcher who knew what was burning in the harbour and went back to his key"
+  - title: "The Gimli Glider"
+    angle: "An airliner out of fuel at 41,000 feet and the 17 minutes that followed"
+  - title: "The first hour of Apollo 13's emergency"
+    angle: "From the bang to the choice to shut down the command module"
+  - title: "The Carpathia's run to the Titanic"
+    angle: "What Arthur Rostron ordered in the hours between the distress call and the first lifeboat"
+  - title: "The walk out of the Andes, 1972"
+    angle: "The decision to stop waiting for rescue, and the ten-day climb"
+  - title: "Shackleton leaves Elephant Island"
+    angle: "Twenty-two men left behind and six in an open boat"
+  - title: "The Tylenol recall of 1982"
+    angle: "The days in which a company had to decide whether to pull 31 million bottles"
+  - title: "The final dives at Tham Luang"
+    angle: "Falling oxygen, coming rain and a rescue plan nobody had tried before"

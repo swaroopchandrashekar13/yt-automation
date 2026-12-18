@@ -1,0 +1,20 @@
+<article class="entry">
+  <h3>YouTube quota today</h3>
+  <dl><dt>Uploads</dt><dd>{{ quota.uploads }} of {{ quota.uploads_limit }}</dd>
+  <dt>API units</dt><dd>{{ '{:,}'.format(quota.units) }} of {{ '{:,}'.format(quota.units_limit) }}</dd>
+  <dt>Starts again</dt><dd><time data-t="{{ reset }}">{{ reset }}</time></dd></dl>
+  <p class="quiet">When the quota can't cover an upload, the story waits for the reset. Channels take turns, so none of them uses it all.</p>
+</article>
+<article class="entry">
+  <h3>Connections</h3>
+  {% if not client_ok %}<p>The Google sign-in file is missing: save it as <code>secrets\client_secret.json</code>. WINDOWS.md, step 5, shows where to get it.</p>{% endif %}
+  <dl>{% for slug, st in state.items() %}<dt>{{ st.name }}</dt><dd>{% if st.connected %}Connected to {{ st.identity.handle }}{% elif st.problem %}{{ st.problem }}{% else %}Not connected. Run <code>.venv\Scripts\python -m studio connect {{ slug }}</code>{% endif %}</dd>{% endfor %}</dl>
+</article>
+<article class="entry">
+  <h3>Uploads</h3>
+  <p class="quiet">Every upload is Private. You publish in YouTube Studio.</p>
+  {% for u in uploads %}
+  <p class="line" data-channel="{{ u.channel }}"><span>{{ titles.get(u.project_id, u.project_id) }}<small>{{ 'Video' if u.format == 'main' else 'Short' }}, {{ u.status }}{% if u.youtube_video_id %}, {{ u.privacy }}{% endif %}, <time data-t="{{ u.started_at }}">{{ u.started_at }}</time></small>{% if u.error %}<small>{{ u.error.split('\n')[0][:200] }}</small>{% endif %}</span>
+    {% if u.youtube_video_id %}<a href="https://studio.youtube.com/video/{{ u.youtube_video_id }}/edit" target="_blank" rel="noopener">{{ u.youtube_video_id }}</a>{% endif %}</p>
+  {% else %}<p>Nothing uploaded yet.</p>{% endfor %}
+</article>

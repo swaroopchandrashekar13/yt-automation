@@ -2,7 +2,7 @@
 {% block main %}
 {% set ch = channels.get(active) %}
 <div class="row"><div>
-  <h1>{{ ch.name if ch else "Today" }}</h1>
+  <h1>{{ ch.name if ch else "Stories" }}</h1>
   <p class="sub">{% if ch %}{{ ch.tagline }}{% else %}
     {% if counts.ready_for_review %}{{ counts.ready_for_review }} video{{ 's' if counts.ready_for_review != 1 }} ready for your review.
     {% elif counts.generating or counts.queued %}Videos are in production. Nothing needs you yet.

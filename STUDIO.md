@@ -50,8 +50,10 @@ half on a 4-core computer.
 
 ## Using the dashboard
 
-- **Overview** shows what needs you: videos ready for review, in production,
-  approved, and ones that need a fix.
+- **Production** is the front page: every channel's videos and the stage each one
+  is at. See [PRODUCTION.md](PRODUCTION.md).
+- **Stories** lists every story: ready for review, in production, approved, and
+  ones that need a fix.
 - **New story** starts a story from its sources.
 - **Edit story** is a text editor with live checks on the right.
 - **Preview storyboard** draws every scene in a few seconds, without narration,
@@ -59,7 +61,7 @@ half on a 4-core computer.
 - **Generate** runs the whole pipeline in the background. You can close the
   page; progress is saved. Renders queue and run one at a time, and the
   page shows each one's place in the queue.
-- **Render all waiting** on the overview queues every story that has no
+- **Render all waiting** on the Stories page queues every story that has no
   video yet and no problems to fix.
 - **Review**: Approve, Request changes (with a note) or Reject. Approving
   doesn't publish.
@@ -90,7 +92,9 @@ Every scene can have `narration`, an optional `speak` line for how the voice
 should pronounce it, `fact: true`, `sources: [ids]`, `hold` (extra seconds on
 screen, up to 10) and `short: true` to put it in the Short. If no scene is
 marked, the Short takes the opening, the closing and the strongest number,
-date and quote scenes. A story can also list `tags`. A misspelled field is
+date and quote scenes. A Short can also be written as its own piece: scenes with
+`short_only: true`, after all the others, appear only there, and `short_title` is its title.
+Stories from the production queue do this. A story can also list `tags`. A misspelled field is
 reported by name, so typos don't pass silently.
 
 `tests/fixtures/showcase/story.yaml` uses every scene kind.
@@ -99,7 +103,8 @@ reported by name, so typos don't pass silently.
 
 `channels/*.yaml` holds each channel's name, handle, palette, fonts, motif,
 voice, transition (`fade`, `fadeblack`, `dissolve`, `slideleft`, and others
-listed in `studio/config.py`), music and Shorts setting. Kokoro voice names
+listed in `studio/config.py`), music and Shorts setting, and the layout, length,
+cadence, script brief and topic pool described in [PRODUCTION.md](PRODUCTION.md). Kokoro voice names
 start with `a` (American) or `b` (British); change `voice:` to try another.
 
 For music, set `generate:` to a mood (`warm`, `tense` or `minimal`) for an
@@ -114,6 +119,7 @@ same check.
 
 ```
 python -m studio doctor                       # check tools, voice model, Creator OS, YouTube connections
+python -m studio queue [start|stop]           # the production queue
 python -m studio list
 python -m studio check dyson-trailer
 python -m studio storyboard dyson-trailer
