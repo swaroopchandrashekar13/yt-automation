@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "mcp__claude_ai_vidIQ__*",
+      "mcp__claude_ai_vidiq__*",
+      "mcp__vidiq__*",
+      "mcp__vidIQ__*",
+      "mcp__plugin_tubealfred-youtube_tubealfred__*",
+      "mcp__claude_ai_TubeAlfred__*",
+      "mcp__claude_ai_tubealfred__*",
+      "mcp__tubealfred__*"
+    ],
+    "deny": [
+      "mcp__claude_ai_vidIQ__vidiq_update_video",
+      "mcp__claude_ai_vidIQ__vidiq_update_video_thumbnail",
+      "mcp__claude_ai_vidIQ__vidiq_video_upload",
+      "mcp__claude_ai_vidIQ__vidiq_reply_to_comment",
+      "mcp__claude_ai_vidIQ__vidiq_youtube_comment_remove",
+      "mcp__claude_ai_vidIQ__vidiq_social_post_publish",
+      "mcp__claude_ai_vidIQ__vidiq_link_publish",
+      "mcp__claude_ai_vidIQ__vidiq_link_update",
+      "mcp__claude_ai_vidIQ__vidiq_social_account_remove",
+      "mcp__claude_ai_vidIQ__vidiq_comment_reply_permission",
+      "mcp__claude_ai_vidiq__vidiq_update_video",
+      "mcp__claude_ai_vidiq__vidiq_update_video_thumbnail",
+      "mcp__claude_ai_vidiq__vidiq_video_upload",
+      "mcp__claude_ai_vidiq__vidiq_reply_to_comment",
+      "mcp__claude_ai_vidiq__vidiq_youtube_comment_remove",
+      "mcp__claude_ai_vidiq__vidiq_social_post_publish",
+      "mcp__claude_ai_vidiq__vidiq_link_publish",
+      "mcp__claude_ai_vidiq__vidiq_link_update",
+      "mcp__claude_ai_vidiq__vidiq_social_account_remove",
+      "mcp__claude_ai_vidiq__vidiq_comment_reply_permission",
+      "mcp__vidiq__vidiq_update_video",
+      "mcp__vidiq__vidiq_update_video_thumbnail",
+      "mcp__vidiq__vidiq_video_upload",
+      "mcp__vidiq__vidiq_reply_to_comment",
+      "mcp__vidiq__vidiq_youtube_comment_remove",
+      "mcp__vidiq__vidiq_social_post_publish",
+      "mcp__vidiq__vidiq_link_publish",
+      "mcp__vidiq__vidiq_link_update",
+      "mcp__vidiq__vidiq_social_account_remove",
+      "mcp__vidiq__vidiq_comment_reply_permission",
+      "mcp__vidIQ__vidiq_update_video",
+      "mcp__vidIQ__vidiq_update_video_thumbnail",
+      "mcp__vidIQ__vidiq_video_upload",
+      "mcp__vidIQ__vidiq_reply_to_comment",
+      "mcp__vidIQ__vidiq_youtube_comment_remove",
+      "mcp__vidIQ__vidiq_social_post_publish",
+      "mcp__vidIQ__vidiq_link_publish",
+      "mcp__vidIQ__vidiq_link_update",
+      "mcp__vidIQ__vidiq_social_account_remove",
+      "mcp__vidIQ__vidiq_comment_reply_permission"
+    ],
+    "additionalDirectories": [
+      "../ai-creator-os"
+    ]
+  }
+}
