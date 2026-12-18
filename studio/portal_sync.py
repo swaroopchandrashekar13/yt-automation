@@ -22,6 +22,7 @@ import os
 import threading
 import time
 from collections.abc import Callable
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 from . import manual, overview
@@ -71,6 +72,15 @@ def _scrub(value):
 
 def snapshot(problem: str | None = None) -> dict:
     return _scrub({**overview.overview(), "problem": problem})
+
+
+def fingerprint(data: dict) -> str:
+    """What decides whether the dashboard changed. A channel that is due now has "now" as its next_due, which moves
+    every second; that alone isn't a change worth sending."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    channels = [{**ch, "next_due": "due"} if str(ch.get("next_due") or "~") <= now else ch
+                for ch in data.get("channels") or [] if isinstance(ch, dict)]
+    return hashlib.sha256(json.dumps({**data, "channels": channels}, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def apply(ticks: list[dict]) -> list[dict]:
@@ -135,7 +145,7 @@ class Syncer:
         body: dict = {"version": VERSION, "results": self.results[:200]}
         digest = None
         if data is not None:
-            digest = hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
+            digest = fingerprint(data)
             if digest != self.sent_hash or self.clock() - self.sent_at >= RESEND_EVERY:
                 body["snapshot"] = data
         try:

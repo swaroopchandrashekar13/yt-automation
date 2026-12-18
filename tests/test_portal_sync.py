@@ -93,6 +93,15 @@ def test_an_unchanged_dashboard_is_sent_again_only_now_and_then():
     assert "snapshot" in portal.calls[-1][2]
 
 
+def test_a_channel_that_is_due_now_isnt_a_change():
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    due = lambda t: {"channels": [{"slug": "hard-light", "next_due": t.isoformat(timespec="seconds")}], "videos": []}
+    assert portal_sync.fingerprint(due(now - timedelta(seconds=5))) == portal_sync.fingerprint(due(now))
+    later = now + timedelta(days=2)
+    assert portal_sync.fingerprint(due(later)) != portal_sync.fingerprint(due(later + timedelta(days=1)))
+
+
 def test_a_mark_from_the_portal_is_applied_and_reported(monkeypatch):
     from studio import creator_api
     real_call = creator_api.call
