@@ -32,6 +32,10 @@ async function refresh() {
   const row = inBoard ? a.closest("details")?.id : null;
   const post = inBoard ? a.dataset?.post : null, onSummary = a?.tagName === "SUMMARY";
   const keep = inBoard && a.closest("[data-part]") ? null : a;
+  // what's been typed or picked in a tick form survives the refresh
+  const typed = [...board.querySelectorAll("[data-keep]")].filter(f => f.id && f.value !== (f.tagName === "SELECT"
+    ? [...f.options].find(o => o.defaultSelected)?.value ?? f.options[0]?.value : f.defaultValue)).map(f => [f.id, f.value]);
+  const focusId = inBoard && a.id && a.closest("[data-part]") ? a.id : null;
   const next = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html").body.firstChild;
   for (const part of next.querySelectorAll("[data-part]")) {
     const old = board.querySelector(`[data-part="${part.dataset.part}"]`);
@@ -39,8 +43,10 @@ async function refresh() {
   }
   shown = html; times(board);
   open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+  typed.forEach(([id, value]) => { const f = document.getElementById(id); if (f) f.value = value; });
   apply();
-  if (keep && keep !== document.activeElement && board.contains(keep)) keep.focus();
+  if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
+  else if (keep && keep !== document.activeElement && board.contains(keep)) keep.focus();
   else if (post) board.querySelector(`[data-post="${CSS.escape(post)}"]`)?.focus();
   else if (row && onSummary) document.getElementById(row)?.querySelector("summary")?.focus();
 }
@@ -48,7 +54,7 @@ async function refresh() {
 // Filters: status chips, channel, stage and a title search. "All videos" leaves out topics that haven't started,
 // because those are a pool rather than videos. The picks live in the address (#channel=hard-light&state=review).
 const filter = { state: "all", channel: "", stage: "", q: "" };
-const STATES = ["all", "in_production", "review", "youtube", "failed", "idle", "queued"];
+const STATES = ["all", "in_production", "upload", "review", "youtube", "failed", "idle", "queued"];
 function fromHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   filter.state = STATES.includes(h.get("state")) ? h.get("state") : "all";
@@ -130,6 +136,33 @@ document.addEventListener("submit", async e => {
   e.preventDefault();
   const body = Object.fromEntries(new FormData(e.target));
   if (await send("/api/queue", body)) { toast("Topic added. It goes ahead of the pool."); await refresh(); reload(); }
+});
+// A tick on the To upload list, or a link added later
+document.addEventListener("submit", async e => {
+  if (!e.target.matches("[data-tick]")) return;
+  e.preventDefault();
+  const form = e.target, button = form.querySelector("button[type=submit]");
+  const body = Object.fromEntries(new FormData(form));
+  button.disabled = true;
+  const done = await send("/api/hand-uploads", body);
+  button.disabled = false;
+  if (!done) return;
+  form.querySelectorAll("[data-keep]").forEach(f => { f.value = f.tagName === "SELECT" ? f.options[0].value : ""; });
+  toast(body.video ? "Marked as uploaded, with its link." : "Marked as uploaded. You can add its link any time.");
+  shown = null; await refresh();
+});
+board.addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const f = document.getElementById(c.dataset.copy); if (!f) return;
+    try { await navigator.clipboard.writeText(f.value); toast("Copied"); } catch { f.select(); toast("Selected. Press Ctrl+C to copy."); }
+    return;
+  }
+  const o = e.target.closest("[data-open]");
+  if (o) {
+    const d = document.getElementById(o.dataset.open); if (!d) return;
+    e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); d.querySelector("summary")?.focus();
+  }
 });
 document.querySelectorAll(".section").forEach(s => s.addEventListener("toggle", () => { if (s.open) load(s); }));
 

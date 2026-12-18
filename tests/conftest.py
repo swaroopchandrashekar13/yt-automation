@@ -22,3 +22,8 @@ def nothing_real(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(ondemand, "stay_awake", lambda *a, **k: None)     # no thread outliving its test
     monkeypatch.setattr(ondemand, "book", lambda when, run=None: "booked (test)")
     monkeypatch.setattr(ondemand, "keep_running", lambda run=None: "kept (test)")
+    from studio import published
+    monkeypatch.setattr(published, "refresh_soon", lambda force=False: False)   # never reads YouTube
+    def no_youtube(url, timeout=15):
+        raise AssertionError(f"a test tried to read {url}")
+    monkeypatch.setattr(published, "_get", no_youtube)

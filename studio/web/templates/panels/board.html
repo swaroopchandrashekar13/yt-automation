@@ -16,12 +16,15 @@
   <button class="kpi" data-set-state="in_production" aria-pressed="false">
     <span class="label">In production</span><span class="value">{{ t.in_production }}</span>
     <span class="sub">being researched, made or uploaded</span></button>
+  <button class="kpi{{ ' is-ask' if t.upload }}" data-set-state="upload" aria-pressed="false">
+    <span class="label">To upload</span><span class="value">{{ t.upload }}</span>
+    <span class="sub">{% if t.upload %}finished, waiting for you{% else %}nothing waiting for you{% endif %}</span></button>
   <button class="kpi" data-set-state="review" aria-pressed="false">
     <span class="label">Needs you</span><span class="value">{{ t.review }}</span>
     <span class="sub">to review or approve</span></button>
   <button class="kpi" data-set-state="youtube" aria-pressed="false">
     <span class="label">On YouTube</span><span class="value">{{ t.on_youtube }}</span>
-    <span class="sub">{% if t.on_youtube %}{{ t.public }} public, {{ t.on_youtube - t.public }} not public yet{% else %}nothing uploaded yet{% endif %}</span></button>
+    <span class="sub">{% if t.on_youtube %}{{ t.public }} public, {{ t.on_youtube - t.public }} not public or link not added{% else %}nothing found yet{% endif %}</span></button>
   <button class="kpi" data-set-state="queued" aria-pressed="false">
     <span class="label">Queued topics</span><span class="value">{{ t.queued }}</span>
     <span class="sub">waiting their turn</span></button>
@@ -36,15 +39,15 @@
           aria-label="{{ c.name }}{% if c.offline %}: Creator OS isn't running{% else %}: {{ c.counts.in_production }} in production, {{ c.counts.review }} need you, {{ c.counts.on_youtube }} on YouTube{% endif %}. Show only {{ c.name }}">
     <span class="head"><i class="swatch" aria-hidden="true"></i><span class="name">{{ c.name }}</span><span class="made">{{ c.made_in }}</span></span>
     <span class="handle">{{ c.handle }}{% if c.paused %} · paused{% endif %}</span>
-    {% if c.offline %}
-    <span class="offline">Creator OS isn't running. Start everything with <code>.\start.cmd</code> to see this channel.</span>
-    {% else %}
     <span class="figures">
       <span><b>{{ c.counts.in_production }}</b>in production</span>
+      <span><b>{{ c.counts.upload }}</b>to upload</span>
       <span><b>{{ c.counts.review }}</b>need{{ 's' if c.counts.review == 1 }} you</span>
       <span><b>{{ c.counts.on_youtube }}</b>on YouTube</span>
-      {% if not c.external %}<span><b>{{ c.counts.queued }}</b>queued</span>{% endif %}
     </span>
+    {% if c.offline %}
+    <span class="offline">Creator OS isn't running, so only what's on YouTube shows. Start everything with <code>.\start.cmd</code>.</span>
+    {% else %}
     {% set active = c.stages|selectattr('count')|list %}
     <span class="strip" role="img" aria-label="{% if active %}In production: {% for st in active %}{{ st.count }} at {{ st.name|lower }}{{ ', ' if not loop.last }}{% endfor %}{% else %}Nothing in production{% endif %}">
       {%- for st in c.stages %}<i class="{{ 'has' if st.count }}" title="{{ st.name }}: {{ st.count }}">{{ st.count or '' }}</i>{% endfor -%}
@@ -58,8 +61,71 @@
       {%- else %}{{ '%g'|format(c.per_week) }} a week{% endif -%}
     </span>
     {% endif %}
+    <span class="synced">
+      {%- if c.synced and c.synced.error %}<span class="warn-text">Couldn't read its YouTube page: {{ c.synced.error }}</span>
+      {%- elif c.synced and c.synced.fetched_at %}YouTube {{ 'uploads' if c.synced.source == 'api' else 'public videos' }} read <time data-t="{{ c.synced.fetched_at }}">{{ c.synced.fetched_at }}</time>
+      {%- else %}YouTube page not read yet{% endif -%}
+    </span>
   </button>
   {% endfor %}
+</section>
+
+{%- macro tick_form(v, short=false) -%}
+<form class="tick" data-tick>
+  <input type="hidden" name="key" value="{{ v.key }}"><input type="hidden" name="channel" value="{{ v.channel }}"><input type="hidden" name="title" value="{{ v.title }}">
+  {% set guess = v.suggest[0] if v.suggest else none %}
+  <label>Video link <input name="video" id="link-{{ v.key }}" data-keep inputmode="url" autocomplete="off" placeholder="youtube.com/watch?v=…" value="{{ guess.watch if guess else '' }}"></label>
+  {% if short %}<label>Short link <input name="short" id="short-{{ v.key }}" data-keep inputmode="url" autocomplete="off" placeholder="youtube.com/shorts/…"></label>{% endif %}
+  <label>Visibility <select name="privacy" id="privacy-{{ v.key }}" data-keep>
+    {% for p in ('public', 'unlisted', 'private') %}<option value="{{ p }}"{{ ' selected' if (guess and guess.privacy == p) }}>{{ p|capitalize }}</option>{% endfor %}</select></label>
+  <button class="main" type="submit">{{ 'Save the link' if v.ticked else 'Mark as uploaded' }}</button>
+</form>
+{%- endmacro %}
+
+<section class="todo" aria-labelledby="todo-title" id="to-upload" data-part="todo">
+  <div class="list-head">
+    <h2 id="todo-title">To upload</h2>
+    <p class="shown">{% if t.upload %}{{ t.upload }} finished video{{ 's' if t.upload != 1 }} waiting for you{% elif o.by_hand %}Nothing waiting for you{% else %}The queue uploads finished videos itself (uploading by hand is off in Settings){% endif %}</p>
+  </div>
+  {% if t.upload %}
+  <p class="quiet">Upload each one in YouTube Studio, then tick it here. Paste its link if you like, so the video shows with it below. The link is optional, and you can add it later.</p>
+  {% for g in o.to_upload if g.videos %}
+  <div class="todo-channel" data-channel="{{ g.slug }}">
+    <h3><i class="swatch" aria-hidden="true"></i>{{ g.name }} <span class="n">{{ g.videos|length }}</span></h3>
+    {% for v in g.videos %}
+    <details class="todo-video" id="todo-{{ v.key }}">
+      <summary>
+        <span class="title">{{ v.title }}</span>
+        <span class="where">{{ v.where }}</span>
+        {% if v.suggest %}<span class="guess">Looks like it's on YouTube already</span>{% endif %}
+      </summary>
+      <div class="content">
+        {% if v.suggest %}<p>A video with exactly this title is on {{ looks[v.channel].name }}: <a href="{{ v.suggest[0].watch }}" target="_blank" rel="noopener noreferrer">watch it on YouTube</a>. If it's this one, tick it below; its link is filled in.</p>{% endif %}
+        {% if v.files %}
+        <dl class="files">
+          {% for f in v.files %}<dt>{{ f.label }}</dt><dd><code>{{ f.path }}</code></dd>{% endfor %}
+        </dl>
+        {% elif v.external %}
+        <p class="quiet">Made in Creator OS. Its files are there; the studio only records your tick.</p>
+        {% endif %}
+        {% if v.meta %}
+        <div class="copy">
+          <label>Title <input readonly value="{{ v.meta.title }}" id="meta-title-{{ v.key }}"></label><button class="small" type="button" data-copy="meta-title-{{ v.key }}">Copy</button>
+          <label>Description <textarea readonly rows="4" id="meta-desc-{{ v.key }}">{{ v.meta.description }}</textarea></label><button class="small" type="button" data-copy="meta-desc-{{ v.key }}">Copy</button>
+          {% if v.meta.tags %}<label>Tags <input readonly value="{{ v.meta.tags }}" id="meta-tags-{{ v.key }}"></label><button class="small" type="button" data-copy="meta-tags-{{ v.key }}">Copy</button>{% endif %}
+        </div>
+        {% endif %}
+        {{ tick_form(v, short=(v.files|selectattr('label', 'equalto', 'Short')|list)) }}
+        <div class="actions">
+          {% if v.project_id %}<a href="/projects/{{ v.project_id }}">Watch and read the script</a>{% endif %}
+          {% if v.external %}<a href="{{ o.creator_url }}/" target="_blank" rel="noopener">Open Creator OS</a>{% endif %}
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% endif %}
 </section>
 
 <section class="list" aria-labelledby="videos-title">
@@ -71,6 +137,7 @@
     <div class="chips" role="group" aria-label="Status">
       <button class="chip" data-state="all" aria-pressed="true">All videos <span class="n"></span></button>
       <button class="chip" data-state="in_production" aria-pressed="false">In production <span class="n"></span></button>
+      <button class="chip" data-state="upload" aria-pressed="false">To upload <span class="n"></span></button>
       <button class="chip" data-state="review" aria-pressed="false">Needs you <span class="n"></span></button>
       <button class="chip" data-state="youtube" aria-pressed="false">On YouTube <span class="n"></span></button>
       <button class="chip" data-state="failed" aria-pressed="false">Failed <span class="n"></span></button>
@@ -84,6 +151,7 @@
         {% for st in o.stages %}<option value="{{ st.key }}">{{ st.name }}</option>{% endfor %}</select></label>
       <label class="search">Search <input type="search" data-filter="q" placeholder="Title" autocomplete="off"></label>
       <button class="small" data-clear hidden>Clear filters</button>
+      <button class="small" data-post="/api/youtube/look" title="Reads each channel's YouTube page again">Check YouTube now</button>
     </div>
   </div>
 
@@ -109,7 +177,7 @@
       </summary>
       <div class="content">
         <dl>
-          <dt>Channel</dt><dd>{{ looks[v.channel].name }}, made in {{ v.made_in }}</dd>
+          <dt>Channel</dt><dd>{{ looks[v.channel].name }}{% if v.made_in %}, made in {{ v.made_in }}{% else %}, found on its YouTube page{% endif %}</dd>
           <dt>Stage</dt><dd>{% if v.stage_index < 0 %}Not started{% else %}{{ v.stage_name }} ({{ v.stage_index + 1 }} of {{ o.stages|length }}){% endif %}, {{ v.state_name|lower }}</dd>
           {% if v.angle %}<dt>Angle</dt><dd>{{ v.angle }}</dd>{% endif %}
           {% if v.started_at %}<dt>Started</dt><dd><time data-t="{{ v.started_at }}">{{ v.started_at }}</time></dd>{% endif %}
@@ -118,8 +186,17 @@
         </dl>
         {% if v.note %}<p>{{ v.note }}</p>{% endif %}
         {% if v.next_try_at and v.status in ('retrying', 'holding') %}<p class="quiet">Looks again <time data-t="{{ v.next_try_at }}">{{ v.next_try_at }}</time></p>{% endif %}
-        {% if v.external %}
-        <p class="quiet">Fatal Flaws videos are made, approved and uploaded in Creator OS. This page only shows where they are.</p>
+        {% if v.state == 'upload' %}
+        <p>It's finished and waiting for you to upload it.</p>
+        <div class="actions"><a class="button main" href="#todo-{{ v.key }}" data-open="todo-{{ v.key }}">Upload it and tick it</a></div>
+        {% elif v.ticked %}
+        <p class="quiet">You marked it as uploaded{% if not v.links %}. Add its link to see it here{% endif %}.</p>
+        {{ tick_form(v) }}
+        <div class="actions"><button data-post="/api/hand-uploads/{{ v.key }}/undo" data-confirm="Put “{{ v.title }}” back on the To upload list?">It isn't uploaded after all</button></div>
+        {% elif v.found_on_youtube %}
+        <p class="quiet">Found on the channel's YouTube page.</p>
+        {% elif v.external %}
+        <p class="quiet">Fatal Flaws videos are made and approved in Creator OS. This page only shows where they are.</p>
         <div class="actions"><a href="{{ o.creator_url }}/" target="_blank" rel="noopener">Open Creator OS</a></div>
         {% else %}
         {% if v.state == 'review' %}<p>It's on YouTube as Private. Watch it in YouTube Studio and publish it there if you're happy with it, then mark it as reviewed here.</p>{% endif %}
@@ -128,7 +205,7 @@
           {% if v.queue_id %}
           {% if v.status == 'uploaded' %}<button class="main" data-post="/api/queue/{{ v.queue_id }}/reviewed">Mark as reviewed</button>{% endif %}
           {% if v.status in ('failed', 'retrying', 'holding') %}<button data-post="/api/queue/{{ v.queue_id }}/retry">Try again now</button>{% endif %}
-          {% if v.status not in ('uploaded', 'reviewed') %}<button data-post="/api/queue/{{ v.queue_id }}/remove" data-confirm="Take “{{ v.title }}” out of production? Its files stay on this computer.">{{ 'Drop topic' if v.status == 'waiting' else 'Remove from queue' }}</button>{% endif %}
+          {% if v.status not in ('uploaded', 'reviewed', 'ready') %}<button data-post="/api/queue/{{ v.queue_id }}/remove" data-confirm="Take “{{ v.title }}” out of production? Its files stay on this computer.">{{ 'Drop topic' if v.status == 'waiting' else 'Remove from queue' }}</button>{% endif %}
           {% elif v.project_id and v.state == 'idle' %}<button data-post="/api/queue" data-body='{{ {"project": v.project_id}|tojson }}'>Add to production</button>
           {% endif %}
         </div>

@@ -11,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
-from .. import config, creator_api, db, overview, pipeline, production
+from .. import config, creator_api, db, manual, overview, pipeline, production, published
 from ..stages import voice
 from ..story import load_story
 
@@ -43,6 +43,7 @@ def page_context(board: bool = False) -> dict:
 
 
 def front_page(request: Request):
+    published.refresh_soon()   # what's on each channel's YouTube page, looked at again every half hour
     return templates.TemplateResponse(request, "production.html", page_context(board=True))
 
 
@@ -114,6 +115,7 @@ EXTRA = {"errors": _errors, "next": _next, "scripts": _scripts, "uploads": _uplo
 
 @router.get("/panel/board", response_class=HTMLResponse)
 def board(request: Request):
+    published.refresh_soon()
     return templates.TemplateResponse(request, "panels/board.html", page_context(board=True))
 
 
@@ -169,3 +171,22 @@ def item_action(item_id: int, action: str):
     if action not in actions:
         raise HTTPException(404)
     return _do(actions[action], item_id)
+
+
+@router.post("/api/hand-uploads")
+async def hand_upload(request: Request):
+    """Ticks a video as uploaded by hand, with the links pasted in. Kept in the studio only."""
+    body = await request.json()
+    return _do(lambda: manual.mark(body.get("key"), body.get("channel"), body.get("title"), body.get("video"),
+                                   body.get("short"), body.get("privacy") or "public")["key"])
+
+
+@router.post("/api/hand-uploads/{key}/undo")
+def hand_upload_undo(key: str):
+    return _do(manual.unmark, key)
+
+
+@router.post("/api/youtube/look")
+def youtube_look():
+    """Reads each channel's YouTube page again now, in the background."""
+    return {"ok": True, "started": published.refresh_soon(force=True)}

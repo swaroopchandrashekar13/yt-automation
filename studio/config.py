@@ -66,6 +66,10 @@ DEFAULT_SETTINGS = {
     # after that it carries on by itself, also after a restart.
     "production_on": False,
     "paused_channels": [],
+    # The owner uploads finished videos to YouTube by hand. A finished video then waits on the front page's
+    # "To upload" list instead of holding up its channel, and the next video starts on schedule. Off: the queue
+    # uploads each finished video itself, as Private, to connected channels.
+    "upload_by_hand": True,
 }
 
 MOTIFS = ("timeline", "ledger", "beam")

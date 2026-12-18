@@ -20,7 +20,7 @@
     <div class="foot">
       Spend this month: ${{ '%.2f'|format(spend) }} of ${{ '%.2f'|format(settings.monthly_budget_usd) }}<br>
       Publishing: {{ 'on, each video needs approval' if settings.publish_enabled else 'off' }}<br>
-      Uploads: always Private{{ ', after each render' if settings.auto_upload_private }}
+      Uploads: {% if settings.get('upload_by_hand', True) %}by you, from the front page's To upload list{% else %}always Private{{ ', after each render' if settings.auto_upload_private }}{% endif %}
     </div>
   </aside>
   <main>{% block main %}{% endblock %}</main>

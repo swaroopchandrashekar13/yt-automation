@@ -79,6 +79,34 @@ button:disabled { opacity: .5; cursor: default; }
 .strip i.has { background: color-mix(in oklab, var(--shown) 32%, var(--sheet)); box-shadow: inset 0 -3px 0 var(--shown); }
 .foot { font-size: 13px; color: var(--ink-2); min-height: 20px; }
 .channel .offline { color: var(--ink-2); font-size: 14px; }
+.synced { font-size: 12px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 8px; }
+.kpi.is-ask .value { color: var(--act); }
+
+/* finished videos waiting for the owner to upload them */
+.todo { margin-bottom: 40px; }
+.todo > .quiet { margin-bottom: 12px; max-width: 76ch; }
+.todo-channel { margin-bottom: 14px; }
+.todo-channel h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.todo-channel h3 .n { font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.todo-video { background: var(--sheet); border-radius: 4px; margin-bottom: 2px; box-shadow: inset 3px 0 0 var(--shown); }
+.todo-video > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; padding: 14px 20px;
+  cursor: pointer; list-style: none; }
+.todo-video > summary::-webkit-details-marker { display: none; }
+.todo-video > summary:hover { background: color-mix(in oklab, var(--act) 5%, var(--sheet)); }
+.todo-video .title { font-weight: 600; overflow-wrap: anywhere; }
+.todo-video .guess { grid-column: 1 / -1; font-size: 14px; color: var(--act); }
+.todo-video > .content { padding: 2px 20px 20px; display: grid; gap: 14px; max-width: 80ch; }
+.copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: end; }
+.copy label, .tick label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.copy input, .copy textarea, .tick input, .tick select { font: inherit; font-size: 15px; color: var(--ink); background: var(--desk);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; min-height: 38px; width: 100%; }
+.copy textarea { resize: vertical; }
+.tick { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(110px, 1fr) auto; gap: 10px; align-items: end; }
+.tick:not(:has(input[name="short"])) { grid-template-columns: minmax(0, 3fr) minmax(110px, 1fr) auto; }
+.video .tick { margin-top: 4px; }
+.is-upload .where { color: var(--act); font-weight: 600; }
+a.button { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border-radius: 6px; text-decoration: none; }
+a.button.main { background: var(--act); color: var(--on-act); font-weight: 600; }
 
 /* the list */
 .list-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
@@ -170,6 +198,8 @@ input, select { font: inherit; color: var(--ink); background: var(--sheet); bord
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .kpi { padding: 12px; } .kpi .value { font-size: 28px; } .kpi .sub { display: none; }
   .channels { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
+  .tick, .tick:not(:has(input[name="short"])) { grid-template-columns: 1fr; }
+  .todo-video > summary { grid-template-columns: 1fr; }
   .selects label, .selects .search { min-width: 0; flex: 1 1 140px; }
   .videos { margin: 0 0 30px; }
   button { min-height: 44px; } button.small { min-height: 38px; }

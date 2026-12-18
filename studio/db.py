@@ -86,7 +86,8 @@ CREATE TABLE IF NOT EXISTS queue (
   source TEXT NOT NULL,           -- pool (from the channel profile) | added (typed in) | story (an existing project)
   position REAL NOT NULL,
   stage TEXT NOT NULL,            -- where it is, or where it carries on from
-  status TEXT NOT NULL DEFAULT 'waiting',  -- waiting | running | retrying | holding | failed | uploaded | reviewed | removed
+  status TEXT NOT NULL DEFAULT 'waiting',  -- waiting | running | retrying | holding | failed | ready | uploaded | reviewed | removed
+                                  -- ready: finished, waiting for the owner to upload it by hand
   attempts INTEGER NOT NULL DEFAULT 0,
   next_try_at TEXT,
   note TEXT,
@@ -99,6 +100,40 @@ CREATE TABLE IF NOT EXISTS queue (
   uploaded_at TEXT,
   updated_at TEXT NOT NULL,
   UNIQUE (channel, topic_key)
+);
+-- Videos the owner uploaded by hand and ticked on the front page (studio/manual.py). key is the front page's key for
+-- the video: q<queue id>, p<project id> or ff-<Creator OS run id>. Fatal Flaws ticks live here only.
+CREATE TABLE IF NOT EXISTS hand_uploads (
+  key TEXT PRIMARY KEY,
+  channel TEXT NOT NULL,
+  title TEXT NOT NULL,
+  queue_id INTEGER,
+  project_id TEXT,
+  run_id TEXT,
+  video_id TEXT,                  -- from the link pasted in, if any
+  short_id TEXT,
+  privacy TEXT NOT NULL DEFAULT 'public',
+  marked_at TEXT NOT NULL
+);
+-- What is on each channel's YouTube page (studio/published.py): read from the channel's own uploads list when the
+-- channel is connected, otherwise from its public feed (public videos only, the latest 15).
+CREATE TABLE IF NOT EXISTS youtube_videos (
+  video_id TEXT PRIMARY KEY,
+  channel TEXT NOT NULL,
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'video',  -- video | short
+  privacy TEXT NOT NULL DEFAULT 'public',
+  published_at TEXT,
+  source TEXT NOT NULL,           -- api | feed
+  seen_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS youtube_sync (
+  channel TEXT PRIMARY KEY,
+  channel_id TEXT,
+  source TEXT,
+  fetched_at TEXT,
+  count INTEGER NOT NULL DEFAULT 0,
+  error TEXT
 );
 CREATE TABLE IF NOT EXISTS queue_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
