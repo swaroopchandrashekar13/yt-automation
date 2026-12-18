@@ -88,8 +88,9 @@ After you've dealt with a video in YouTube Studio, press **Mark as reviewed** so
 
 ## Disk space
 
-When a video and its Short are uploaded, the animated scene clips and voice parts used to make them are deleted. The
-video, the Short, captions, thumbnail and scene pictures stay. Making it again recreates them identically.
+When a video and its Short are uploaded, the working files used to make them (animated scene clips, voice parts and
+full-size scene pictures) are deleted. The video, the Short, captions, thumbnail and small scene previews stay. Making it
+again recreates the working files identically, so the video doesn't change.
 
 ## Costs
 

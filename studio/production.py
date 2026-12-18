@@ -424,9 +424,9 @@ def _upload(it: dict, now: datetime) -> None:
 
 
 def tidy(project_id: str) -> int:
-    """Deletes a finished story's working files: the animated scene clips and the voice parts. The video, the Short,
-    the captions, the thumbnail and the scene pictures stay. A re-render makes the deleted files again, identically,
-    so nothing about the video changes; it only takes longer. Returns the bytes freed."""
+    """Deletes a finished story's working files: the animated scene clips, the voice parts and the full-size scene
+    pictures. The video, the Short, the captions, the thumbnail and the small scene previews stay. A re-render makes the
+    deleted files again, identically, so nothing about the video changes; it only takes longer. Returns the bytes freed."""
     import shutil
 
     out = config.OUTPUT_DIR / project_id
@@ -436,6 +436,9 @@ def tidy(project_id: str) -> int:
         if d.is_dir() and d.parent == out:
             freed += sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
             shutil.rmtree(d, ignore_errors=True)
+    for png in [*out.glob("frames/scene-*.png"), *out.glob("frames-short/scene-*.png")]:
+        freed += png.stat().st_size
+        png.unlink(missing_ok=True)
     return freed
 
 

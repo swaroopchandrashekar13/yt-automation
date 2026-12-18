@@ -128,9 +128,10 @@ def test_fatal_flaws_shows_on_the_front_page_but_is_left_to_creator_os(monkeypat
 def test_finished_stories_keep_their_video_but_lose_the_working_files(tmp_path):
     from studio import config
     out = config.OUTPUT_DIR / "p"
-    for f in ("cache/clips/a.mp4", "work/voice/b.wav", "p.mp4", "p-short.mp4", "thumbnail.jpg", "frames/scene-01.png"):
+    for f in ("cache/clips/a.mp4", "work/voice/b.wav", "p.mp4", "p-short.mp4", "thumbnail.jpg", "frames/scene-01.png",
+              "frames/scene-01-preview.jpg", "frames-short/scene-02.png"):
         (out / f).parent.mkdir(parents=True, exist_ok=True)
         (out / f).write_bytes(b"x" * 100)
-    assert production.tidy("p") == 200
+    assert production.tidy("p") == 400
     assert sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file()) == [
-        "frames/scene-01.png", "p-short.mp4", "p.mp4", "thumbnail.jpg"]
+        "frames/scene-01-preview.jpg", "p-short.mp4", "p.mp4", "thumbnail.jpg"]
