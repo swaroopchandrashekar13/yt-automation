@@ -165,3 +165,19 @@ def test_other_devices_need_the_access_key(monkeypatch):
     first = _ask("/?key=right-key")
     assert first.status_code == 303 and first.headers["location"] == "/" and "httponly" in first.headers["set-cookie"].lower()
     assert _ask(cookie="studio_key=right-key").status_code == 200
+
+
+def test_a_video_on_youtube_says_which_channel_to_switch_to_in_studio(web):
+    from studio import db
+    web.get("/")
+    db.upsert_project("pilot", "hard-light", "Pilot Title", "story.yaml")
+    video("hard-light", stage="upload", status="uploaded", project_id="pilot")
+    project = "pilot"
+    db.execute("INSERT INTO uploads (project_id, channel, format, file_sha256, status, youtube_video_id, privacy, started_at, "
+               "finished_at) VALUES (?, 'hard-light', 'main', 'x', 'uploaded', 'abcDEF12345', 'private', '2026-12-01', '2026-12-01')", project)
+    page = web.get("/").text
+    row = re.search(r'<details class="video is-review"[^>]*data-channel="hard-light".*?</details>', page, re.S).group(0)
+    assert "studio.youtube.com/video/" in row
+    assert "To open it in YouTube Studio, switch to Hard Light first." in row
+    # a video that isn't on YouTube has no links and no line
+    assert page.count("To open it in YouTube Studio") == 1

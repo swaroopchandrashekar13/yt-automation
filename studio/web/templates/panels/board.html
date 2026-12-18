@@ -159,6 +159,8 @@
           {% if v.started_at %}<dt>Started</dt><dd><time data-t="{{ v.started_at }}">{{ v.started_at }}</time></dd>{% endif %}
           {% if v.uploaded_at %}<dt>Uploaded</dt><dd><time data-t="{{ v.uploaded_at }}">{{ v.uploaded_at }}</time></dd>{% endif %}
           {% for l in v.links %}<dt>{{ l.kind }}</dt><dd>{{ l.privacy|capitalize }} · <a href="{{ l.watch }}" target="_blank" rel="noopener noreferrer">watch on YouTube</a> · <a href="{{ l.studio }}" target="_blank" rel="noopener noreferrer">open in YouTube Studio</a></dd>{% endfor %}
+          {#- YouTube Studio opens a video only while it's switched to the channel that owns it, so say which one. -#}
+          {% if v.links %}<dt>In Studio</dt><dd class="quiet">To open it in YouTube Studio, switch to {{ looks[v.channel].name }} first.</dd>{% endif %}
         </dl>
         {% if v.note %}<p>{{ v.note }}</p>{% endif %}
         {% if v.next_try_at and v.status in ('retrying', 'holding') %}<p class="quiet">Looks again <time data-t="{{ v.next_try_at }}">{{ v.next_try_at }}</time></p>{% endif %}
