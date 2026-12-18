@@ -147,6 +147,29 @@ Made-for-kids and YouTube's altered-content question stay unset unless the story
 `youtube:` block answers them. Setup and the OAuth client steps are in
 [WINDOWS.md](WINDOWS.md).
 
+## On your portal
+
+The same dashboard can show on your portal (portal.swaroopchand.in), on its
+**YouTube channels** page, behind the portal's sign-in. "Mark as uploaded" and
+its undo work there too.
+
+1. On the portal's YouTube channels page, press **Make a sync key**.
+2. Copy the two lines it shows into `studio.env`:
+
+   ```
+   PORTAL_URL=https://portal.swaroopchand.in
+   PORTAL_SYNC_KEY=tfs_...
+   ```
+
+3. Restart the studio.
+
+The studio calls the portal about once a minute; the portal never calls this
+computer, so nothing here is opened to the internet. It sends what the front
+page shows, without file paths or the Creator OS address. Ticks made on the
+portal are applied here, exactly like ticks on the studio's own page, the next
+time the studio is running; Fatal Flaws ticks stay in the studio only. Remove
+the two lines to stop. Details are in `studio/portal_sync.py`.
+
 ## One story format for both repos
 
 Creator OS (ai-creator-os) researches and fact-checks; the studio renders. Its

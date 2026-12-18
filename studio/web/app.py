@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from .. import config, db, pipeline
+from .. import config, db, pipeline, portal_sync
 from ..config import load_channels
 from ..stages import compliance, voice
 from ..story import load_story
@@ -31,7 +31,11 @@ async def lifespan(_app):
     # the production queue carries on from here: a story whose render was cut off is started again
     production_pages.runner = production_pages.production.Runner()
     production_pages.runner.start()
+    # the dashboard also shows on the owner's portal when studio.env says where (see studio/portal_sync.py)
+    portal = portal_sync.start(problem=lambda: production_pages.runner.problem)
     yield
+    if portal:
+        portal.stop()
     production_pages.runner.stop()
 
 
