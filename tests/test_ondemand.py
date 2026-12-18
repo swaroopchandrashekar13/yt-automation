@@ -62,6 +62,7 @@ def test_nothing_to_wake_for_when_production_is_off(quiet):
     production.set_production(False)
     assert ondemand.busy(NOW) is None and ondemand.next_wake(NOW) is None
     calls = []
+    quiet.setattr(ondemand.sys, "platform", "win32")      # the booking is Windows-only; pretend, so this runs anywhere
     msg = REAL_BOOK(None, run=lambda *a, **k: calls.append(a[0]))
     assert "won't start by itself" in msg and "Unregister-ScheduledTask" in calls[0][-1]
 
