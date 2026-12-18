@@ -5,19 +5,21 @@
 .DESCRIPTION
       .\start.cmd            on this computer: the dashboard is http://127.0.0.1:8800
       .\start.cmd -Phone     also on your phone, on the same Wi-Fi, with a private link shown here
-      .\start.cmd -StayOn    don't stop when there's nothing to do
+      .\start.cmd -OnDemand  stop when there's nothing to do, and let Windows start it when the next video is due
 
   Creator OS (all four channels, Fatal Flaws included) answers on http://127.0.0.1:8000, as it always has.
   Close this window, or press Ctrl+C, to stop it. Work in progress is kept.
 
-  When nothing is running or due within the hour and the dashboard has been closed for 10 minutes, it stops by
-  itself, and Windows starts it again (minimized, with -Background) when the next video is due.
+  It stays on. Windows starts it (minimized) when you sign in, and every 10 minutes starts it again if it has stopped.
+  While a video is being made the computer doesn't go to sleep. Turn the automatic start off with:
+      .venv\Scripts\python -m studio keep-on --off
 #>
 param(
     [switch]$Phone,
     [switch]$NoBrowser,
     [switch]$Background,
-    [switch]$StayOn,
+    [switch]$StayOn,     # the default now; kept so older shortcuts still work
+    [switch]$OnDemand,
     [int]$Port = 8800
 )
 $ErrorActionPreference = "Stop"
@@ -82,6 +84,6 @@ if (Test-Port $CreatorPort) {
     & $Python -m studio serve --host $BindTo --port $Port
 } else {
     $flags = @("-m", "studio", "together", "--host", $BindTo, "--port", "$Port", "--creator-port", "$CreatorPort")
-    if ($StayOn) { $flags += "--stay-on" }
+    if ($OnDemand -and -not $StayOn) { $flags += "--on-demand" }
     & $Python @flags
 }

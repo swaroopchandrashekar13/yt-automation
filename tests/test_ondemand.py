@@ -8,6 +8,7 @@ import pytest
 from studio import ondemand, production
 
 NOW = datetime(2027, 1, 12, 9, 0, tzinfo=timezone.utc)
+REAL_BOOK, REAL_KEEP_RUNNING = ondemand.book, ondemand.keep_running   # conftest swaps them for harmless ones
 
 
 @pytest.fixture()
@@ -51,7 +52,7 @@ def test_nothing_to_wake_for_when_production_is_off(quiet):
     production.set_production(False)
     assert ondemand.busy(NOW) is None and ondemand.next_wake(NOW) is None
     calls = []
-    msg = ondemand.book(None, run=lambda *a, **k: calls.append(a[0]))
+    msg = REAL_BOOK(None, run=lambda *a, **k: calls.append(a[0]))
     assert "won't start by itself" in msg and "Unregister-ScheduledTask" in calls[0][-1]
 
 
@@ -61,7 +62,7 @@ def test_booking_the_next_start(monkeypatch):
     class Ok:
         returncode, stderr = 0, ""
     monkeypatch.setattr(ondemand.sys, "platform", "win32")
-    msg = ondemand.book(NOW, run=lambda *a, **k: calls.append(a[0]) or Ok())
+    msg = REAL_BOOK(NOW, run=lambda *a, **k: calls.append(a[0]) or Ok())
     ps = calls[0][-1]
     assert "Register-ScheduledTask -TaskName 'Creator Studio'" in ps and "-WakeToRun" in ps and "-Background" in ps
     assert NOW.astimezone().strftime("%Y-%m-%dT%H:%M") in ps and "starts again by itself" in msg
@@ -135,3 +136,43 @@ def test_finished_stories_keep_their_video_but_lose_the_working_files(tmp_path):
     assert production.tidy("p") == 400
     assert sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*") if p.is_file()) == [
         "frames/scene-01-preview.jpg", "p-short.mp4", "p.mp4", "thumbnail.jpg"]
+
+
+# --- always on ---------------------------------------------------------------------
+
+def test_always_on_is_the_default():
+    import inspect
+
+    from studio import together
+    assert inspect.signature(together.run).parameters["on_demand"].default is False
+
+
+def test_windows_starts_it_at_sign_in_and_checks_on_it(monkeypatch):
+    calls = []
+
+    class Ok:
+        returncode, stderr = 0, ""
+    monkeypatch.setattr(ondemand.sys, "platform", "win32")
+    msg = REAL_KEEP_RUNNING(run=lambda *a, **k: calls.append(a[0]) or Ok())
+    ps = calls[0][-1]
+    assert "Register-ScheduledTask -TaskName 'Creator Studio'" in ps and "-AtLogOn" in ps
+    assert f"-RepetitionInterval (New-TimeSpan -Minutes {ondemand.WATCHDOG_MINUTES})" in ps
+    assert "-m studio keep-on" in ps and "-MultipleInstances IgnoreNew" in ps and "-WakeToRun" not in ps
+    assert "Always on" in msg
+
+
+def test_the_check_starts_it_only_when_it_is_not_running(monkeypatch):
+    started = []
+    monkeypatch.setattr(ondemand, "running", lambda port=8800: True)
+    assert ondemand.start_if_stopped(popen=lambda *a, **k: started.append(a[0])) is False and not started
+    monkeypatch.setattr(ondemand, "running", lambda port=8800: False)
+    assert ondemand.start_if_stopped(popen=lambda *a, **k: started.append(a[0])) is True
+    assert started[0][-3:] == ["-Background", "-Port", "8800"] and started[0][-4].endswith("start-all.ps1")
+
+
+def test_the_computer_stays_awake_only_while_a_video_is_being_made(quiet):
+    states = []
+    ondemand.stay_awake(sleep=lambda s: None, set_state=states.append, rounds=1)
+    production.start_item(production.add_topic("hard-light", "X"), "go")
+    ondemand.stay_awake(sleep=lambda s: None, set_state=states.append, rounds=1)
+    assert states == [ondemand.ES_CONTINUOUS, ondemand.ES_CONTINUOUS | ondemand.ES_SYSTEM_REQUIRED]

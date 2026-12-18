@@ -1,20 +1,28 @@
-"""Run only when there's work: the process stops itself when idle, and Windows starts it again when work is due.
+"""When the studio runs: always (the default), or only when there's work (on demand).
 
-Busy means any of: a story moving through the queue (or one waiting to try again within the hour), a channel whose next
+Always on: Windows starts it when you sign in, and every WATCHDOG_MINUTES checks it's still running and starts it again
+if not ("Creator Studio" in Task Scheduler, see keep_running). While a video is being made or uploaded, the computer
+is kept from going to sleep (stay_awake).
+
+On demand (start.cmd -OnDemand): busy means any of: a story moving through the queue (or one waiting to try again within the hour), a channel whose next
 video is due within the hour, a render or an upload, a Creator OS run in progress (Fatal Flaws or a script), or the
 dashboard open in a browser (it asks for news every few seconds). After IDLE_MINUTES of none of these, the next wake-up
 is booked with Windows Task Scheduler ("Creator Studio") and the process ends. Production switched off, and nothing
 to wake for: the booking is removed. Start it yourself any time with start.cmd."""
 from __future__ import annotations
 
+import socket
 import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from . import config, creator_api, db, production
 
 IDLE_MINUTES = 10
+WATCHDOG_MINUTES = 10
+PORT = 8800
 AHEAD = timedelta(hours=1)
 TASK = "Creator Studio"
 last_request = time.monotonic()
@@ -114,3 +122,83 @@ def watch(stop, every: float = 60, idle_minutes: float = IDLE_MINUTES, sleep=tim
             print(f"\nNothing to do, so it's stopping. {message}", flush=True)
             stop()
             return
+
+
+# --- always on ----------------------------------------------------------------------
+
+def working() -> str | None:
+    """What's being made or uploaded right now (the computer shouldn't sleep through it), or None."""
+    if production.uploading() or db.row("SELECT id FROM jobs WHERE status IN ('queued','running') LIMIT 1"):
+        return "a video is being made or uploaded"
+    for it in production.items("status='running'"):
+        return f"working on {it['title']}"
+    for r in _creator_runs():
+        if r["status"] in ("queued", "running", "awaiting_script"):
+            return f"Creator OS is working ({r.get('title') or r['id']})"
+    return None
+
+
+ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+
+
+def _set_state(flags: int) -> None:
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(ctypes.c_uint(flags))
+
+
+def stay_awake(every: float = 60, sleep=time.sleep, set_state=None, rounds: int | None = None) -> None:
+    """Keeps Windows from sleeping while something is being made (closing the lid still sleeps)."""
+    set_state = set_state or (lambda flags: _set_state(flags))
+    n = 0
+    while rounds is None or n < rounds:
+        try:
+            awake = working()
+        except Exception:  # noqa: BLE001 - when in doubt, stay awake
+            awake = "unknown"
+        set_state(ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if awake else 0))
+        n += 1
+        sleep(every)
+
+
+def keep_running(run=subprocess.run) -> str:
+    """Asks Windows to start the studio when you sign in, and to check every few minutes that it's still running."""
+    if sys.platform != "win32":
+        return "Automatic start-up is only set up on Windows."
+    pyw = Path(sys.executable).with_name("pythonw.exe")
+    exe = pyw if pyw.exists() else Path(sys.executable)
+    ps = (f"$a = New-ScheduledTaskAction -Execute '{exe}' -Argument '-m studio keep-on' -WorkingDirectory '{config.ROOT}'; "
+          "$t = @((New-ScheduledTaskTrigger -AtLogOn -User ($env:USERDOMAIN + '\\' + $env:USERNAME)), "
+          "(New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) "
+          f"-RepetitionInterval (New-TimeSpan -Minutes {WATCHDOG_MINUTES}))); "
+          "$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
+          "-MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 5); "
+          f"Register-ScheduledTask -TaskName '{TASK}' -Action $a -Trigger $t -Settings $s -Force | Out-Null")
+    out = run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+    if out.returncode != 0:
+        return f"Couldn't set up the automatic start with Windows: {(out.stderr or '').strip()[:300]}"
+    return f"Always on: it starts when you sign in, and Windows checks every {WATCHDOG_MINUTES} minutes that it's running."
+
+
+def running(port: int = PORT) -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=2):
+            return True
+    except OSError:
+        return False
+
+
+def start_if_stopped(port: int = PORT, popen=subprocess.Popen) -> bool:
+    """What Windows runs every few minutes: starts the studio, minimized, unless it's already running."""
+    if running(port):
+        return False
+    script = config.ROOT / "scripts" / "start-all.ps1"
+    kw = {}
+    if sys.platform == "win32":
+        si = subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 7   # minimized, without taking the focus
+        kw = {"startupinfo": si, "creationflags": subprocess.CREATE_NEW_CONSOLE}
+    popen(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script), "-Background",
+           "-Port", str(port)], cwd=str(config.ROOT), **kw)
+    return True

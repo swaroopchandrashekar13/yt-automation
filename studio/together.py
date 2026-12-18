@@ -3,8 +3,9 @@
 Creator OS keeps its own address (http://127.0.0.1:8000), so Fatal Flaws' pages, its YouTube sign-in and anything
 that talks to it work as before. The studio's dashboard is http://127.0.0.1:8800. Stopping either stops both.
 
-With on_demand, the process ends itself once nothing is running or due soon and the dashboard has been closed for a
-while, after asking Windows to start it again when the next job is due (studio/ondemand.py)."""
+It stays on, and keeps the computer awake while a video is being made. With on_demand, the process ends itself once
+nothing is running or due soon and the dashboard has been closed for a while, after asking Windows to start it again
+when the next job is due (studio/ondemand.py)."""
 from __future__ import annotations
 
 import asyncio
@@ -30,7 +31,7 @@ async def _serve_all(configs) -> None:
     await asyncio.gather(*tasks, return_exceptions=True)
 
 
-def run(creator_home: Path, host: str = "127.0.0.1", port: int = 8800, creator_port: int = 8000, on_demand: bool = True,
+def run(creator_home: Path, host: str = "127.0.0.1", port: int = 8800, creator_port: int = 8000, on_demand: bool = False,
         apps=None) -> None:
     import uvicorn
 
@@ -44,7 +45,8 @@ def run(creator_home: Path, host: str = "127.0.0.1", port: int = 8800, creator_p
     creator_app, studio_app = apps
     configs = [uvicorn.Config(creator_app, host="127.0.0.1", port=creator_port, log_level="warning"),
                uvicorn.Config(studio_app, host=host, port=port, log_level="warning")]
+    from . import ondemand
+    threading.Thread(target=ondemand.stay_awake, daemon=True, name="stay-awake").start()
     if on_demand:
-        from . import ondemand
         threading.Thread(target=ondemand.watch, args=(stop,), daemon=True, name="on-demand").start()
     asyncio.run(_serve_all(configs))

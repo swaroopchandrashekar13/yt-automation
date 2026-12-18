@@ -6,15 +6,19 @@ its topic pool to a Private upload, and you publish in YouTube Studio.
 ```
 .\start.cmd          Creator OS and the studio in one process; the dashboard is http://127.0.0.1:8800
 .\start.cmd -Phone   the same, plus a private link for your phone on the same Wi-Fi
-.\start.cmd -StayOn  don't stop when there's nothing to do
+.\start.cmd -OnDemand  stop when there's nothing to do (see below)
 ```
 
 Press **Start production** once. The choice is remembered.
 
-**It runs only when there's work.** When no video is being made or uploaded, nothing is due within the hour, no Creator OS
-run (Fatal Flaws included) is in progress, and the dashboard has been closed for 10 minutes, it books its next start
-with Windows Task Scheduler ("Creator Studio", wakes the computer if it can) and stops. Windows then starts it, minimized,
-when the next video is due. Run `.\start.cmd` yourself whenever you want it sooner. Videos are made one at a time across
+**It's always on.** Once started, Windows Task Scheduler ("Creator Studio") starts it, minimized, whenever you sign in,
+and every 10 minutes starts it again if it has stopped. While a video is being made or uploaded the computer doesn't go
+to sleep (closing the lid still does; it carries on where it left off when you open it). To stop the automatic start:
+`.venv\Scripts\python -m studio keep-on --off`.
+
+With `-OnDemand` it runs only when there's work instead: when no video is being made or uploaded, nothing is due within
+the hour, no Creator OS run (Fatal Flaws included) is in progress, and the dashboard has been closed for 10 minutes, it
+books its next start with Windows (waking the computer if it can) and stops. Videos are made one at a time across
 all four channels, so a Fatal Flaws render and a studio render never compete for the processor.
 
 **Fatal Flaws** is made in Creator OS exactly as before: its own research, look and approval, at http://127.0.0.1:8000.
