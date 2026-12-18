@@ -179,10 +179,10 @@ def channel_state(ch: config.Channel, now: datetime | None = None) -> dict:
     now = now or utcnow()
     rows = items("channel=?", ch.slug)
     waiting = [r for r in rows if r["status"] == "waiting"]
-    # Finished videos that wait to be uploaded (by the studio or by you) don't stop the next one being made; they count,
-    # with the uploaded ones, towards max_waiting_review.
+    # Finished videos that wait to be uploaded (by the studio, or by you from the "To upload" list as 'ready') don't stop
+    # the next one being made; they count, with the uploaded ones, towards max_waiting_review.
     making = [r for r in rows if r["status"] in ACTIVE and r["stage"] != "upload"]
-    review = [r for r in rows if r["status"] == "uploaded" or (r["status"] in ACTIVE and r["stage"] == "upload")]
+    review = [r for r in rows if r["status"] in ("uploaded", "ready") or (r["status"] in ACTIVE and r["stage"] == "upload")]
     started = max((r["started_at"] for r in rows if r["started_at"]), default=None)
     problems = config.validate_channel(ch) + config.lookalikes(config.load_channels()).get(ch.slug, [])
     due = now

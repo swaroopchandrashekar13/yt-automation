@@ -89,8 +89,8 @@ Facts are checked before the script is written, so the script only ever sees ver
 | `thumbnail.style` | `spotlight`, `headline` or `account`. A `thumbnail.png` in a story's folder wins |
 | `length` | `min_minutes` and `max_minutes`, which set how long a script to ask for |
 | `shorts.enabled` | whether each video also gets a vertical Short |
-| `cadence.per_week` | how many new videos to start a week |
-| `cadence.max_waiting_review` | stop starting new ones while this many wait for you |
+| `cadence.per_week` | how many new videos to start a week (at most 14; every profile is at 14) |
+| `cadence.max_waiting_review` | stop starting new ones while this many finished videos wait for you, whether on YouTube for review or on the To upload list (at most 50) |
 | `script` | what the channel is, its tone, how its stories open, are built and end, and what research it needs |
 | `wording` | the closing line and the chapter labels |
 | `topics` | the topic pool, worked through from the top |

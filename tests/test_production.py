@@ -649,3 +649,17 @@ def test_turning_uploading_by_hand_off_hands_waiting_videos_back_to_the_queue(by
     s.db.set_setting("upload_by_hand", False)
     s.tick(6)
     assert {r["status"] for r in s.p.items("status != 'waiting'")} == {"uploaded"}
+
+
+def test_by_hand_videos_on_the_to_upload_list_count_towards_the_channels_limit(by_hand):
+    s = by_hand
+    ch = s.config.load_channel("hard-light")
+    for n in range(ch.max_waiting_review):
+        i = s.p.add_topic("hard-light", f"Finished {n}")
+        s.p.update(i, stage="upload", status="ready")
+    s.tick()
+    assert not s.row("hard-light", "running") and "to be uploaded" in s.p.channel_state(ch, s.now)["reason"]
+    from studio import manual
+    manual.mark(f"q{s.row('hard-light', 'ready')['id']}", "", "", "https://youtu.be/abcDEF12345", "", "public")
+    s.tick()
+    assert s.row("hard-light", "running")
