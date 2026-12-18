@@ -179,7 +179,10 @@ def channel_state(ch: config.Channel, now: datetime | None = None) -> dict:
     now = now or utcnow()
     rows = items("channel=?", ch.slug)
     waiting = [r for r in rows if r["status"] == "waiting"]
-    review = [r for r in rows if r["status"] == "uploaded"]
+    # Finished videos that wait to be uploaded (by the studio or by you) don't stop the next one being made; they count,
+    # with the uploaded ones, towards max_waiting_review.
+    making = [r for r in rows if r["status"] in ACTIVE and r["stage"] != "upload"]
+    review = [r for r in rows if r["status"] == "uploaded" or (r["status"] in ACTIVE and r["stage"] == "upload")]
     started = max((r["started_at"] for r in rows if r["started_at"]), default=None)
     problems = config.validate_channel(ch) + config.lookalikes(config.load_channels()).get(ch.slug, [])
     due = now
@@ -191,10 +194,11 @@ def channel_state(ch: config.Channel, now: datetime | None = None) -> dict:
     else:
         if started:
             due = datetime.fromisoformat(started) + timedelta(days=7 / ch.per_week)
-        if any(r["status"] in ACTIVE for r in rows):
+        if making:
             reason = "One video at a time"
         elif len(review) >= ch.max_waiting_review:
-            reason = f"{len(review)} videos are waiting for your review; the next one starts when you've dealt with one"
+            reason = (f"{len(review)} finished videos are waiting for your review or to be uploaded; "
+                      "the next one starts when you've dealt with one")
         elif not waiting:
             reason = "The topic pool is empty: add a topic here or in the channel's profile"
         elif due > now:

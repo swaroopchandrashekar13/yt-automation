@@ -202,6 +202,16 @@ def test_stops_starting_videos_while_too_many_wait_for_review(s):
     assert s.row("hard-light", "running")
 
 
+def test_a_video_waiting_to_be_uploaded_doesnt_stop_the_next_one(s):
+    s.tick()
+    held = s.row("hard-light", "running")
+    s.p.update(held["id"], stage="upload", status="holding", note="Hard Light isn't connected to YouTube yet.")  # uploaded by hand later
+    ch = s.config.load_channel("hard-light")
+    assert s.p.channel_state(ch, s.now)["reason"] in (None, "On schedule")
+    s.p.make_next("hard-light")
+    assert s.row("hard-light", "running")["id"] != held["id"] and s.p.item(held["id"])["stage"] == "upload"
+
+
 def test_make_next_ignores_the_schedule_but_not_a_video_in_progress(s):
     s.to_upload_stage()
     s.tick(4)
