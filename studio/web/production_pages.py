@@ -1,7 +1,8 @@
-"""The front page: what every channel is making, and everything else in sections that stay closed until opened.
+"""The front page: all four channels at a glance, one list of every video with its stage and YouTube links, and
+everything else in sections that stay closed until opened.
 
-The page is put together from small pieces of HTML. The numbers and the video rows are fetched again every few
-seconds; a section's content is fetched when you open it."""
+The page is put together from small pieces of HTML. The numbers, the channel cards and the video rows are fetched
+again every few seconds (the filters stay as you set them); a section's content is fetched when you open it."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 
-from .. import config, creator_api, db, pipeline, production
+from .. import config, creator_api, db, manual, overview, pipeline, production, published
 from ..stages import voice
 from ..story import load_story
 
@@ -22,27 +23,39 @@ SECTIONS = [("errors", "Errors and holds"), ("next", "Up next"), ("scripts", "Sc
             ("costs", "Costs"), ("log", "Activity log"), ("settings", "Channels and settings")]
 
 
-def look(ch: config.Channel) -> dict:
-    """A channel on the dashboard: its name in its own title font, and one colour that tells it from the others."""
-    return {"name": ch.name, "mark": ch.palette.get("mark") or ch.palette["accent"], "font": Path(ch.fonts["title"]).stem}
+def look(slug: str, name: str, font: str) -> dict:
+    """A channel on the dashboard: its name in its own title font, and one colour (light, dark) that tells it from the others."""
+    light, dark = overview.COLOURS.get(slug, overview.FALLBACK_COLOUR)
+    return {"name": name, "mark": light, "mark_dark": dark, "font": font}
 
 
-FATAL_FLAWS_LOOK = {"name": "Fatal Flaws", "mark": "#4F6D7A", "font": "Inter"}
+def looks() -> dict:
+    out = {slug: look(slug, ch.name, Path(ch.fonts["title"]).stem) for slug, ch in config.load_channels().items()}
+    return {**out, "fatal-flaws": look("fatal-flaws", "Fatal Flaws", "Inter")}
 
 
-def page_context() -> dict:
-    looks = {slug: look(ch) for slug, ch in config.load_channels().items()}
-    return {"looks": {**looks, "fatal-flaws": FATAL_FLAWS_LOOK}, "s": production.summary(), "creator_url": creator_api.base_url(),
-            "problem": runner.problem, "sections": SECTIONS}
+def page_context(board: bool = False) -> dict:
+    s = production.summary()
+    ctx = {"looks": looks(), "s": s, "creator_url": creator_api.base_url(), "problem": runner.problem, "sections": SECTIONS}
+    if board:
+        ctx["o"] = overview.overview(summary=s)
+    return ctx
 
 
 def front_page(request: Request):
-    return templates.TemplateResponse(request, "production.html", page_context())
+    published.refresh_soon()   # what's on each channel's YouTube page, looked at again every half hour
+    return templates.TemplateResponse(request, "production.html", page_context(board=True))
 
 
 @router.get("/api/production")
 def production_json():
     return {**production.summary(), "problem": runner.problem}
+
+
+@router.get("/api/overview")
+def overview_json():
+    """All four channels and every video, as the front page shows them. Read only."""
+    return {**overview.overview(), "problem": runner.problem}
 
 
 # --- pieces ---------------------------------------------------------------------------
@@ -102,7 +115,8 @@ EXTRA = {"errors": _errors, "next": _next, "scripts": _scripts, "uploads": _uplo
 
 @router.get("/panel/board", response_class=HTMLResponse)
 def board(request: Request):
-    return templates.TemplateResponse(request, "panels/board.html", page_context())
+    published.refresh_soon()
+    return templates.TemplateResponse(request, "panels/board.html", page_context(board=True))
 
 
 @router.get("/panel/{name}", response_class=HTMLResponse)
@@ -157,3 +171,22 @@ def item_action(item_id: int, action: str):
     if action not in actions:
         raise HTTPException(404)
     return _do(actions[action], item_id)
+
+
+@router.post("/api/hand-uploads")
+async def hand_upload(request: Request):
+    """Ticks a video as uploaded by hand, with the links pasted in. Kept in the studio only."""
+    body = await request.json()
+    return _do(lambda: manual.mark(body.get("key"), body.get("channel"), body.get("title"), body.get("video"),
+                                   body.get("short"), body.get("privacy") or "public")["key"])
+
+
+@router.post("/api/hand-uploads/{key}/undo")
+def hand_upload_undo(key: str):
+    return _do(manual.unmark, key)
+
+
+@router.post("/api/youtube/look")
+def youtube_look():
+    """Reads each channel's YouTube page again now, in the background."""
+    return {"ok": True, "started": published.refresh_soon(force=True)}

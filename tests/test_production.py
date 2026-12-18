@@ -78,6 +78,7 @@ class Studio:
         monkeypatch.setattr(quota, "pacific_day", lambda now=None: real_day(now or self.now))
         (tmp_path / "yes").write_text("token")
         production.set_production(True)
+        db.set_setting("upload_by_hand", False)   # these tests are about the queue's own uploads; by hand is tested apart
 
     def youtube(self, slug):
         return self.yt.setdefault(slug, FakeYouTube(IDENTITY[slug], vid=f"vid-{slug}"))
@@ -577,3 +578,88 @@ def test_imported_stories_get_the_channels_wording(tmp_path):
     scenes = yaml.safe_load(text)["scenes"]
     assert text.startswith("# Exported") and [scenes[0]["label"], scenes[2]["label"]] == ["Entry 1", "Entry 2"]
     assert "account is closed" in scenes[-1]["narration"]
+
+
+# --- uploading by hand ---------------------------------------------------------------------------
+
+@pytest.fixture()
+def by_hand(s):
+    s.db.set_setting("upload_by_hand", True)
+    return s
+
+
+def test_by_hand_a_finished_video_waits_for_you_and_nothing_is_uploaded(by_hand):
+    s = by_hand
+    s.tokens.discard("hard-light")          # not connected: it would have been on hold before
+    s.to_upload_stage()
+    s.tick(4)
+    assert {r["status"] for r in s.p.items("status != 'waiting'")} == {"ready"}
+    assert all(s.bodies(x) == [] for x in SLUGS)
+    assert s.row("hard-light")["note"] is None
+    assert s.p.summary(s.now)["channels"][0]["to_upload"] == 1
+
+
+def test_by_hand_a_video_waiting_for_you_doesnt_hold_up_the_next_one(by_hand):
+    s = by_hand
+    s.to_upload_stage()
+    s.tick(4)
+    ch = s.config.load_channel("hard-light")
+    assert s.p.channel_state(ch, s.now)["reason"] == "On schedule"       # not "One video at a time"
+    s.tick(later=timedelta(days=7 / ch.per_week))
+    assert [r["status"] for r in s.p.items("channel='hard-light' AND status != 'waiting'")] == ["ready", "running"]
+
+
+def test_ticking_a_video_as_uploaded_keeps_its_link_and_can_be_taken_back(by_hand):
+    from studio import manual
+
+    s = by_hand
+    s.to_upload_stage()
+    s.tick(4)
+    it = s.row("hard-light")
+    work = s.config.OUTPUT_DIR / it["project_id"] / "work"
+    work.mkdir(parents=True)
+    (work / "clip.mp4").write_bytes(b"x")
+    manual.mark(f"q{it['id']}", "", "", "https://youtu.be/abcDEF12345?si=x", "youtube.com/shorts/ABCdef_-123", "unlisted")
+    done = s.p.item(it["id"])
+    assert done["status"] == "reviewed" and done["uploaded_at"] and not work.exists()
+    tick = s.db.row("SELECT * FROM hand_uploads")
+    assert (tick["key"], tick["channel"], tick["video_id"], tick["short_id"], tick["privacy"]) == \
+        (f"q{it['id']}", "hard-light", "abcDEF12345", "ABCdef_-123", "unlisted")
+    manual.mark(f"q{it['id']}", "", "", "", "", "public")      # ticking again keeps the links
+    assert s.db.row("SELECT video_id FROM hand_uploads")["video_id"] == "abcDEF12345"
+    manual.unmark(f"q{it['id']}")
+    assert s.p.item(it["id"])["status"] == "ready" and not s.db.rows("SELECT * FROM hand_uploads")
+
+
+def test_only_a_finished_video_can_be_ticked(by_hand):
+    from studio import manual
+
+    s = by_hand
+    s.tick()
+    it = s.row("hard-light")
+    with pytest.raises(ValueError):
+        manual.mark(f"q{it['id']}", "", "", "", "", "public")
+    assert s.p.item(it["id"])["status"] == "running" and not s.db.rows("SELECT * FROM hand_uploads")
+
+
+def test_turning_uploading_by_hand_off_hands_waiting_videos_back_to_the_queue(by_hand):
+    s = by_hand
+    s.to_upload_stage()
+    s.tick(4)
+    s.db.set_setting("upload_by_hand", False)
+    s.tick(6)
+    assert {r["status"] for r in s.p.items("status != 'waiting'")} == {"uploaded"}
+
+
+def test_by_hand_videos_on_the_to_upload_list_count_towards_the_channels_limit(by_hand):
+    s = by_hand
+    ch = s.config.load_channel("hard-light")
+    for n in range(ch.max_waiting_review):
+        i = s.p.add_topic("hard-light", f"Finished {n}")
+        s.p.update(i, stage="upload", status="ready")
+    s.tick()
+    assert not s.row("hard-light", "running") and "to be uploaded" in s.p.channel_state(ch, s.now)["reason"]
+    from studio import manual
+    manual.mark(f"q{s.row('hard-light', 'ready')['id']}", "", "", "https://youtu.be/abcDEF12345", "", "public")
+    s.tick()
+    assert s.row("hard-light", "running")

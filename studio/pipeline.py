@@ -128,7 +128,8 @@ def generate(project_id: str, job: Job | None = None) -> Path:
         job.finish(False, f"{exc}\n\n{traceback.format_exc(limit=3)}")
         db.set_project(project_id, status="failed")
         raise
-    if db.get_settings().get("auto_upload_private"):
+    s = db.get_settings()
+    if s.get("auto_upload_private") and not s.get("upload_by_hand", True):   # the owner uploads by hand: never behind their back
         upload_after_render(project_id, job)
     return video
 

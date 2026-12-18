@@ -179,10 +179,10 @@ def channel_state(ch: config.Channel, now: datetime | None = None) -> dict:
     now = now or utcnow()
     rows = items("channel=?", ch.slug)
     waiting = [r for r in rows if r["status"] == "waiting"]
-    # Finished videos that wait to be uploaded (by the studio or by you) don't stop the next one being made; they count,
-    # with the uploaded ones, towards max_waiting_review.
+    # Finished videos that wait to be uploaded (by the studio, or by you from the "To upload" list as 'ready') don't stop
+    # the next one being made; they count, with the uploaded ones, towards max_waiting_review.
     making = [r for r in rows if r["status"] in ACTIVE and r["stage"] != "upload"]
-    review = [r for r in rows if r["status"] == "uploaded" or (r["status"] in ACTIVE and r["stage"] == "upload")]
+    review = [r for r in rows if r["status"] in ("uploaded", "ready") or (r["status"] in ACTIVE and r["stage"] == "upload")]
     started = max((r["started_at"] for r in rows if r["started_at"]), default=None)
     problems = config.validate_channel(ch) + config.lookalikes(config.load_channels()).get(ch.slug, [])
     due = now
@@ -427,6 +427,44 @@ def _upload(it: dict, now: datetime) -> None:
         + (f" Freed {freed / 1e9:.1f} GB of working files." if freed > 50e6 else ""))
 
 
+def by_hand() -> bool:
+    return bool(db.get_settings().get("upload_by_hand", True))
+
+
+def hand_over(now: datetime) -> None:
+    """When the owner uploads by hand, a finished video waits on the front page's "To upload" list as 'ready'. That
+    isn't one of the busy states, so the channel's next video starts on schedule instead of waiting behind it. When
+    uploading by hand is turned off, those videos go back to the queue's own uploads."""
+    if by_hand():
+        for it in items("stage='upload' AND status IN ('running','retrying','holding')"):
+            update(it["id"], status="ready", attempts=0, note=None, error=None, next_try_at=None)
+            log(it["id"], "Finished. It's ready for you to upload by hand")
+    else:
+        for it in items("status='ready'"):
+            update(it["id"], status="running", note=None, next_try_at=None)
+            log(it["id"], "Uploading by hand is off, so the queue uploads it as Private")
+
+
+def mark_uploaded(item_id: int) -> None:
+    """The owner uploaded a finished video by hand. It's done: the working files go, as after the queue's own upload."""
+    it = item(item_id)
+    if not it or it["status"] not in ("ready", "reviewed", "uploaded"):
+        raise ValueError("Only a finished video can be marked as uploaded.")
+    if it["status"] == "ready":
+        freed = tidy(it["project_id"]) if it["project_id"] else 0
+        update(item_id, status="reviewed", uploaded_at=db.now(), note=None)
+        log(item_id, "You uploaded it by hand" + (f". Freed {freed / 1e9:.1f} GB of working files." if freed > 50e6 else ""))
+
+
+def unmark_uploaded(item_id: int) -> None:
+    """Undoes a tick: the video goes back on the "To upload" list."""
+    it = item(item_id)
+    if it and it["status"] == "reviewed" and it["stage"] == "upload" and not db.row(
+            "SELECT 1 FROM uploads WHERE project_id=? AND status='uploaded'", it["project_id"]):
+        update(item_id, status="ready", uploaded_at=None)
+        log(item_id, "You said it isn't uploaded after all")
+
+
 def tidy(project_id: str) -> int:
     """Deletes a finished story's working files: the animated scene clips, the voice parts and the full-size scene
     pictures. The video, the Short, the captions, the thumbnail and the small scene previews stay. A re-render makes the
@@ -472,6 +510,8 @@ def tick(now: datetime | None = None, background_uploads: bool = False) -> None:
             in_hand = it["run_id"] and it["stage"] in WRITING or it["job_id"]   # already with Creator OS or the renderer
             if _ready(it, now) and (in_hand or it["channel"] not in paused):
                 _step(it, _write if it["stage"] in WRITING else _make, now)
+        if not uploading():
+            hand_over(now)
         it = None if uploading() else next_upload(now)
         if it and background_uploads:
             _upload_thread = threading.Thread(target=_step, args=(it, _upload, now), daemon=True, name=f"upload-queue-{it['id']}")
@@ -593,7 +633,7 @@ def summary(now: datetime | None = None) -> dict:
         active = by.get("active", [])
         channels.append({"slug": slug, "name": ch.name, "handle": ch.handle, "per_week": ch.per_week,
                          "in_progress": len(active), "stages": [STAGE_NAMES[r["stage"]] for r in active],
-                         "waiting": len(by.get("waiting", [])), "review": len(by.get("uploaded", [])), "failed": len(by.get("failed", [])),
+                         "waiting": len(by.get("waiting", [])), "review": len(by.get("uploaded", [])), "failed": len(by.get("failed", [])), "to_upload": len(by.get("ready", [])),
                          "reviewed": len(by.get("reviewed", [])), **channel_state(ch, now)})
         videos += [view(r) for r in rows if r["status"] not in ("waiting", "reviewed")]
         waiting += [{k: r[k] for k in ("id", "channel", "title", "angle", "source")} for r in by.get("waiting", [])]
@@ -602,7 +642,7 @@ def summary(now: datetime | None = None) -> dict:
         channels.append(ff[0])
         videos += ff[1]
     order = {"failed": 0, "uploaded": 1, "approval": 1}
-    videos.sort(key=lambda v: (order.get(v["status"], 2), -v["stage_index"], v["id"]))
+    videos.sort(key=lambda v: (order.get(v["status"], 2), -v["stage_index"], str(v["id"])))  # queue ids are numbers, Fatal Flaws ids text
     total = {k: sum(c[k] for c in channels) for k in ("in_progress", "waiting", "review", "failed")}
     return {"on": bool(db.get_settings()["production_on"]), "stages": [n for _, n in STAGES], "total": total,
             "channels": channels, "videos": videos, "waiting": waiting}
@@ -628,7 +668,7 @@ def fatal_flaws(now: datetime | None = None) -> tuple[dict, list[dict]] | None:
     failed = [r for r in mine if r["status"] == "failed"]
     stage = lambda r: CREATOR_STAGES.get(r.get("current_step") or "", "research")  # noqa: E731
     row = {**FATAL_FLAWS, "external": True, "per_week": 0, "in_progress": len(active), "stages": [STAGE_NAMES[stage(r)] for r in active],
-           "waiting": 0, "review": len(review), "failed": len(failed), "reviewed": 0, "reason": "Made and approved in Creator OS",
+           "waiting": 0, "review": len(review), "failed": len(failed), "reviewed": 0, "to_upload": 0, "reason": "Made and approved in Creator OS",
            "next_due": None, "next_title": None}
     videos = []
     for r in active + review + failed:

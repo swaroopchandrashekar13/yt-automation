@@ -204,12 +204,13 @@ def settings_page(request: Request):
 def save_settings(monthly_budget_usd: float = Form(0.0), burn_captions: str = Form(""),
                   make_shorts: str = Form(""), music_enabled: str = Form(""),
                   publish_enabled: str = Form(""), confirm_publish: str = Form(""),
-                  auto_upload_private: str = Form("")):
+                  auto_upload_private: str = Form(""), upload_by_hand: str = Form("")):
     db.set_setting("monthly_budget_usd", max(0.0, monthly_budget_usd))
     db.set_setting("burn_captions", bool(burn_captions))
     db.set_setting("make_shorts", bool(make_shorts))
     db.set_setting("music_enabled", bool(music_enabled))
     db.set_setting("auto_upload_private", bool(auto_upload_private))
+    db.set_setting("upload_by_hand", bool(upload_by_hand))
     # turning publishing on needs the extra confirmation box ticked as well
     db.set_setting("publish_enabled", bool(publish_enabled and confirm_publish))
     return RedirectResponse("/settings?saved=1", status_code=303)

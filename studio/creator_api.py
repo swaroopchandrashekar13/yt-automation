@@ -74,20 +74,31 @@ def cancel(run_id: str) -> None:
 _seen: dict = {}
 
 
-def recent_runs(fresh: float = 8, gone: float = 30) -> list[dict] | None:
-    """Creator OS's latest runs, remembered for a few seconds; None when it isn't running. Asking a stopped server takes
-    Windows about two seconds, so a failed look is remembered a little longer."""
+def _remembered(path: str, fresh: float, gone: float):
+    """A GET answer from Creator OS, remembered for a few seconds; None when it isn't running. Asking a stopped server
+    takes Windows about two seconds, so a failed look is remembered a little longer."""
     import time
 
     now = time.monotonic()
-    if _seen and now - _seen["at"] < (fresh if _seen["runs"] is not None else gone):
-        return _seen["runs"]
+    seen = _seen.get(path)
+    if seen and now - seen["at"] < (fresh if seen["value"] is not None else gone):
+        return seen["value"]
     try:
-        runs = call("GET", "/api/runs?limit=100", timeout=5)
+        value = call("GET", path, timeout=5)
     except (Unavailable, Refused):
-        runs = None
-    _seen.update(at=now, runs=runs)
-    return runs
+        value = None
+    _seen[path] = {"at": now, "value": value}
+    return value
+
+
+def recent_runs(fresh: float = 8, gone: float = 30) -> list[dict] | None:
+    """Creator OS's latest runs; None when it isn't running."""
+    return _remembered("/api/runs?limit=100", fresh, gone)
+
+
+def publications(fresh: float = 30, gone: float = 30) -> list[dict] | None:
+    """Creator OS's YouTube uploads (Fatal Flaws), read only; None when it isn't running."""
+    return _remembered("/api/publications", fresh, gone)
 
 
 def costs() -> dict:

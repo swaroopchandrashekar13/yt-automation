@@ -215,7 +215,11 @@ def _make(args) -> None:
         print(pipeline.generate(pid, job))
     finally:
         print("\n".join(job.lines))
-    if args.no_upload or db.get_settings().get("auto_upload_private"):
+    settings = db.get_settings()
+    if settings.get("upload_by_hand", True) and not args.no_upload:
+        print("\nRendered. You upload by hand: it's on the front page's To upload list.")
+        return
+    if args.no_upload or settings.get("auto_upload_private"):
         return  # with auto-upload on, generate() has already uploaded
     ch = db.row("SELECT channel FROM projects WHERE id=?", pid)["channel"]
     if not auth.token_file(ch).exists():
