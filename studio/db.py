@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from . import config
 
 _LOCK = threading.Lock()
+_READY: set[str] = set()   # database files whose tables exist
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (
@@ -119,7 +120,9 @@ def connect():
         con = sqlite3.connect(config.DB_PATH)
         con.row_factory = sqlite3.Row
         try:
-            con.executescript(SCHEMA)
+            if str(config.DB_PATH) not in _READY or not config.DB_PATH.exists():
+                con.executescript(SCHEMA)
+                _READY.add(str(config.DB_PATH))
             yield con
             con.commit()
         finally:

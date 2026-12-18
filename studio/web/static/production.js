@@ -72,5 +72,5 @@ document.addEventListener("submit", async e => {
 document.querySelectorAll(".section").forEach(s => s.addEventListener("toggle", () => { if (s.open) load(s); }));
 
 times(board);
-setInterval(() => { if (!document.hidden) refresh(); }, 4000);
+setInterval(() => { if (!document.hidden) refresh(); }, 10000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

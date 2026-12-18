@@ -69,6 +69,9 @@ def main() -> None:
     pipeline.sync_projects()
     if args.cmd == "serve":
         import uvicorn
+
+        from .setup import lower_priority
+        lower_priority()
         print(f"Studio dashboard: http://{args.host}:{args.port}")
         uvicorn.run("studio.web.app:app", host=args.host, port=args.port, log_level="warning")
     elif args.cmd == "queue":
@@ -116,6 +119,8 @@ def main() -> None:
         for path in pipeline.storyboard(args.project):
             print(path)
     elif args.cmd == "render":
+        from .setup import lower_priority
+        lower_priority()
         job = pipeline.Job(args.project)
         try:
             print(pipeline.generate(args.project, job))

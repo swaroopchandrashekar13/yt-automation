@@ -244,12 +244,21 @@ def lookalikes(channels: dict[str, Channel]) -> dict[str, list[str]]:
     return out
 
 
+_cache: dict = {}
+
+
 def load_channels() -> dict[str, Channel]:
-    channels = {}
-    for path in sorted(CHANNELS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        channels[data["slug"]] = Channel(**data)
-    return channels
+    import copy
+
+    files = sorted(CHANNELS_DIR.glob("*.yaml"))
+    stamp = (str(CHANNELS_DIR), tuple((p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in files))
+    if _cache.get("stamp") != stamp:
+        channels = {}
+        for path in files:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            channels[data["slug"]] = Channel(**data)
+        _cache.update(stamp=stamp, channels=channels)
+    return copy.deepcopy(_cache["channels"])
 
 
 def load_channel(slug: str) -> Channel:

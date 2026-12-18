@@ -460,7 +460,7 @@ def tick(now: datetime | None = None, background_uploads: bool = False) -> None:
 class Runner:
     """Calls tick() every few seconds while the dashboard is running."""
 
-    def __init__(self, every: float = 3.0):
+    def __init__(self, every: float = 15.0):
         self.every, self._stop, self._thread = every, threading.Event(), None
         self.problem: str | None = None
 
