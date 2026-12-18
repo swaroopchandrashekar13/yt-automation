@@ -9,3 +9,6 @@ projects/*/.check.yaml
 secrets/
 *.egg-info/
 studio.env
+
+# Studio Exports and reviews from the growth-review skill (channel data, keep local)
+analytics/
