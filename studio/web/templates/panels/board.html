@@ -4,70 +4,19 @@
 <header class="top" data-part="head">
   <div class="titles">
     <h1>All channels</h1>
-    <p class="state"><i class="dot {{ 'on' if s.on else 'off' }}" aria-hidden="true"></i>{% if s.on %}Production is running{% else %}Production is stopped{% endif %}
-      {%- if o.creator_os == 'offline' %}<span class="sep" aria-hidden="true">·</span><span class="warn-text">Creator OS isn't running, so Fatal Flaws can't be shown</span>{% endif %}</p>
+    <p class="state"><i class="dot {{ 'on' if s.on else 'off' }}" aria-hidden="true"></i>{% if s.on %}Production is running{% else %}Production is stopped{% endif %}</p>
   </div>
   {% if s.on %}<button data-post="/api/production/stop">Stop production</button>
   {% else %}<button class="main" data-post="/api/production/start">Start production</button>{% endif %}
 </header>
-<div data-part="alert">{% if problem %}<p class="alert">The queue can't run: {{ problem }}</p>{% endif %}</div>
-
-<section class="kpis" aria-label="All four channels in numbers" data-part="kpis">
-  <button class="kpi" data-set-state="in_production" aria-pressed="false">
-    <span class="label">In production</span><span class="value">{{ t.in_production }}</span>
-    <span class="sub">being researched, made or uploaded</span></button>
-  <button class="kpi{{ ' is-ask' if t.upload }}" data-set-state="upload" aria-pressed="false">
-    <span class="label">To upload</span><span class="value">{{ t.upload }}</span>
-    <span class="sub">{% if t.upload %}finished, waiting for you{% else %}nothing waiting for you{% endif %}</span></button>
-  <button class="kpi" data-set-state="review" aria-pressed="false">
-    <span class="label">Needs you</span><span class="value">{{ t.review }}</span>
-    <span class="sub">to review or approve</span></button>
-  <button class="kpi" data-set-state="youtube" aria-pressed="false">
-    <span class="label">On YouTube</span><span class="value">{{ t.on_youtube }}</span>
-    <span class="sub">{% if t.on_youtube %}{{ t.public }} public, {{ t.on_youtube - t.public }} not public or link not added{% else %}nothing found yet{% endif %}</span></button>
-  <button class="kpi" data-set-state="queued" aria-pressed="false">
-    <span class="label">Queued topics</span><span class="value">{{ t.queued }}</span>
-    <span class="sub">waiting their turn</span></button>
-  {% if t.failed %}<button class="kpi is-bad" data-set-state="failed" aria-pressed="false">
-    <span class="label"><i class="status-icon" aria-hidden="true">!</i>Failed</span><span class="value">{{ t.failed }}</span>
-    <span class="sub">needs a look</span></button>{% endif %}
-</section>
-
-<section class="channels" aria-label="Channels" data-part="channels">
-  {% for c in o.channels %}
-  <button class="channel{{ ' is-offline' if c.offline }}" data-channel="{{ c.slug }}" data-set-channel="{{ c.slug }}" aria-pressed="false"
-          aria-label="{{ c.name }}{% if c.offline %}: Creator OS isn't running{% else %}: {{ c.counts.in_production }} in production, {{ c.counts.review }} need you, {{ c.counts.on_youtube }} on YouTube{% endif %}. Show only {{ c.name }}">
-    <span class="head"><i class="swatch" aria-hidden="true"></i><span class="name">{{ c.name }}</span><span class="made">{{ c.made_in }}</span></span>
-    <span class="handle">{{ c.handle }}{% if c.paused %} · paused{% endif %}</span>
-    <span class="figures">
-      <span><b>{{ c.counts.in_production }}</b>in production</span>
-      <span><b>{{ c.counts.upload }}</b>to upload</span>
-      <span><b>{{ c.counts.review }}</b>need{{ 's' if c.counts.review == 1 }} you</span>
-      <span><b>{{ c.counts.on_youtube }}</b>on YouTube</span>
-    </span>
-    {% if c.offline %}
-    <span class="offline">Creator OS isn't running, so only what's on YouTube shows. Start everything with <code>.\start.cmd</code>.</span>
-    {% else %}
-    {% set active = c.stages|selectattr('count')|list %}
-    <span class="strip" role="img" aria-label="{% if active %}In production: {% for st in active %}{{ st.count }} at {{ st.name|lower }}{{ ', ' if not loop.last }}{% endfor %}{% else %}Nothing in production{% endif %}">
-      {%- for st in c.stages %}<i class="{{ 'has' if st.count }}" title="{{ st.name }}: {{ st.count }}">{{ st.count or '' }}</i>{% endfor -%}
-    </span>
-    <span class="foot">
-      {%- if c.counts.failed %}<span class="bad-text"><i class="status-icon" aria-hidden="true">!</i>{{ c.counts.failed }} failed</span>
-      {%- elif c.external %}{{ c.reason }}
-      {%- elif c.paused %}Paused in settings
-      {%- elif c.reason == 'On schedule' and c.next_due %}Next one starts <time data-t="{{ c.next_due }}">{{ c.next_due }}</time>
-      {%- elif c.reason %}{{ c.reason }}
-      {%- else %}{{ '%g'|format(c.per_week) }} a week{% endif -%}
-    </span>
-    {% endif %}
-    <span class="synced">
-      {%- if c.synced and c.synced.error %}<span class="warn-text">Couldn't read its YouTube page: {{ c.synced.error }}</span>
-      {%- elif c.synced and c.synced.fetched_at %}YouTube {{ 'uploads' if c.synced.source == 'api' else 'public videos' }} read <time data-t="{{ c.synced.fetched_at }}">{{ c.synced.fetched_at }}</time>
-      {%- else %}YouTube page not read yet{% endif -%}
-    </span>
-  </button>
-  {% endfor %}
+{#- One short part for anything that needs a look; each line opens the videos it's about. -#}
+<section class="look" aria-label="Needs a look" data-part="look">
+  {%- if problem %}<p class="alert">The queue can't run: {{ problem }}</p>{% endif %}
+  {%- if t.failed %}<p><span class="bad-text"><i class="status-icon" aria-hidden="true">!</i>{{ t.failed }} video{{ 's' if t.failed != 1 }} failed and need{{ 's' if t.failed == 1 }} a look.</span>
+    <button class="link" data-set-state="failed" aria-pressed="false">Show them</button></p>{% endif %}
+  {%- if t.review %}<p>{{ t.review }} video{{ ' is' if t.review == 1 else 's are' }} on YouTube as Private, waiting for your review.
+    <button class="link" data-set-state="review" aria-pressed="false">Show them</button></p>{% endif %}
+  {%- if o.creator_os == 'offline' %}<p class="quiet">Creator OS isn't running, so Fatal Flaws shows only what's on YouTube. Start everything with <code>.\start.cmd</code>.</p>{% endif %}
 </section>
 
 {%- macro tick_form(v, short=false) -%}
@@ -84,11 +33,11 @@
 
 <section class="todo" aria-labelledby="todo-title" id="to-upload" data-part="todo">
   <div class="list-head">
-    <h2 id="todo-title">To upload</h2>
-    <p class="shown">{% if t.upload %}{{ t.upload }} finished video{{ 's' if t.upload != 1 }} waiting for you{% elif o.by_hand %}Nothing waiting for you{% else %}The queue uploads finished videos itself (uploading by hand is off in Settings){% endif %}</p>
+    <h2 id="todo-title">{% if t.upload %}{{ t.upload }} video{{ 's' if t.upload != 1 }} ready to upload{% else %}Nothing to upload{% endif %}</h2>
   </div>
+  {% if not t.upload %}<p class="quiet">{% if o.by_hand %}You're all caught up. Finished videos show here.{% else %}The queue uploads finished videos itself (uploading by hand is off in Settings).{% endif %}</p>{% endif %}
   {% if t.upload %}
-  <p class="quiet">Upload each one in YouTube Studio, then tick it here. Paste its link if you like, so the video shows with it below. The link is optional, and you can add it later.</p>
+  <p class="quiet">Open one for its files and what to paste, upload it in YouTube Studio, then mark it here. The link is optional.</p>
   {% for g in o.to_upload if g.videos %}
   <div class="todo-channel" data-channel="{{ g.slug }}">
     <h3><i class="swatch" aria-hidden="true"></i>{{ g.name }} <span class="n">{{ g.videos|length }}</span></h3>
@@ -96,7 +45,7 @@
     <details class="todo-video" id="todo-{{ v.key }}">
       <summary>
         <span class="title">{{ v.title }}</span>
-        <span class="where">{{ v.where }}</span>
+        <span class="go" aria-hidden="true">Upload and mark</span>
         {% if v.suggest %}<span class="guess">Looks like it's on YouTube already</span>{% endif %}
       </summary>
       <div class="content">
@@ -128,11 +77,36 @@
   {% endif %}
 </section>
 
-<section class="list" aria-labelledby="videos-title">
-  <div class="list-head">
-    <h2 id="videos-title">Videos</h2>
+<section class="channels" aria-label="Channels" data-part="channels">
+  {% for c in o.channels %}
+  <button class="channel{{ ' is-offline' if c.offline }}" data-channel="{{ c.slug }}" data-set-channel="{{ c.slug }}" aria-pressed="false"
+          aria-label="{{ c.name }}{% if c.offline %}: Creator OS isn't running{% else %}: {{ c.counts.in_production }} being made, {{ c.counts.upload }} to upload, {{ c.counts.on_youtube }} on YouTube{% endif %}. Show its videos">
+    <span class="head"><i class="swatch" aria-hidden="true"></i><span class="name">{{ c.name }}</span>{% if c.paused %}<span class="made">Paused</span>{% endif %}</span>
+    <span class="figures">
+      <span><b>{{ c.counts.in_production }}</b>being made</span>
+      <span class="{{ 'is-ask' if c.counts.upload }}"><b>{{ c.counts.upload }}</b>to upload</span>
+      <span><b>{{ c.counts.on_youtube }}</b>on YouTube</span>
+    </span>
+    <span class="foot">
+      {%- if c.offline %}Creator OS isn't running, so only what's on YouTube shows
+      {%- elif c.counts.failed %}<span class="bad-text"><i class="status-icon" aria-hidden="true">!</i>{{ c.counts.failed }} failed</span>
+      {%- elif c.counts.review %}{{ c.counts.review }} waiting for your review
+      {%- elif c.external %}{{ c.reason }}
+      {%- elif c.paused %}Paused in settings
+      {%- elif c.reason == 'On schedule' and c.next_due %}Next one starts <time data-t="{{ c.next_due }}">{{ c.next_due }}</time>
+      {%- elif c.reason %}{{ c.reason }}
+      {%- else %}{{ '%g'|format(c.per_week) }} a week{% endif -%}
+    </span>
+  </button>
+  {% endfor %}
+</section>
+
+{#- The full list stays folded until it's opened, or until a channel card or a "Show them" picks some videos. -#}
+<details class="list" id="all-videos">
+  <summary class="list-head">
+    <h2 id="videos-title">All videos</h2>
     <p class="shown" aria-live="polite" data-shown></p>
-  </div>
+  </summary>
   <div class="filters" role="group" aria-label="Filter the videos">
     <div class="chips" role="group" aria-label="Status">
       <button class="chip" data-state="all" aria-pressed="true">All videos <span class="n"></span></button>
@@ -156,6 +130,8 @@
   </div>
 
   <div class="videos" data-part="videos">
+    <p class="quiet synced">YouTube read:
+      {%- for c in o.channels %} {{ c.name }}{% if c.synced and c.synced.error %} <span class="warn-text">couldn't be read ({{ c.synced.error }})</span>{% elif c.synced and c.synced.fetched_at %} <time data-t="{{ c.synced.fetched_at }}">{{ c.synced.fetched_at }}</time>{% else %} not yet{% endif %}{{ ';' if not loop.last else '.' }}{% endfor %}</p>
     <div class="cols" aria-hidden="true"><span>Channel</span><span>Video</span><span>Stage</span><span>Where it is</span><span>On YouTube</span></div>
     {% for v in o.videos %}
     {% set finished = v.state == 'out' or (v.state == 'review' and v.stage == 'upload') %}
@@ -216,4 +192,4 @@
     <p class="empty" data-empty hidden>No videos match these filters. <button class="small" data-clear>Clear filters</button></p>
     {% if not o.videos|rejectattr('state', 'equalto', 'queued')|list %}<p class="empty" data-none>{% if s.on %}No videos yet. Each channel starts its next one on its own schedule.{% else %}No videos yet. Start production and each channel begins with the first topic in its pool.{% endif %}</p>{% endif %}
   </div>
-</section>
+</details>

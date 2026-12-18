@@ -93,15 +93,28 @@ function apply() {
 }
 function set(changes) { Object.assign(filter, changes); toHash(); apply(); }
 
+// The full list is folded until it's wanted: picking videos from above opens it and brings it into view.
+function showList(scroll) {
+  const list = document.getElementById("all-videos"); if (!list) return;
+  list.open = true;
+  if (scroll) list.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
 board.addEventListener("click", e => {
   const s = e.target.closest("[data-set-state], .chip[data-state]");
-  if (s) { const st = s.dataset.setState || s.dataset.state; set({ state: filter.state === st && s.dataset.setState ? "all" : st }); return; }
+  if (s) {
+    const st = s.dataset.setState || s.dataset.state, off = filter.state === st && s.dataset.setState;
+    set({ state: off ? "all" : st }); if (s.dataset.setState && !off) showList(true); return;
+  }
   const c = e.target.closest("[data-set-channel]");
-  if (c) { set({ channel: filter.channel === c.dataset.setChannel ? "" : c.dataset.setChannel }); return; }
+  if (c) {
+    const off = filter.channel === c.dataset.setChannel;
+    set({ channel: off ? "" : c.dataset.setChannel }); if (!off) showList(true); return;
+  }
   if (e.target.closest("[data-clear]")) { set({ state: "all", channel: "", stage: "", q: "" }); board.querySelector('.chip[data-state="all"]')?.focus(); }
 });
 board.addEventListener("input", e => { const f = e.target.closest("[data-filter]"); if (f) set({ [f.dataset.filter]: f.value }); });
-window.addEventListener("hashchange", () => { fromHash(); apply(); });
+const narrowed = () => filter.state !== "all" || filter.channel || filter.stage || filter.q;
+window.addEventListener("hashchange", () => { fromHash(); apply(); if (narrowed()) showList(false); });
 
 async function load(section) {
   const box = section.querySelector(".content");
@@ -166,6 +179,6 @@ board.addEventListener("click", async e => {
 });
 document.querySelectorAll(".section").forEach(s => s.addEventListener("toggle", () => { if (s.open) load(s); }));
 
-fromHash(); apply(); times(board);
+fromHash(); apply(); times(board); if (narrowed()) showList(false);
 setInterval(() => { if (!document.hidden) refresh(); }, 10000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
