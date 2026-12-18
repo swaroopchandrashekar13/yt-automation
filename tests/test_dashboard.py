@@ -36,21 +36,34 @@ def video(channel="hard-light", **fields):
     return i
 
 
-def test_the_page_shows_numbers_per_channel_and_in_total(web):
+def test_the_page_shows_every_channel_with_its_videos_and_stages(web):
     web.get("/")
     video("hard-light", stage="script")
     video("fortune-and-folly", stage="render", status="failed", note="No space left")
     video("the-unseen-years", stage="upload", status="uploaded")
     page = web.get("/").text
-    total = re.search(r'<tr class="total">.*?</tr>', page, re.S).group(0)
-    waiting = web.get("/api/production").json()["total"]["waiting"]
-    assert re.findall(r">(\d+)</td>", total) == ["1", str(waiting), "1", "1"]
-    for name in ("The Unseen Years", "Hard Light", "Fortune and Folly"):
+    kpis = re.search(r'data-part="kpis">.*?</section>', page, re.S).group(0)
+    values = dict(re.findall(r'data-set-state="(\w+)".*?<span class="value">(\d+)</span>', kpis, re.S))
+    queued = web.get("/api/overview").json()["total"]["queued"]
+    assert values == {"in_production": "1", "review": "1", "youtube": "0", "queued": str(queued), "failed": "1"}
+    for name in ("The Unseen Years", "Hard Light", "Fortune and Folly", "Fatal Flaws"):
         assert name in page
-    assert "Fatal Flaws" not in page
-    assert page.count('class="video is-') == 3
-    for text in ("Failed at render", "Ready for your review", "Stage 3 of 9, Script", "All 9 stages done"):
+    assert "Creator OS isn't running" in page                     # Fatal Flaws gets a card even when it can't be read
+    assert len(re.findall(r'<details class="video is-[^"]*" id="video-q', page)) - page.count('class="video is-queued"') == 3
+    for text in ("Failed at render", "On YouTube as Private, waiting for your review", "Stage 3 of 9, Script", "All 9 stages done"):
         assert text in page
+    # the filter bar is outside the parts that refresh, so what was picked stays put
+    assert 'data-filter="channel"' in page and 'data-part="videos"' in page
+    assert not re.search(r'data-part="[^"]*"[^>]*>\s*<div class="filters"', page)
+
+
+def test_the_page_with_nothing_made_yet(web):
+    from studio import db
+    web.get("/")
+    db.execute("DELETE FROM projects")                            # the stories that come with the repository
+    page = web.get("/").text
+    assert "No videos yet" in page
+    assert not re.search(r'<details class="video is-(?!queued)', page)
 
 
 def test_everything_else_stays_closed_until_opened(web):

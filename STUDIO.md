@@ -50,8 +50,9 @@ half on a 4-core computer.
 
 ## Using the dashboard
 
-- **Production** is the front page: every channel's videos and the stage each one
-  is at. See [PRODUCTION.md](PRODUCTION.md).
+- **Production** is the front page: all four channels, and every video with its
+  channel, its stage and, once it's on YouTube, links to watch it. See
+  [PRODUCTION.md](PRODUCTION.md).
 - **Stories** lists every story: ready for review, in production, approved, and
   ones that need a fix.
 - **New story** starts a story from its sources.

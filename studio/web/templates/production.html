@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Creator Studio</title>
+<title>Creator Studio: all channels</title>
 <link rel="stylesheet" href="/static/production.css">
 <style>
-{% for slug, l in looks.items() %}[data-channel="{{ slug }}"] { --mark: {{ l.mark }}; --face: "{{ l.font }}"; }
+{% for slug, l in looks.items() %}[data-channel="{{ slug }}"] { --mark: {{ l.mark }}; --mark-dark: {{ l.mark_dark }}; --face: "{{ l.font }}"; }
 {% endfor %}</style>
 <script src="/static/production.js" defer></script></head>
 <body>

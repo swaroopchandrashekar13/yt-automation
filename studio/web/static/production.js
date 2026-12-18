@@ -20,6 +20,7 @@ function times(root) {
   }
 }
 
+// Only the parts marked data-part are swapped on a refresh, so the filter bar keeps what was picked and typed.
 async function refresh() {
   let html;
   try {
@@ -27,13 +28,74 @@ async function refresh() {
   } catch { const st = board.querySelector(".state"); if (st) st.textContent = "The studio isn't answering. Is it still running?"; shown = null; return; }
   if (html === shown) return;
   const open = [...board.querySelectorAll("details[open]")].map(d => d.id);
-  const a = document.activeElement, row = a && board.contains(a) ? a.closest("details")?.id : null;
-  const post = a?.dataset?.post, onSummary = a?.tagName === "SUMMARY";
-  board.innerHTML = html; shown = html; times(board);
+  const a = document.activeElement, inBoard = a && board.contains(a);
+  const row = inBoard ? a.closest("details")?.id : null;
+  const post = inBoard ? a.dataset?.post : null, onSummary = a?.tagName === "SUMMARY";
+  const keep = inBoard && a.closest("[data-part]") ? null : a;
+  const next = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html").body.firstChild;
+  for (const part of next.querySelectorAll("[data-part]")) {
+    const old = board.querySelector(`[data-part="${part.dataset.part}"]`);
+    if (old) old.replaceWith(part);
+  }
+  shown = html; times(board);
   open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
-  if (post) board.querySelector(`[data-post="${CSS.escape(post)}"]`)?.focus();
+  apply();
+  if (keep && keep !== document.activeElement && board.contains(keep)) keep.focus();
+  else if (post) board.querySelector(`[data-post="${CSS.escape(post)}"]`)?.focus();
   else if (row && onSummary) document.getElementById(row)?.querySelector("summary")?.focus();
 }
+
+// Filters: status chips, channel, stage and a title search. "All videos" leaves out topics that haven't started,
+// because those are a pool rather than videos. The picks live in the address (#channel=hard-light&state=review).
+const filter = { state: "all", channel: "", stage: "", q: "" };
+const STATES = ["all", "in_production", "review", "youtube", "failed", "idle", "queued"];
+function fromHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  filter.state = STATES.includes(h.get("state")) ? h.get("state") : "all";
+  filter.channel = h.get("channel") || ""; filter.stage = h.get("stage") || ""; filter.q = h.get("q") || "";
+}
+function toHash() {
+  const h = new URLSearchParams();
+  for (const [k, v] of Object.entries(filter)) if (v && !(k === "state" && v === "all")) h.set(k, v);
+  const s = h.toString();
+  try { history.replaceState(null, "", s ? "#" + s : location.pathname + location.search); } catch { /* the address just doesn't follow */ }
+}
+const matchState = (d, state) => state === "all" ? d.dataset.state !== "queued"
+  : state === "youtube" ? d.dataset.youtube === "yes" : d.dataset.state === state;
+function apply() {
+  const rows = [...board.querySelectorAll("details.video")];
+  const q = filter.q.trim().toLowerCase();
+  const others = d => (!filter.channel || d.dataset.channel === filter.channel)
+    && (!filter.stage || d.dataset.stage === filter.stage) && (!q || d.dataset.title.includes(q));
+  let n = 0;
+  for (const d of rows) { const on = others(d) && matchState(d, filter.state); d.hidden = !on; if (on) n++; }
+  for (const c of board.querySelectorAll(".chip[data-state]")) {
+    const st = c.dataset.state, count = rows.filter(d => others(d) && matchState(d, st)).length;
+    c.querySelector(".n").textContent = count; c.setAttribute("aria-pressed", String(st === filter.state));
+    c.hidden = count === 0 && st !== "all" && st !== filter.state;
+  }
+  for (const b of board.querySelectorAll("[data-set-state]")) b.setAttribute("aria-pressed", String(b.dataset.setState === filter.state));
+  for (const b of board.querySelectorAll("[data-set-channel]")) b.setAttribute("aria-pressed", String(b.dataset.setChannel === filter.channel));
+  for (const f of board.querySelectorAll("[data-filter]")) if (f !== document.activeElement && f.value !== filter[f.dataset.filter]) f.value = filter[f.dataset.filter];
+  const narrowed = filter.state !== "all" || filter.channel || filter.stage || q;
+  board.querySelectorAll("[data-clear]").forEach(b => { b.hidden = !narrowed; });
+  const all = rows.filter(d => matchState(d, "all")).length;
+  const shownLine = board.querySelector("[data-shown]");
+  if (shownLine) shownLine.textContent = narrowed ? `Showing ${n} of ${rows.length}` : `${all} video${all === 1 ? "" : "s"}`;
+  const empty = board.querySelector("[data-empty]"), none = board.querySelector("[data-none]");
+  if (empty) empty.hidden = n > 0 || (!narrowed && !!none);
+}
+function set(changes) { Object.assign(filter, changes); toHash(); apply(); }
+
+board.addEventListener("click", e => {
+  const s = e.target.closest("[data-set-state], .chip[data-state]");
+  if (s) { const st = s.dataset.setState || s.dataset.state; set({ state: filter.state === st && s.dataset.setState ? "all" : st }); return; }
+  const c = e.target.closest("[data-set-channel]");
+  if (c) { set({ channel: filter.channel === c.dataset.setChannel ? "" : c.dataset.setChannel }); return; }
+  if (e.target.closest("[data-clear]")) { set({ state: "all", channel: "", stage: "", q: "" }); board.querySelector('.chip[data-state="all"]')?.focus(); }
+});
+board.addEventListener("input", e => { const f = e.target.closest("[data-filter]"); if (f) set({ [f.dataset.filter]: f.value }); });
+window.addEventListener("hashchange", () => { fromHash(); apply(); });
 
 async function load(section) {
   const box = section.querySelector(".content");
@@ -71,6 +133,6 @@ document.addEventListener("submit", async e => {
 });
 document.querySelectorAll(".section").forEach(s => s.addEventListener("toggle", () => { if (s.open) load(s); }));
 
-times(board);
+fromHash(); apply(); times(board);
 setInterval(() => { if (!document.hidden) refresh(); }, 10000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

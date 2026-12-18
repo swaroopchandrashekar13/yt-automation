@@ -22,7 +22,25 @@ books its next start with Windows (waking the computer if it can) and stops. Vid
 all four channels, so a Fatal Flaws render and a studio render never compete for the processor.
 
 **Fatal Flaws** is made in Creator OS exactly as before: its own research, look and approval, at http://127.0.0.1:8000.
-The dashboard shows it as a fourth row. The studio's three channels can never upload to it.
+The dashboard shows it as a fourth channel, read from Creator OS with GET requests only, and has no button that
+changes it. The studio's three channels can never upload to it.
+
+## The front page
+
+One page for all four channels:
+
+- **The numbers**: videos in production, the ones that need you (a Private upload to review, or a Fatal Flaws video to
+  approve in Creator OS), how many are on YouTube and how many of those are public, the queued topics, and failures.
+  Each number is also a filter.
+- **A card per channel**: how many it has in production, needing you, on YouTube and queued, and a strip of the nine
+  stages with how many videos sit at each. Click a card to see only that channel.
+- **Videos**: every video in one list, the most urgent first: failed, needs you, in production, not in production,
+  out. Each row shows the channel, the title, the nine stages, where it is, and links to watch it on YouTube with its
+  privacy (Private, Unlisted, Public). Open a row for its details, YouTube Studio links and buttons. Filter by status,
+  channel or stage, or search titles; the filters stay while the page refreshes, and the address keeps them, so a
+  filtered view can be bookmarked. Queued topics are left out of "All videos" and have a filter of their own.
+
+The same data is at `GET /api/overview` as JSON.
 
 | Stage | Where |
 |---|---|

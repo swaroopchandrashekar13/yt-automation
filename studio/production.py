@@ -602,7 +602,7 @@ def summary(now: datetime | None = None) -> dict:
         channels.append(ff[0])
         videos += ff[1]
     order = {"failed": 0, "uploaded": 1, "approval": 1}
-    videos.sort(key=lambda v: (order.get(v["status"], 2), -v["stage_index"], v["id"]))
+    videos.sort(key=lambda v: (order.get(v["status"], 2), -v["stage_index"], str(v["id"])))  # queue ids are numbers, Fatal Flaws ids text
     total = {k: sum(c[k] for c in channels) for k in ("in_progress", "waiting", "review", "failed")}
     return {"on": bool(db.get_settings()["production_on"]), "stages": [n for _, n in STAGES], "total": total,
             "channels": channels, "videos": videos, "waiting": waiting}
