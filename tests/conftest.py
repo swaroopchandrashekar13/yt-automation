@@ -15,6 +15,8 @@ def nothing_real(tmp_path_factory, monkeypatch):
     monkeypatch.setenv("CREATOR_OS_URL", "http://127.0.0.1:9")           # nothing listens there
     monkeypatch.delenv("STUDIO_CLIENT_SECRETS", raising=False)
     monkeypatch.delenv("STUDIO_ACCESS_KEY", raising=False)
+    monkeypatch.delenv("PORTAL_URL", raising=False)                     # never sends anything to the portal
+    monkeypatch.delenv("PORTAL_SYNC_KEY", raising=False)
     from studio import creator_api
     creator_api._seen.clear()                                             # nothing remembered from another test
     from studio import ondemand
