@@ -16,6 +16,15 @@ MOODS = {
 }
 
 
+# What plays over the pad, so two channels' beds differ in more than their chords.
+TEXTURES = {
+    # a slow double heartbeat under the chords
+    "tense": "+0.16*sin(2*PI*49*t)*(exp(-9*mod(t,2))+0.6*exp(-9*mod(t+1.65,2)))",
+    # single soft plucks, like a clock in a counting house
+    "minimal": "+0.05*sin(2*PI*392*t)*exp(-3*mod(t,4))+0.04*sin(2*PI*587.33*t)*exp(-3*mod(t+1.5,8))",
+}
+
+
 def _expr(mood: str) -> str:
     a, b = MOODS[mood]
     def chord(freqs, phase):
@@ -27,7 +36,7 @@ def _expr(mood: str) -> str:
             terms.append(f"0.35*sin(2*PI*{f * 2.003:.3f}*t)*{lfo}")  # soft octave, slightly detuned
         return "(" + "+".join(terms) + ")"
     w = "(0.5+0.5*sin(2*PI*t/32))"
-    return f"0.06*({w}*{chord(a, 0.0)}+(1-{w})*{chord(b, 1.3)})"
+    return f"0.06*({w}*{chord(a, 0.0)}+(1-{w})*{chord(b, 1.3)})" + TEXTURES.get(mood, "")
 
 
 def generate(mood: str, seconds: float, out: Path) -> Path | None:

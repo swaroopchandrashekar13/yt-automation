@@ -1,0 +1,63 @@
+<header class="top">
+  <h1>Creator Studio</h1>
+  <p class="state">{% if s.on %}Production is running{% else %}Production is stopped{% endif %}</p>
+  {% if s.on %}<button data-post="/api/production/stop">Stop production</button>
+  {% else %}<button class="main" data-post="/api/production/start">Start production</button>{% endif %}
+</header>
+{% if problem %}<p class="alert">The queue can't run: {{ problem }}</p>{% endif %}
+
+<table class="numbers">
+  <thead><tr><td></td><th scope="col">In progress</th><th scope="col">Waiting in queue</th><th scope="col">Ready for your review</th><th scope="col">Failed</th></tr></thead>
+  <tbody>
+    <tr class="total"><th scope="row">All channels</th>
+      <td data-label="In progress">{{ s.total.in_progress }}</td><td data-label="Waiting">{{ s.total.waiting }}</td>
+      <td data-label="To review">{{ s.total.review }}</td><td data-label="Failed">{{ s.total.failed }}</td></tr>
+    {% for c in s.channels %}
+    <tr data-channel="{{ c.slug }}"><th scope="row" class="name">{{ c.name }}</th>
+      <td data-label="In progress">{{ c.in_progress }}{% if c.stages %} <span class="stage">{{ c.stages|join(', ') }}</span>{% endif %}</td>
+      <td data-label="Waiting">{{ '–' if c.external else c.waiting }}</td><td data-label="To review">{{ c.review }}</td><td data-label="Failed">{{ c.failed }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<section class="videos" aria-label="Videos">
+  {% for v in s.videos %}
+  <details class="video is-{{ v.status }}" id="video-{{ v.id }}" data-channel="{{ v.channel }}">
+    <summary>
+      <span class="name">{{ looks[v.channel].name }}</span>
+      <span class="title">{{ v.title }}</span>
+      <span class="track" role="img" aria-label="{% if v.status == 'uploaded' %}All {{ s.stages|length }} stages done{% else %}Stage {{ v.stage_index + 1 }} of {{ s.stages|length }}, {{ v.stage_name }}{% endif %}">
+        {%- for name in s.stages -%}
+        <i class="{% if v.status == 'uploaded' or loop.index0 < v.stage_index %}done{% elif loop.index0 == v.stage_index %}now{% endif %}"></i>
+        {%- endfor -%}
+      </span>
+      <span class="where">
+        {%- if v.status == 'uploaded' %}Ready for your review
+        {%- elif v.status == 'approval' %}Waiting for your approval
+        {%- elif v.status == 'failed' %}Failed at {{ v.stage_name|lower }}
+        {%- elif v.status == 'retrying' %}{{ v.stage_name }}, trying again
+        {%- elif v.status == 'holding' %}{{ v.stage_name }}, on hold
+        {%- else %}{{ v.stage_name }}{% endif -%}
+      </span>
+    </summary>
+    <div class="content">
+      {% if v.note %}<p>{{ v.note }}</p>{% endif %}
+      {% if v.next_try_at and v.status in ('retrying', 'holding') %}<p class="quiet">Looks again <time data-t="{{ v.next_try_at }}">{{ v.next_try_at }}</time></p>{% endif %}
+      {% if v.external %}<p>Fatal Flaws videos are made and approved in Creator OS, the way they always have been.</p>
+      <div class="actions"><a href="{{ creator_url }}/" target="_blank" rel="noopener">Open Creator OS</a></div>
+      {% else %}
+      {% if v.status == 'uploaded' %}<p>It's on YouTube as Private. Watch it in YouTube Studio and publish it there if you're happy with it, then mark it as reviewed here.</p>{% endif %}
+      <div class="actions">
+        {% for u in v.uploads %}<a href="https://studio.youtube.com/video/{{ u.youtube_video_id }}/edit" target="_blank" rel="noopener">Open the {{ 'video' if u.format == 'main' else 'Short' }} in YouTube Studio</a>{% endfor %}
+        {% if v.project_id %}<a href="/projects/{{ v.project_id }}">Watch and read the script</a>{% endif %}
+        {% if v.status == 'uploaded' %}<button class="main" data-post="/api/queue/{{ v.id }}/reviewed">Mark as reviewed</button>{% endif %}
+        {% if v.status in ('failed', 'retrying', 'holding') %}<button data-post="/api/queue/{{ v.id }}/retry">Try again now</button>{% endif %}
+        {% if v.status != 'uploaded' %}<button data-post="/api/queue/{{ v.id }}/remove" data-confirm="Take “{{ v.title }}” out of production? Its files stay on this computer.">Remove from queue</button>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </details>
+  {% else %}
+  <p class="empty">{% if s.on %}No videos in production. Each channel starts its next one on its own schedule.{% else %}No videos yet. Start production and each channel begins with the first topic in its pool.{% endif %}</p>
+  {% endfor %}
+</section>

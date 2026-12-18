@@ -1,6 +1,8 @@
 """Command line: python -m studio <command>
 
-  serve                       open the dashboard (http://127.0.0.1:8800)
+  serve                       open the dashboard (http://127.0.0.1:8800) and run the production queue
+  together [--stay-on]        Creator OS (:8000) and the dashboard (:8800) in one process; stops itself when idle
+  queue [start|stop]          the production queue: every video and its stage; start or stop it
   setup                       download the free Kokoro voice and check tools
   doctor                      check Python packages, ffmpeg, espeak-ng, Kokoro, OAuth client and tokens
   list                        list projects
@@ -31,6 +33,13 @@ def main() -> None:
     s = sub.add_parser("serve", help="open the dashboard")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8800)
+    tg = sub.add_parser("together", help="Creator OS and the dashboard in one process")
+    tg.add_argument("--host", default="127.0.0.1")
+    tg.add_argument("--port", type=int, default=8800)
+    tg.add_argument("--creator-port", type=int, default=8000)
+    tg.add_argument("--stay-on", action="store_true", help="don't stop when idle")
+    q = sub.add_parser("queue", help="show the production queue, or start or stop it")
+    q.add_argument("action", nargs="?", choices=["start", "stop"], default="")
     sub.add_parser("setup", help="download the free Kokoro voice and check tools")
     sub.add_parser("doctor", help="check everything the studio needs on this computer")
     sub.add_parser("list", help="list projects")
@@ -66,8 +75,24 @@ def main() -> None:
     pipeline.sync_projects()
     if args.cmd == "serve":
         import uvicorn
+
         print(f"Studio dashboard: http://{args.host}:{args.port}")
         uvicorn.run("studio.web.app:app", host=args.host, port=args.port, log_level="warning")
+    elif args.cmd == "together":
+        from . import together
+        from .creator_os import creator_os_home
+        print(f"Creator OS: http://127.0.0.1:{args.creator_port}   Studio: http://{args.host}:{args.port}", flush=True)
+        together.run(creator_os_home(), args.host, args.port, args.creator_port, on_demand=not args.stay_on)
+    elif args.cmd == "queue":
+        from . import production
+        if args.action:
+            production.set_production(args.action == "start")
+        s = production.summary()
+        print(f"Production is {'on (it runs while the dashboard is open)' if s['on'] else 'off'}.")
+        for c in s["channels"]:
+            print(f"{c['name']:<18} {c['in_progress']} in progress, {c['waiting']} waiting, {c['review']} to review, {c['failed']} failed")
+        for v in s["videos"]:
+            print(f"  {v['status']:<9} {v['stage_name']:<10} {v['channel']:<18} {v['title']}" + (f"  ({v['note']})" if v["note"] else ""))
     elif args.cmd == "list":
         for r in db.rows("SELECT id, channel, status, title FROM projects ORDER BY channel, id"):
             print(f"{r['status']:<18} {r['channel']:<20} {r['id']:<24} {r['title']}")

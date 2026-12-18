@@ -62,12 +62,21 @@ DEFAULT_SETTINGS = {
     # Pacific time). Google's defaults: 10,000 units, and 100 videos.insert calls.
     "quota_units_per_day": 10000,
     "quota_uploads_per_day": 100,
+    # The production queue (studio/production.py). Off until you press Start production;
+    # after that it carries on by itself, also after a restart.
+    "production_on": False,
+    "paused_channels": [],
 }
 
 MOTIFS = ("timeline", "ledger", "beam")
 TRANSITIONS = ("fade", "fadeblack", "fadewhite", "dissolve", "smoothleft", "smoothright", "wipeleft", "slideleft")
 MUSIC_MOODS = ("warm", "tense", "minimal", "off")
 VOICE_ENGINES = ("kokoro", "espeak", "silent")
+LAYOUTS = ("centred", "stark", "ledger")                  # studio/stages/looks.py
+THUMBNAIL_STYLES = ("spotlight", "headline", "account")
+MOTIONS = ("zoom", "push", "drift")
+WORDS_PER_MINUTE = 150                                    # documentary narration, pauses included
+SCRIPT_FIELDS = ("about", "tone", "opening", "structure", "ending", "research")
 
 
 def hex_rgb(value: str) -> tuple[int, int, int]:
@@ -90,6 +99,28 @@ class Channel:
     shorts: dict = field(default_factory=lambda: {"enabled": True})
     # Upload settings: category_id (27 = Education), default_language.
     youtube: dict = field(default_factory=dict)
+    # How it looks: layout, motion and captions (case, align, weight, slant, box, low).
+    look: dict = field(default_factory=dict)
+    thumbnail: dict = field(default_factory=dict)          # style
+    length: dict = field(default_factory=dict)             # min_minutes, max_minutes
+    cadence: dict = field(default_factory=dict)            # per_week, max_waiting_review
+    script: dict = field(default_factory=dict)             # the brief Creator OS writes from (SCRIPT_FIELDS)
+    wording: dict = field(default_factory=dict)            # sign_off, chapter_label
+    topics: list = field(default_factory=list)             # the topic pool: {title, angle}
+
+    @property
+    def per_week(self) -> float:
+        return float((self.cadence or {}).get("per_week", 1))
+
+    @property
+    def max_waiting_review(self) -> int:
+        return int((self.cadence or {}).get("max_waiting_review", 3))
+
+    @property
+    def words(self) -> dict:
+        """The narration length to ask for, from the video length."""
+        lo, hi = float(self.length.get("min_minutes", 4)), float(self.length.get("max_minutes", 8))
+        return {"min": round(lo * WORDS_PER_MINUTE), "max": round(hi * WORDS_PER_MINUTE)}
 
     def color(self, key: str) -> tuple[int, int, int]:
         return hex_rgb(self.palette[key])
@@ -145,15 +176,89 @@ def validate_channel(ch: Channel) -> list[str]:
     cat = (ch.youtube or {}).get("category_id", 27)
     if not str(cat).isdigit():
         problems.append("youtube.category_id should be a number, like 27 for Education")
+    return problems + _validate_pipeline(ch)
+
+
+def _number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _validate_pipeline(ch: Channel) -> list[str]:
+    problems = []
+    for where, value, allowed in (("look.layout", ch.look.get("layout", "centred"), LAYOUTS),
+                                  ("look.motion", ch.look.get("motion", "zoom"), MOTIONS),
+                                  ("thumbnail.style", ch.thumbnail.get("style", "spotlight"), THUMBNAIL_STYLES)):
+        if value not in allowed:
+            problems.append(f"{where} should be one of {', '.join(allowed)}, not {value!r}")
+    lo, hi = ch.length.get("min_minutes", 4), ch.length.get("max_minutes", 8)
+    if not (_number(lo) and _number(hi) and 2 <= lo <= hi <= 40):
+        problems.append("length needs min_minutes and max_minutes between 2 and 40, the smaller first")
+    week = ch.cadence.get("per_week", 1)
+    if not (_number(week) and 0 < week <= 14):
+        problems.append("cadence.per_week should be more than 0 and at most 14")
+    waiting = ch.cadence.get("max_waiting_review", 3)
+    if not (isinstance(waiting, int) and not isinstance(waiting, bool) and 1 <= waiting <= 50):
+        problems.append("cadence.max_waiting_review should be a whole number from 1 to 50")
+    try:
+        str(ch.wording.get("chapter_label") or "").format(n=1)
+    except (KeyError, IndexError, ValueError):
+        problems.append("wording.chapter_label can only contain {n}, the number of the chapter, like: Part {n}")
+    extra = sorted(set(ch.script) - set(SCRIPT_FIELDS))
+    if extra:
+        problems.append(f"script: unknown field {', '.join(extra)} (allowed: {', '.join(SCRIPT_FIELDS)})")
+    for n, topic in enumerate(ch.topics or [], 1):
+        if not (isinstance(topic, dict) and str(topic.get("title") or "").strip() and set(topic) <= {"title", "angle"}):
+            problems.append(f"topics: entry {n} needs a title (and may have an angle)")
     return problems
 
 
+# What a viewer recognises a channel by. If two channels shared one of these, their videos
+# would look or sound like one template with the topic swapped, which YouTube won't monetise.
+IDENTITY = {
+    "the narrator's voice": lambda c: (c.voice.get("engine", "kokoro"), c.voice.get("voice")),
+    "the music": lambda c: c.music.get("track") or c.music.get("generate", "off"),
+    "the layout": lambda c: c.look.get("layout", "centred"),
+    "the camera movement": lambda c: c.look.get("motion", "zoom"),
+    "the caption style": lambda c: tuple(sorted((c.look.get("captions") or {}).items())),
+    "the transitions": lambda c: c.transition,
+    "the title font": lambda c: c.fonts.get("title"),
+    "the background colour": lambda c: str(c.palette.get("bg")).lower(),
+    "the accent colour": lambda c: str(c.palette.get("accent")).lower(),
+    "the thumbnail style": lambda c: c.thumbnail.get("style", "spotlight"),
+    "the script's opening": lambda c: c.script.get("opening", ""),
+    "the script's structure": lambda c: c.script.get("structure", ""),
+    "the sign-off": lambda c: c.wording.get("sign_off", ""),
+}
+
+
+def lookalikes(channels: dict[str, Channel]) -> dict[str, list[str]]:
+    """For each channel, what it shares with another one. Production doesn't start for a channel listed here."""
+    out: dict[str, list[str]] = {}
+    chans = list(channels.values())
+    for i, a in enumerate(chans):
+        for b in chans[i + 1:]:
+            for what, of in IDENTITY.items():
+                if of(a) == of(b):
+                    out.setdefault(a.slug, []).append(f"{what} is the same as {b.name}'s")
+                    out.setdefault(b.slug, []).append(f"{what} is the same as {a.name}'s")
+    return out
+
+
+_cache: dict = {}
+
+
 def load_channels() -> dict[str, Channel]:
-    channels = {}
-    for path in sorted(CHANNELS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        channels[data["slug"]] = Channel(**data)
-    return channels
+    import copy
+
+    files = sorted(CHANNELS_DIR.glob("*.yaml"))
+    stamp = (str(CHANNELS_DIR), tuple((p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in files))
+    if _cache.get("stamp") != stamp:
+        channels = {}
+        for path in files:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            channels[data["slug"]] = Channel(**data)
+        _cache.update(stamp=stamp, channels=channels)
+    return copy.deepcopy(_cache["channels"])
 
 
 def load_channel(slug: str) -> Channel:

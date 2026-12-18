@@ -1,0 +1,13 @@
+<article class="entry">
+  <h3>Research and scripts (Creator OS)</h3>
+  {% if creator %}
+  <p>{% if creator.paid_calls_enabled %}Paid calls are on, within the caps below.{% else %}Paid calls are off. Scripts use your Claude or ChatGPT plan; nothing is billed.{% endif %}</p>
+  <dl><dt>Today</dt><dd>${{ '%.2f'|format(creator.today_usd) }} of a ${{ '%.2f'|format(creator.daily_budget_usd) }} cap</dd>
+  <dt>This month</dt><dd>${{ '%.2f'|format(creator.month_usd) }} of a ${{ '%.2f'|format(creator.monthly_budget_usd) }} cap</dd></dl>
+  {% else %}<p>{{ offline }}</p>{% endif %}
+</article>
+<article class="entry">
+  <h3>Voice, video and music (this studio)</h3>
+  <dl><dt>This month</dt><dd>${{ '%.2f'|format(studio_spend) }} of a ${{ '%.2f'|format(studio_budget) }} cap</dd></dl>
+  <p class="quiet">Everything here is made on this computer, for free.</p>
+</article>

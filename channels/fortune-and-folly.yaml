@@ -6,6 +6,7 @@ palette:
   bg: "#0F2A22"
   text: "#F4EFE3"
   accent: "#B8913A"
+  mark: "#23694E"        # the channel's colour on the dashboard
   muted: "#6B1E23"
 fonts:
   title: brand/fonts/Cormorant.ttf
@@ -22,9 +23,55 @@ music:
   generate: minimal
   track: null
   volume: 0.18           # gain on the bed; generated beds are made at -24 LUFS, like the narration
-transition: fadeblack
+transition: slideleft
 shorts:
   enabled: true
 youtube:
   category_id: 27          # Education. Uploads are always Private; you publish in YouTube Studio.
   default_language: en
+look:
+  layout: ledger         # centred | stark | ledger: how every scene is composed (studio/stages/looks.py)
+  motion: drift          # zoom | push | drift
+  captions:              # italic, low, under the page
+    slant: italic
+    low: true
+thumbnail:
+  style: account         # spotlight | headline | account. A thumbnail.png in the story's folder wins over this.
+length:
+  min_minutes: 7
+  max_minutes: 11
+cadence:
+  per_week: 1            # how many new videos to start a week
+  max_waiting_review: 3  # stop starting new ones while this many wait for you in YouTube Studio
+wording:
+  sign_off: "The account is closed. That was Fortune and Folly. You can check every figure in the description."
+  chapter_label: "Entry {n}"
+script:
+  about: "money mistakes in history: a deal, a mania or a decision that cost a fortune, and the reasoning that made it look sensible"
+  tone: "dry, precise and faintly amused, like an auditor with a sense of humour; never mocking people who lost their savings"
+  opening: "with the price: the exact sum, who signed for it, and what it was worth later"
+  structure: "as an account: what was bought, why it looked like a good idea, who warned against it, how the loss ran up figure by figure, who ended up paying"
+  ending: "by closing the account: the final figure lost, and the one assumption that turned out to be wrong"
+  research: "prices, dates, contract terms and sums in the money of the time (with a sourced modern equivalent where one exists), what insiders argued, and who paid, from filings, court records, letters and economic historians"
+# The topic pool. The queue works down this list; add to the end. Each topic is made once.
+topics:
+  - title: "Ronald Wayne and the ten percent of Apple"
+    angle: "A share given back within two weeks of signing, and why it was a reasonable decision at the time"
+  - title: "Tulip mania and what the records really show"
+    angle: "Auction prices, unpaid contracts and how a small market became a legend"
+  - title: "Nick Leeson and the end of Barings Bank"
+    angle: "Account 88888 and how a 233-year-old bank lost more than it had"
+  - title: "John Law's Mississippi Company"
+    angle: "How one man came to run France's money and what happened when people asked for coins"
+  - title: "The Darien scheme"
+    angle: "Scotland's colony in Panama, a large part of a nation's savings, and the union that followed"
+  - title: "The Hunt brothers and Silver Thursday"
+    angle: "Two brothers, a third of the world's private silver, and a rule change in 1980"
+  - title: "Mark Twain and the Paige typesetting machine"
+    angle: "The writer who put a fortune into 18,000 moving parts"
+  - title: "Quaker Oats buys Snapple"
+    angle: "1.7 billion dollars in 1994, 300 million in 1997"
+  - title: "Excite turns down Google"
+    angle: "The 1999 offer, the price, and the argument over search results"
+  - title: "Long-Term Capital Management"
+    angle: "Nobel prizes, borrowed billions and the phone calls of September 1998"

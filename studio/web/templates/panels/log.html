@@ -1,0 +1,3 @@
+<ul class="log">{% for a in activity %}
+  <li><time data-t="{{ a.at }}">{{ a.at }}</time><span>{% if a.title %}<b>{{ a.title }}</b> {% endif %}{{ a.text }}</span></li>
+{% else %}<li class="quiet">Nothing has happened yet.</li>{% endfor %}</ul>

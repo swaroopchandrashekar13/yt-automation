@@ -27,7 +27,8 @@ STAGES = [
     ("motion", "Animating scenes"),
     ("assemble", "Mixing the final video"),
     ("short", "Making the vertical Short"),
-    ("package", "Writing title, description and thumbnail"),
+    ("thumbnail", "Making the thumbnail"),
+    ("package", "Writing title and description"),
 ]
 STAGE_NAMES = dict(STAGES)
 
@@ -106,10 +107,22 @@ def storyboard(project_id: str) -> list[Path]:
     return previews
 
 
+def _heavy(project_id: str):
+    """Creator OS's lock (creator_os/heavy.py): with both in one process, a Fatal Flaws render and a studio render
+    never run at the same time. Without Creator OS installed, nothing to share."""
+    try:
+        from creator_os.heavy import heavy
+    except ImportError:
+        from contextlib import nullcontext
+        return nullcontext()
+    return heavy("studio", project_id)
+
+
 def generate(project_id: str, job: Job | None = None) -> Path:
     job = job or Job(project_id)
     try:
-        video = _generate(project_id, job)
+        with _heavy(project_id):
+            video = _generate(project_id, job)
     except Exception as exc:
         job.log("Stopped: " + str(exc).splitlines()[0])
         job.finish(False, f"{exc}\n\n{traceback.format_exc(limit=3)}")
@@ -170,7 +183,7 @@ def _generate(project_id: str, job: Job) -> Path:
     if compliance.has_errors(issues):
         raise RuntimeError("The story has problems to fix before it can be rendered (see the checks).")
 
-    formats = [Format("main", W, H, list(range(len(story.scenes))), 0.30, 0.86)]
+    formats = [Format("main", W, H, story.main_scenes(), 0.30, 0.86)]
     if settings.get("make_shorts", True) and channel.shorts.get("enabled", True) and len(story.scenes) >= 2:
         short_w = min(W, H) if W > H else W
         formats.append(Format("short", short_w - short_w % 2, int(short_w * 16 / 9) // 2 * 2,
@@ -203,9 +216,10 @@ def _generate(project_id: str, job: Job) -> Path:
         results[fmt.name] = _render_format(story, channel, fmt, job, out, work, audio, lengths, timings,
                                            fps, settings, used_clips)
 
-    job.stage("package", 0.97)
+    job.stage("thumbnail", 0.97)
     video, total, starts = results["main"]
     thumb = visuals.render_thumbnail(story, channel, out / "thumbnail.jpg")
+    job.stage("package", 0.98)
     package.build(story, channel, starts, total, [i.as_dict() for i in issues], engine, out)
     if "short" in results:
         package.build_short(story, channel, results["short"][1], engine, out)
@@ -247,7 +261,8 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
         else:
             lead = 0.9 if pos == 0 else 0.45
             tail = (2.2 if pos == last else 0.65) + scene.hold
-        shots.append(asm.Shot(stills[pos], audio[i], lengths[i], lead, tail))
+        shots.append(asm.Shot(stills[pos], audio[i], lengths[i], lead, tail,
+                              motion=(channel.look or {}).get("motion", "zoom")))
     total = asm.plan(shots)
     all_cues = []
     max_words = 5 if is_short else captions.MAX_WORDS
@@ -257,7 +272,7 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
     captions.write_srt(all_cues, out / f"captions{fmt.suffix}.srt")
     ass = work / f"captions{fmt.suffix}.ass"
     captions.write_ass(all_cues, ass, _font_family(channel.font_path("body")), fmt.width, fmt.height,
-                       channel.palette["text"])
+                       channel.palette["text"], (channel.look or {}).get("captions"))
 
     if not is_short:
         job.stage("motion", lo + span * 0.15)
@@ -287,7 +302,7 @@ def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path,
         if track:
             bed = config.ROOT / track
         elif mood and mood != "off":
-            bed = music.generate(mood, total + 1, out / "cache" / "music" / f"{mood}-{int(total + 1)}.wav")
+            bed = music.generate(mood, total + 1, out / "cache" / "music" / f"{mood}2-{int(total + 1)}.wav")
     video = out / f"{story.id}{fmt.suffix}.mp4"
     tmp_video = out / f".{story.id}{fmt.suffix}.part.mp4"
     asm.assemble(shots, clips, tmp_video, total, ass if settings.get("burn_captions", True) else None,
