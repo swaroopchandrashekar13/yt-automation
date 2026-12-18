@@ -1,0 +1,236 @@
+# Fortune and Folly, planned 18 Dec 2026. Not rendered.
+# Thumbnail text options: A "18,000 PARTS. ZERO PROFIT."   B "TWAIN WENT BROKE"
+# Search phrases it is written for: "most expensive mistakes", "biggest financial mistakes in history".
+# Sources disagree on the total Twain put in: "over $150,000" (Mark Twain
+# Project) and $300,000 (Kirk, 2004, as cited on Wikipedia). The script gives both.
+# Not checked, so left out: the details of the Bell telephone offer beyond the
+# one line in TIME, and the Hartford house's sale price.
+id: ff-twain-typesetter
+channel: fortune-and-folly
+title: "Mark Twain's Most Expensive Mistake: The Machine That Bankrupted Him"
+short_title: "The machine that bankrupted Mark Twain"
+summary: >
+  For more than a decade Mark Twain paid for a typesetting machine with
+  18,000 parts. A simpler rival won the market, his publishing firm failed,
+  and in 1894 America's most famous writer was bankrupt. Then he paid it all back.
+ai_disclosure: true
+tags: [mark twain, paige compositor, most expensive mistakes, biggest financial mistakes in history, linotype, bankruptcy, history, investing]
+sources:
+  - id: uva-machine
+    title: "The Paige typesetting machine, Mark Twain in His Times, University of Virginia Library"
+    url: https://twain.lib.virginia.edu/yankee/cymach6.html
+    accessed: 2026-12-18
+  - id: mtp
+    title: "Paige, James W. (1842–1917), Mark Twain Project biographies"
+    url: https://www.marktwainproject.org/biographies/bio_paige_james.html
+    accessed: 2026-12-18
+  - id: asme
+    title: "#11 Paige Compositor, ASME engineering history landmark"
+    url: https://www.asme.org/about-asme/who-we-are/engineering-history/landmarks/11-paige-compositor
+    accessed: 2026-12-18
+  - id: zacks
+    title: "Richard Zacks, How Mark Twain Lost a Fortune in 19th-Century Start-Up Fails, TIME, 19 April 2016"
+    url: https://time.com/4297572/mark-twain-bad-business/
+    accessed: 2026-12-18
+  - id: lienhard
+    title: "John H. Lienhard, The Paige Compositor, The Engines of Our Ingenuity No. 1372, University of Houston"
+    url: https://engines.egr.uh.edu/episode/1372
+    accessed: 2026-12-18
+  - id: loc
+    title: "Joanna Colclough, The Linotype: the machine that revolutionized movable type, Library of Congress, 8 June 2022"
+    url: https://blogs.loc.gov/headlinesandheroes/2022/06/the-linotype-the-machine-that-revolutionized-movable-type/
+    accessed: 2026-12-18
+  - id: wiki-paige
+    title: "Paige Compositor, Wikipedia (for the $300,000 figure, citing Kirk, Mark Twain, a Biography, 2004)"
+    url: https://en.wikipedia.org/wiki/Paige_Compositor
+    accessed: 2026-12-18
+  - id: uva-equator
+    title: "Pudd'nhead Wilson's New Calendar epigraphs in Following the Equator (1897), Mark Twain in His Times, University of Virginia Library"
+    url: https://twain.lib.virginia.edu/wilson/pwequat.html
+    accessed: 2026-12-18
+scenes:
+  # 0:00-0:15 hook: the sum and what it bought
+  - kind: stat
+    short: true
+    value: "$3,000"
+    label: "a month, into one machine"
+    narration: "For years, Mark Twain paid about three thousand dollars a month into a single machine. It had eighteen thousand parts. It never turned a profit."
+    fact: true
+    sources: [uva-machine, asme, wiki-paige]
+  - kind: text
+    short: true
+    text: "By 1894, he was bankrupt."
+    narration: "By 1894, the most famous writer in America was bankrupt. This is how he talked himself into it."
+    fact: true
+    sources: [zacks, lienhard]
+  - kind: title
+    title: "The Paige Compositor"
+    subtitle: "Mark Twain's most expensive mistake"
+    narration: "This is the account of Mark Twain and the typesetting machine."
+  # Entry one: what was bought
+  - kind: chapter
+    label: "Entry one"
+    title: "What was bought"
+    narration: "Entry one. What was bought."
+  - kind: text
+    text: "Set type by machine, ten times faster than a man."
+    narration: "Before the Linotype, setting type was slow work, done by hand. A Hartford inventor named James Paige was building a machine to do it, and it was claimed to set type at ten times the rate of a human compositor."
+    fact: true
+    sources: [mtp, loc]
+  - kind: date
+    value: "1880"
+    label: "Twain puts in his first $5,000"
+    narration: "Twain heard about it around 1880, and put in five thousand dollars."
+    fact: true
+    sources: [uva-machine]
+  # Entry two: why it looked sensible
+  - kind: chapter
+    label: "Entry two"
+    title: "Why it looked sensible"
+    narration: "Entry two. Why it looked sensible."
+  - kind: text
+    text: "Whoever owned it would own the trade."
+    narration: "The logic was simple. Every printer in the world needed type set faster. Twain took on most of the cost, in return for a share of the profits he expected."
+    fact: true
+    sources: [lienhard]
+  - kind: text
+    text: "He had money to spend."
+    narration: "And he could afford it. He had his own publishing firm, Charles L. Webster and Company. Its first books were the memoirs of Ulysses S. Grant and Adventures of Huckleberry Finn, and Grant's memoirs sold very well."
+    fact: true
+    sources: [zacks]
+  - kind: text
+    text: "The royalties of Huckleberry Finn went into it."
+    narration: "The royalties of Huckleberry Finn went into the machine."
+    fact: true
+    sources: [asme]
+  - kind: text
+    text: "A record royalty cheque."
+    narration: "The publishing firm made him look like a natural businessman. It paid Julia Dent Grant, the general's widow, what was then the largest royalty cheque in the history of American publishing."
+    fact: true
+    sources: [zacks]
+  # Entry three: the warnings
+  - kind: chapter
+    label: "Entry three"
+    title: "The warnings"
+    narration: "Entry three. The warnings."
+  - kind: stat
+    value: "18,000"
+    label: "parts in the Paige compositor"
+    narration: "The first warning was inside the machine. It had more than eighteen thousand parts, and it was highly unreliable."
+    fact: true
+    sources: [mtp, asme]
+  - kind: text
+    text: "Almost four tons."
+    narration: "It weighed almost four tons. Paige kept improving it, and kept needing more money. Over the years he went through four sets of backers."
+    fact: true
+    sources: [zacks]
+  - kind: quote
+    text: "An extraordinary compound of business thrift and commercial insanity"
+    attribution: "Mark Twain, on James Paige"
+    narration: "Twain would later describe Paige as an extraordinary compound of business thrift and commercial insanity."
+    fact: true
+    sources: [mtp]
+  - kind: date
+    value: "1886"
+    label: "The New-York Tribune tests Mergenthaler's Linotype"
+    narration: "The second warning had a name. Ottmar Mergenthaler's Linotype was a far simpler machine. Its operators could set type about five times faster than by hand, and in 1886 the New-York Tribune was already testing it."
+    fact: true
+    sources: [lienhard, loc]
+  - kind: compare
+    title: "By 1887"
+    items:
+      - {value: "Linotype", label: "on the market for three years"}
+      - {value: "Paige", label: "a production version, at last"}
+    narration: "By 1887, Paige finally had a production version. By then, the Linotype had been on the market for three years. Paige said his machine was sixty percent faster. It did not matter. The simpler machine was already in the print rooms."
+    fact: true
+    sources: [lienhard]
+  # Entry four: how the loss ran up
+  - kind: chapter
+    label: "Entry four"
+    title: "How the loss ran up"
+    narration: "Entry four. How the loss ran up."
+  - kind: milestones
+    short: true
+    title: "Twain's stake"
+    items:
+      - {value: "$5,000", label: "1880"}
+      - {value: "$50,000", label: "1887"}
+      - {value: "$3,000", label: "a month"}
+    narration: "Five thousand dollars became fifty thousand by 1887. As the main investor, he was paying in about three thousand dollars a month."
+    fact: true
+    sources: [uva-machine]
+  - kind: date
+    value: "5 January 1889"
+    label: "Twain watches a successful trial"
+    narration: "On the fifth of January 1889, he watched the machine work, and he went further in. That year he bought the rights to the machine outright. He called Paige the Shakespeare of mechanical invention."
+    fact: true
+    sources: [zacks, uva-machine]
+  - kind: text
+    text: "He also turned down Bell Telephone."
+    narration: "Paige was not his only bet. He lost money on an engraving process, a steam pulley and a watch company. And he turned down a chance to buy into Bell Telephone, though he had one of the first telephones in a private home."
+    fact: true
+    sources: [zacks]
+  - kind: text
+    text: "“A lingering suicide.”"
+    narration: "Meanwhile, the publishing firm that paid for it all was failing. After Grant's memoirs it signed a run of flops. Twain called it a lingering suicide."
+    fact: true
+    sources: [zacks]
+  - kind: date
+    value: "1891"
+    label: "The Clemens family leaves its Hartford house"
+    narration: "In 1891 the family moved out of their grand house in Hartford. Twain sold it twenty years later, for about a sixth of what he had put into it."
+    fact: true
+    sources: [zacks]
+  # Entry five: who paid
+  - kind: chapter
+    label: "Entry five"
+    title: "Who paid"
+    narration: "Entry five. Who paid."
+  - kind: date
+    short: true
+    value: "April 1894"
+    label: "Twain's firm fails, owing $80,000"
+    narration: "In April 1894 the firm failed. Twain owed about eighty thousand dollars to authors, bookbinders and a bank. On the advice of Henry Rogers of Standard Oil, he had already moved his assets into his wife's name."
+    fact: true
+    sources: [zacks]
+  - kind: text
+    text: "Sixty days at the Chicago Herald."
+    narration: "The machine had one last chance, a sixty-day trial at the Chicago Herald newspaper in 1894. It was its only commercial use. That autumn Rogers inspected it and concluded it had no commercial future."
+    fact: true
+    sources: [asme, mtp]
+  - kind: compare
+    title: "What did it cost him?"
+    items:
+      - {value: "$150,000+", label: "Mark Twain Project"}
+      - {value: "$300,000", label: "other biographers"}
+    narration: "What did the machine cost him in total? The Mark Twain Project puts it at more than one hundred and fifty thousand dollars. A 2004 biography puts it at three hundred thousand, including much of his wife Olivia's inheritance. The auditors disagree on the sum. They agree it was a fortune."
+    fact: true
+    sources: [mtp, wiki-paige]
+  - kind: text
+    text: "Paige died in poverty."
+    narration: "The inventor fared worse. James Paige's later inventions earned him nothing, and he died in poverty in Oak Forest, Illinois, in 1917."
+    fact: true
+    sources: [mtp]
+  - kind: stat
+    value: "122"
+    label: "shows in 71 cities"
+    narration: "Then he did the hard part. He went on a lecture tour around the world, a hundred and twenty-two shows in seventy-one cities, and earned enough to pay back every confirmed debt."
+    fact: true
+    sources: [zacks]
+  # Closing the account
+  - kind: quote
+    short: true
+    text: "There are two times in a man's life when he should not speculate: when he can't afford it, and when he can."
+    attribution: "Mark Twain, Following the Equator, 1897"
+    narration: "He wrote a book about that tour, Following the Equator. In it is this line. There are two times in a man's life when he should not speculate. When he can't afford it, and when he can."
+    fact: true
+    sources: [uva-equator]
+  - kind: text
+    short: true
+    text: "The better machine was not the one that won."
+    narration: "Close the account. Most of a fortune, and a bankruptcy. The wrong assumption, that the cleverest machine would win. It lost to the simpler one, which was already on sale. The only surviving Paige compositor sits in Twain's old house in Hartford."
+    fact: true
+    sources: [lienhard, asme, wiki-paige]
+  - kind: end
+    short: true
+    narration: "The account is closed. That was Fortune and Folly. You can check every figure in the description."

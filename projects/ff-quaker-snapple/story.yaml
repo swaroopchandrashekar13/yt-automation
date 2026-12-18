@@ -1,0 +1,237 @@
+# Fortune and Folly, planned 18 Dec 2026. Not rendered.
+# Thumbnail text options: A "$1.7B → $300M"   B "LOST $1.6M A DAY"
+# Search phrases it is written for: "billion dollar mistakes", "most expensive mistakes".
+# Not checked, so left out: the Snapple ad campaigns, Smithburg's own later
+# comments, and the exact day in December 1994 the purchase closed.
+id: ff-quaker-snapple
+channel: fortune-and-folly
+title: "The Billion Dollar Mistake: How Quaker Oats Lost $1.6 Million a Day on Snapple"
+short_title: "Bought for $1.7 billion. Sold for $300 million."
+summary: >
+  In late 1994 Quaker Oats paid 1.7 billion dollars for Snapple. Twenty-seven
+  months later it sold the company for 300 million. Three years after that,
+  the buyer sold it on for 1.45 billion. The same drinks, four prices, and one
+  assumption that did not hold.
+ai_disclosure: true
+tags: [quaker oats, snapple, billion dollar mistakes, most expensive mistakes, business history, mergers and acquisitions, gatorade, triarc]
+sources:
+  - id: ap-1997
+    title: "Quaker Oats to sell Snapple to Triarc (Associated Press), Roanoke Times, 28 March 1997, p. B-6"
+    url: https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1997/rt9703/970328/03280070.htm
+    accessed: 2026-12-18
+  - id: sec-8k
+    title: "Quaker Oats Company, Form 8-K on the completed sale of Snapple, 1997 (SEC EDGAR)"
+    url: https://www.sec.gov/Archives/edgar/data/0000081371/000008137197000006/0000081371-97-000006.txt
+    accessed: 2026-12-18
+  - id: peltz-1997
+    title: "James Peltz, Quaker sells Snapple for over $1bln loss, The Moscow Times, 1 April 1997"
+    url: https://www.themoscowtimes.com/archive/quaker-sells-snapple-for-over-1bln-loss
+    accessed: 2026-12-18
+  - id: bw-1997
+    title: "What Price The Snapple Debacle?, BusinessWeek (Bloomberg), 13 April 1997"
+    url: https://www.bloomberg.com/news/articles/1997-04-13/what-price-the-snapple-debacle
+    accessed: 2026-12-18
+  - id: idch
+    title: "The Quaker Oats Company, International Directory of Company Histories (Encyclopedia.com)"
+    url: https://encyclopedia.com/books/politics-and-business-magazines/quaker-oats-company
+    accessed: 2026-12-18
+  - id: fortune-thl
+    title: "Thomas H. Lee obituary, Fortune, 24 February 2023"
+    url: https://fortune.com/2023/02/24/thomas-h-lee-obituary-leveraged-buyout-legend-dead-at-78/
+    accessed: 2026-12-18
+  - id: cnn-2000
+    title: "Cadbury Schweppes to buy Snapple from Triarc, CNN Money, 18 September 2000"
+    url: https://money.cnn.com/2000/09/18/deals/cadbury/index.htm
+    accessed: 2026-12-18
+scenes:
+  # 0:00-0:15 hook: the price first, as the channel's script rules ask
+  - kind: compare
+    short: true
+    title: "Snapple"
+    items:
+      - {value: "$1.7 billion", label: "bought, 1994"}
+      - {value: "$300 million", label: "sold, 1997"}
+    narration: "In late 1994, Quaker Oats paid one point seven billion dollars for a company that made iced tea and fruit drinks. Twenty-seven months later, it sold the same company for three hundred million."
+    fact: true
+    sources: [ap-1997, peltz-1997]
+  - kind: stat
+    short: true
+    value: "$1.6 million"
+    label: "lost for every day Quaker owned Snapple"
+    narration: "By one reckoning, Quaker lost one point six million dollars for every day it owned the brand. This is how a well-run company talked itself into it."
+    fact: true
+    sources: [peltz-1997]
+  - kind: title
+    title: "Snapple"
+    subtitle: "The billion dollar mistake"
+    narration: "This is the account of Quaker Oats and Snapple."
+  # Entry one: what was bought
+  - kind: chapter
+    label: "Entry one"
+    title: "What was bought"
+    narration: "Entry one. What was bought."
+  - kind: date
+    value: "1992"
+    label: "Thomas H. Lee buys Snapple for $135 million"
+    narration: "Start with the price before Quaker. In 1992 the buyout firm of Thomas H. Lee bought it for one hundred and thirty-five million dollars, putting in only about twenty-eight million of its own money."
+    fact: true
+    sources: [fortune-thl]
+  - kind: text
+    text: "Two years later, it was for sale again."
+    narration: "Lee's firm pushed sales up fast. Two years later it was ready to sell, and the buyer was one of the best known food companies in America."
+    fact: true
+    sources: [fortune-thl]
+  - kind: stat
+    value: "$927 million"
+    label: "taken out by Thomas H. Lee's firm on the sale"
+    narration: "When Quaker paid, Lee's firm took out nine hundred and twenty-seven million dollars. A Forbes profile later put the return on its money at three hundred and thirty-four percent. Remember that figure. It is the first entry on the other side of this ledger."
+    fact: true
+    sources: [fortune-thl]
+  # Entry two: why it looked like a good idea
+  - kind: chapter
+    label: "Entry two"
+    title: "Why it looked sensible"
+    narration: "Entry two. Why it looked sensible."
+  - kind: date
+    value: "1983"
+    label: "Quaker buys Stokely-Van Camp, maker of Gatorade"
+    narration: "Quaker had done this before. In 1983 it bought Stokely-Van Camp, the maker of Gatorade. By 1987 Gatorade was Quaker's top seller."
+    fact: true
+    sources: [idch]
+  - kind: text
+    short: true
+    text: "If it worked once, why not twice?"
+    narration: "Quaker's chairman, William Smithburg, had turned Gatorade into a major success. He believed he could do the same with Snapple, partly by selling and marketing the two drinks together."
+    fact: true
+    sources: [peltz-1997]
+  - kind: stat
+    value: "$5.2 billion"
+    label: "Quaker's yearly sales"
+    narration: "Quaker was not a small company taking a wild gamble. It was the company of Quaker oats and Gatorade, and by 1996 its yearly sales were about five point two billion dollars. Snapple was meant to be its next great brand."
+    fact: true
+    sources: [peltz-1997]
+  - kind: stat
+    value: "just under $1 billion"
+    label: "Snapple's annual sales when Quaker bought it"
+    narration: "Snapple's annual sales were just under one billion dollars. Quaker paid one point seven billion. Analysts at the time thought the price was too high."
+    fact: true
+    sources: [idch]
+  # Entry three: who warned
+  - kind: chapter
+    label: "Entry three"
+    title: "The warnings"
+    narration: "Entry three. The warnings."
+  - kind: text
+    text: "Wall Street's estimate: about $1 billion too much."
+    narration: "Wall Street's verdict was that Quaker had overpaid, perhaps by about one billion dollars. And the market it was buying into was already changing."
+    fact: true
+    sources: [peltz-1997]
+  - kind: list
+    title: "What changed"
+    items:
+      - "Demand for the drinks slowed"
+      - "Coca-Cola backed Nestea"
+      - "PepsiCo backed Lipton"
+    narration: "Thirst for these drinks was slowing just as Quaker arrived. And the two biggest soft drink companies in the world moved in, Coca-Cola through Nestea and PepsiCo through Lipton."
+    fact: true
+    sources: [peltz-1997, idch]
+  # Entry four: how the loss ran up
+  - kind: chapter
+    label: "Entry four"
+    title: "How the loss ran up"
+    narration: "Entry four. How the loss ran up."
+  - kind: compare
+    title: "Two ways to sell a drink"
+    items:
+      - {value: "Gatorade", label: "cases in supermarkets"}
+      - {value: "Snapple", label: "single bottles in corner shops"}
+    narration: "Here was the assumption that did not hold. Gatorade was sold mainly through supermarkets. Snapple was usually sold one bottle at a time, in convenience stores. Putting the two together proved far harder than the plan expected."
+    fact: true
+    sources: [peltz-1997]
+  - kind: text
+    text: "Distribution problems. Failed campaigns."
+    narration: "Snapple was hurt by distribution problems, and by marketing campaigns that did not work. By early 1997, Snapple-related losses and charges had passed one hundred million dollars. By the end of 1996, it held only fifteen percent of its market."
+    fact: true
+    sources: [idch]
+  - kind: quote
+    text: "Put the snap back in Snapple"
+    attribution: "Quaker Oats, as reported by the Associated Press, March 1997"
+    narration: "Quaker promised to put the snap back in Snapple. Analysts said the effort to revive the brand was doomed from the start."
+    fact: true
+    sources: [ap-1997]
+  - kind: stat
+    value: "$550 million"
+    label: "Snapple's sales in 1996"
+    narration: "Its annual sales had fallen to about five hundred and fifty million dollars."
+    fact: true
+    sources: [ap-1997, peltz-1997]
+  - kind: text
+    text: "The Dow rose about 70%. Quaker's shares stood still."
+    narration: "While the Dow Jones average rose by roughly seventy percent, Quaker's own shares went nowhere. The deal also cut Quaker's credit rating and raised what it paid to borrow."
+    fact: true
+    sources: [bw-1997]
+  # Entry five: who ended up paying
+  - kind: chapter
+    label: "Entry five"
+    title: "Who paid"
+    narration: "Entry five. Who paid."
+  - kind: date
+    short: true
+    value: "27 March 1997"
+    label: "Quaker agrees to sell Snapple to Triarc"
+    narration: "On the twenty-seventh of March 1997, Quaker announced it would sell Snapple to Triarc, the owner of Arby's and RC Cola, for three hundred million dollars. The sale was completed on the twenty-second of May."
+    fact: true
+    sources: [ap-1997, sec-8k]
+  - kind: compare
+    title: "The market's verdict, 27 March 1997"
+    items:
+      - {value: "+25¢", label: "Quaker's shares, to $37.75"}
+      - {value: "+10%", label: "Triarc's shares, to $17.375"}
+    narration: "And the market's verdict on the day of the sale? Quaker's shares rose twenty-five cents. Triarc's rose ten percent. Investors were pleased to see Quaker let it go, and more pleased for the buyer."
+    fact: true
+    sources: [ap-1997]
+  - kind: stat
+    value: "$1.4 billion"
+    label: "Quaker's charge on the sale"
+    narration: "Quaker took a charge of one point four billion dollars. That year it reported a net loss of nine hundred and thirty million."
+    fact: true
+    sources: [idch, ap-1997]
+  - kind: quote
+    text: "This has been a disaster."
+    attribution: "John McMillin, Prudential Securities, 1997"
+    narration: "One analyst at Prudential Securities put it simply. This has been a disaster."
+    fact: true
+    sources: [peltz-1997]
+  - kind: text
+    text: "“The opportunity to be reborn.”"
+    narration: "A Lehman Brothers analyst said something that would turn out to matter. Snapple, he said, now had the opportunity to be reborn under Triarc. Triarc was run by Nelson Peltz and Peter May, and it already owned another drinks brand, Mistic."
+    fact: true
+    sources: [ap-1997, peltz-1997]
+  - kind: date
+    value: "October 1997"
+    label: "Smithburg is replaced as chairman"
+    narration: "The deal also cost William Smithburg his job. In October 1997 he was replaced as chairman and chief executive by Robert Morrison."
+    fact: true
+    sources: [idch]
+  # The twist: the same brand, sold again
+  - kind: milestones
+    short: true
+    title: "The same company, four prices"
+    items:
+      - {value: "$135M", label: "1992"}
+      - {value: "$1.7B", label: "1994"}
+      - {value: "$300M", label: "1997"}
+      - {value: "$1.45B", label: "2000"}
+    narration: "And then the twist. In September 2000, Triarc sold Snapple to Cadbury Schweppes for one point four five billion dollars, in cash and debt. The same drinks had been worth a fortune, then very little, then a fortune again."
+    fact: true
+    sources: [fortune-thl, ap-1997, cnn-2000]
+  # Closing the account
+  - kind: text
+    short: true
+    text: "The drink was not the mistake. The plan was."
+    narration: "So the brand was not worthless. What failed was the idea that Snapple could be run like Gatorade. Final figure, a charge of one point four billion dollars. The wrong assumption, that what worked once would work the same way twice."
+    fact: true
+    sources: [idch, peltz-1997]
+  - kind: end
+    short: true
+    narration: "The account is closed. That was Fortune and Folly. You can check every figure in the description."

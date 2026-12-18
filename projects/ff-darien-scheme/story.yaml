@@ -1,0 +1,223 @@
+# Fortune and Folly, planned 18 Dec 2026. Not rendered.
+# Thumbnail text options: A "A NATION BET IT ALL"   B "£400,000. GONE."
+# Search phrases it is written for: "biggest financial mistakes in history", "most expensive mistakes".
+# Sources disagree on how much of Scotland's money it was (a fifth, a quarter
+# of liquid capital, about half), so the script gives the range, not one figure.
+# Not checked, so left out: the interest paid to shareholders under the Treaty
+# of Union, William Paterson's family losses, and exact death counts per voyage.
+id: ff-darien-scheme
+channel: fortune-and-folly
+title: "The Biggest Financial Mistake in History? How Scotland Lost a Fortune in Panama"
+short_title: "The colony that cost Scotland a fortune"
+summary: >
+  In 1696 Scots of every rank put £400,000 into one company and one plan: a
+  trading colony on the Isthmus of Panama. Within four years the colony was
+  gone, more than 2,000 people were dead and much of a nation's savings had
+  vanished. Eleven years later, part of the bill was settled in the Treaty of Union.
+ai_disclosure: true
+tags: [darien scheme, scotland, biggest financial mistakes in history, most expensive mistakes, company of scotland, panama, act of union, economic history]
+sources:
+  - id: natwest
+    title: "The Company of Scotland Trading to Africa and the Indies, NatWest Group Heritage Hub"
+    url: https://www.natwestgroup.com/heritage/companies/company-of-scotland-trading-to-africa-and-the-indies.html
+    accessed: 2026-12-18
+  - id: nms
+    title: "The Darien scheme, National Museums Scotland"
+    url: https://www.nms.ac.uk/discover-catalogue/the-darien-scheme
+    accessed: 2026-12-18
+  - id: nts
+    title: "A vision of New Caledonia at Gladstone's Land, National Trust for Scotland"
+    url: https://nts.org.uk/stories/a-vision-of-new-caledonia-at-gladstones-land
+    accessed: 2026-12-18
+  - id: uoe
+    title: "Investing in Colonialism, Dreams of Darien exhibition, University of Edinburgh"
+    url: https://exhibitions.ed.ac.uk/exhibitions/dreams-of-darien/investing-in-colonialism
+    accessed: 2026-12-18
+  - id: wiki
+    title: "Darien scheme, Wikipedia (for the one-fifth estimate, citing The Guardian 2007 and Hidalgo 2001)"
+    url: https://en.wikipedia.org/wiki/Darien_scheme
+    accessed: 2026-12-18
+scenes:
+  # 0:00-0:15 hook: the sum, who signed, what it became
+  - kind: stat
+    short: true
+    value: "£400,000"
+    label: "subscribed in Scotland, 1696"
+    narration: "In 1696, the people of Scotland signed their names for four hundred thousand pounds. Lords, merchants, professors, whole towns. All of it went into one company, and one idea."
+    fact: true
+    sources: [natwest, nts]
+  - kind: text
+    short: true
+    text: "Four years later, it was gone."
+    narration: "Four years later the idea had failed, more than two thousand people were dead, and a large part of a nation's savings had gone with them."
+    fact: true
+    sources: [nms, nts]
+  - kind: title
+    title: "Darien"
+    subtitle: "The colony that cost a country"
+    narration: "This is the account of the Darien scheme."
+  # Entry one: what was bought
+  - kind: chapter
+    label: "Entry one"
+    title: "What was bought"
+    narration: "Entry one. What was bought."
+  - kind: date
+    value: "26 June 1695"
+    label: "The Company of Scotland is created by Act of Parliament"
+    narration: "On the twenty-sixth of June 1695, the Scottish Parliament created the Company of Scotland Trading to Africa and the Indies. Its capital was set at six hundred thousand pounds, half to be raised in London and half in Scotland."
+    fact: true
+    sources: [natwest]
+  - kind: text
+    text: "A colony on the Isthmus of Panama."
+    narration: "The plan, pushed hard by the merchant William Paterson, was a trading colony at Darien, on the narrow neck of land between the Atlantic and the Pacific."
+    fact: true
+    sources: [nts, natwest]
+  # Entry two: why it looked sensible
+  - kind: chapter
+    label: "Entry two"
+    title: "Why it looked sensible"
+    narration: "Entry two. Why it looked sensible."
+  - kind: text
+    text: "England had its East India Company. Scotland wanted its own."
+    narration: "England already had the East India Company and its trade. The new company was meant to give Scotland a foreign trade of its own, in Africa, the Indies and the Americas."
+    fact: true
+    sources: [natwest]
+  - kind: text
+    text: "Then London pulled out."
+    narration: "But the East India Company feared for its monopoly. Its directors lobbied King William and the English Parliament, and the English investors quickly withdrew their money."
+    fact: true
+    sources: [natwest]
+  - kind: date
+    short: true
+    value: "August 1696"
+    label: "£400,000 subscribed, all in Scotland"
+    narration: "So Scotland paid for it alone. A revised target of four hundred thousand pounds was fully subscribed in Scotland by August 1696."
+    fact: true
+    sources: [natwest]
+  - kind: text
+    text: "Subscription books in Edinburgh, Glasgow and Ayr."
+    narration: "Subscription books were opened in Edinburgh, on the High Street, and in Glasgow and Ayr. Anyone could sign, for at least one hundred pounds and no more than three thousand."
+    fact: true
+    sources: [uoe, nms]
+  - kind: stat
+    value: "£200"
+    label: "four times a professor's yearly salary"
+    narration: "Subscriptions came from landowners and aristocrats to the middle classes. One Edinburgh professor, James Gregory, put in two hundred pounds, about four times his fixed yearly salary."
+    fact: true
+    sources: [uoe]
+  - kind: text
+    text: "Merchants, directors, colleges."
+    narration: "The lists read like a directory of the country. Sir John Maxwell of Pollok sat among the directors. An Edinburgh merchant, John Sumervaill, signed up. So did the Royal College of Physicians, and the principal of Glasgow's college."
+    fact: true
+    sources: [nts, uoe]
+  - kind: list
+    title: "How much of Scotland's money?"
+    items:
+      - "About a fifth of its wealth"
+      - "A quarter of its liquid capital"
+      - "Roughly half its available capital"
+    narration: "How much of the country's money was that? The estimates differ. A fifth of its wealth. A quarter of its liquid capital. Roughly half of the capital available. Whichever figure you take, it was a national bet."
+    fact: true
+    sources: [wiki, nms, nts]
+  # Entry three: the warnings
+  - kind: chapter
+    label: "Entry three"
+    title: "The warnings"
+    narration: "Entry three. The warnings."
+  - kind: text
+    text: "Spain claimed the land. England would not help."
+    narration: "The warnings were political. King William wanted to stay on good terms with Spain, which claimed the land. A royal proclamation told England's colonies not to supply the Scottish settlement."
+    fact: true
+    sources: [natwest, nms, wiki]
+  # Entry four: how the loss ran up
+  - kind: chapter
+    label: "Entry four"
+    title: "How the loss ran up"
+    narration: "Entry four. How the loss ran up."
+  - kind: date
+    value: "July 1698"
+    label: "Five ships leave Leith with about 1,200 people"
+    narration: "In July 1698, five ships left Leith with about twelve hundred people. They reached Darien in November and named the colony New Caledonia."
+    fact: true
+    sources: [natwest, nms, nts]
+  - kind: text
+    text: "Fifty cannons. No fresh water."
+    narration: "They built a settlement called New Edinburgh, and a fort, Fort Saint Andrew, armed with fifty cannons. It had no fresh water."
+    fact: true
+    sources: [wiki]
+  - kind: text
+    text: "Combs and trinkets."
+    narration: "The plan depended on trade. But the colonists had brought goods such as combs and other trinkets, and the local people would not trade for them."
+    fact: true
+    sources: [wiki]
+  - kind: stat
+    value: "10 a day"
+    label: "settlers dying at the worst point"
+    narration: "Then came the fever. At its worst, ten settlers were dying every day."
+    fact: true
+    sources: [wiki]
+  - kind: text
+    text: "Abandoned after eight months."
+    narration: "The colony was abandoned in July 1699, after about eight months. Fewer than three hundred of the first twelve hundred survived, and only one ship made it back to Scotland. The help they had been promised proved, as one museum puts it, too little and too late."
+    fact: true
+    sources: [natwest, nts, nms]
+  - kind: text
+    short: true
+    text: "The second fleet sailed before the news arrived."
+    narration: "And here is the cruellest line in the ledger. A second expedition set out in 1699, before news of the abandonment reached Scotland. More than a thousand people sailed to a colony that no longer existed."
+    fact: true
+    sources: [nts, nms, natwest]
+  - kind: date
+    value: "1700"
+    label: "Darien is abandoned for the last time"
+    narration: "They rebuilt, were besieged by Spanish forces, and left for the last time in the spring of 1700. Of about two thousand five hundred settlers, only a few hundred survived."
+    fact: true
+    sources: [natwest, nms, wiki]
+  - kind: text
+    text: "Company directors planned to use enslaved labour."
+    narration: "There is another side to this account. The company's directors and colonists supported using enslaved labour, and two company ships did carry enslaved people across the Indian Ocean. Had the colony succeeded, it would likely have displaced the Indigenous people of Darien."
+    fact: true
+    sources: [uoe]
+  # Entry five: who paid
+  - kind: chapter
+    label: "Entry five"
+    title: "Who paid"
+    narration: "Entry five. Who paid."
+  - kind: text
+    text: "The Darien Chest"
+    narration: "You can still see one piece of the company today. In the National Museum of Scotland stands the Darien Chest, the iron strongbox that held the company's money and papers."
+    fact: true
+    sources: [nms]
+  - kind: stat
+    value: "2,000+"
+    label: "lives lost"
+    narration: "The first cost was in lives. More than two thousand people died as a result of the scheme."
+    fact: true
+    sources: [nms, nts]
+  - kind: text
+    text: "The money was lost. Much of it was never accounted for."
+    narration: "The second was money. The four hundred thousand pounds was lost, and much of the company's capital was embezzled and never recovered. The failure nearly bankrupted the Scottish economy."
+    fact: true
+    sources: [nts, natwest]
+  - kind: stat
+    short: true
+    value: "£398,085 10s"
+    label: "the Equivalent, Treaty of Union, 1707"
+    narration: "Then came the Union of 1707. The treaty included a payment to Scotland called the Equivalent, three hundred and ninety-eight thousand and eighty-five pounds, ten shillings. Part of it compensated those who had lost money in Darien."
+    fact: true
+    sources: [nms, natwest]
+  - kind: text
+    text: "The debt holders later founded a bank."
+    narration: "Many were paid not in cash but in debentures. In 1724 their holders formed the Equivalent Company, and that company went on to create the Royal Bank of Scotland."
+    fact: true
+    sources: [natwest]
+  # Closing the account
+  - kind: text
+    short: true
+    text: "The plan needed allies it did not have."
+    narration: "Close the account. Four hundred thousand pounds, more than two thousand lives, and part of the bill settled in the Treaty of Union. The assumption that failed, that a small country could open a trade route that England, Spain and a monopoly company were all set against."
+    fact: true
+    sources: [natwest, nms]
+  - kind: end
+    short: true
+    narration: "The account is closed. That was Fortune and Folly. You can check every figure in the description."
