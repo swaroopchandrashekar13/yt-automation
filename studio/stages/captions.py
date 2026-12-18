@@ -50,10 +50,12 @@ def write_srt(all_cues, path: Path) -> None:
     lines = []
     for i, (a, b, text) in enumerate(all_cues, 1):
         lines += [str(i), f"{_ts(a, ',')} --> {_ts(b, ',')}", text, ""]
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_ass(all_cues, path: Path, font_name: str, width: int, height: int, text_hex: str) -> None:
+def write_ass(all_cues, path: Path, font_name: str, width: int, height: int, text_hex: str, style: dict | None = None) -> None:
+    """style (a channel's look.captions): case: upper, align: left, weight: bold, slant: italic, box: true, low: true."""
+    style = style or {}
     r, g, b = text_hex[1:3], text_hex[3:5], text_hex[5:7]
     colour = f"&H00{b}{g}{r}".upper()
     vertical = height > width
@@ -61,6 +63,15 @@ def write_ass(all_cues, path: Path, font_name: str, width: int, height: int, tex
     size = int(min(width, height) * (0.058 if vertical else 0.04))
     margin = int(height * (0.27 if vertical else 0.135))
     side = int(width * (0.07 if vertical else 0.12))
+    if style.get("low") and not vertical:
+        margin = int(height * 0.07)
+    left = style.get("align") == "left"
+    if left:
+        side = int(width * (0.08 if vertical else 0.088))
+    bold, italic = (-1 if style.get("weight") == "bold" else 0), (-1 if style.get("slant") == "italic" else 0)
+    border, outline = (3, max(2, size // 6)) if style.get("box") else (1, max(1, size // 22))
+    if style.get("case") == "upper":
+        all_cues = [(a, b, t.upper()) for a, b, t in all_cues]
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -69,10 +80,10 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{size},{colour},{colour},&H64000000,&H96000000,0,0,0,0,100,100,0,0,1,{max(1, size // 22)},{max(1, size // 18)},2,{side},{side},{margin},1
+Style: Default,{font_name},{size},{colour},{colour},&H64000000,&H96000000,{bold},{italic},0,0,100,100,0,0,{border},{outline},{0 if style.get("box") else max(1, size // 18)},{1 if left else 2},{side},{side},{margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events = [f"Dialogue: 0,{_ts(a, '.')},{_ts(b, '.')},Default,,0,0,0,,{{\\fad(120,120)}}{t}" for a, b, t in all_cues]
-    path.write_text(head + "\n".join(events) + "\n")
+    path.write_text(head + "\n".join(events) + "\n", encoding="utf-8")

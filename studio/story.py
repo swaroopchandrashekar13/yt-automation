@@ -35,6 +35,7 @@ class Scene:
     sources: list[str] = field(default_factory=list)
     items: list = field(default_factory=list)   # list / compare / milestones: text or {value, label}
     short: bool = False    # include this scene in the vertical Short
+    short_only: bool = False   # only in the Short: a story can have a Short written as one. These come last in the list
     hold: float = 0.0      # extra seconds to linger on the scene after the narration
 
     def item(self, i: int) -> dict:
@@ -53,6 +54,14 @@ class Story:
     summary: str = ""
     ai_disclosure: bool = True
     tags: list[str] = field(default_factory=list)
+    # Per-video YouTube answers that only the owner decides. Leave a key out (or null)
+    # and the upload leaves it unset, so YouTube Studio asks you before you publish.
+    #   made_for_kids: true | false     altered_content: true | false
+    youtube: dict = field(default_factory=dict)
+    # Your own finished thumbnail (for example a Canva export), as a file name in the
+    # story's folder: thumbnail: thumbnail.png. Leave it out and one is drawn for you.
+    thumbnail: str = ""
+    short_title: str = ""  # the Short's own title; blank uses the story's title
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
@@ -62,12 +71,22 @@ class Story:
         assert self.path is not None
         return self.path.parent
 
+    @property
+    def thumbnail_file(self) -> Path | None:
+        """The story's own thumbnail image, or None when the pipeline should draw one."""
+        if not self.thumbnail or self.path is None:
+            return None
+        return self.folder / self.thumbnail
+
     def source(self, source_id: str) -> Source | None:
         return next((s for s in self.sources if s.id == source_id), None)
 
     def short_scenes(self, max_seconds: float = 58.0, words_per_second: float = 2.6) -> list[int]:
         """Scene indexes for the vertical Short. Scenes marked short: true win; otherwise the
         opening, the numbers and quotes, and the ending, trimmed to about max_seconds."""
+        own = [i for i, s in enumerate(self.scenes) if s.short_only]
+        if own:
+            return own
         marked = [i for i, s in enumerate(self.scenes) if s.short]
         if marked:
             return marked
@@ -84,9 +103,13 @@ class Story:
                 chosen.append(i)
         return sorted(set(chosen))
 
+    def main_scenes(self) -> list[int]:
+        """Scene indexes for the full video."""
+        return [i for i, s in enumerate(self.scenes) if not s.short_only]
+
     @property
     def word_count(self) -> int:
-        return sum(len(s.narration.split()) for s in self.scenes)
+        return sum(len(s.narration.split()) for s in self.scenes if not s.short_only)
 
 
 def _known(cls, data: dict, where: str) -> dict:
@@ -98,14 +121,59 @@ def _known(cls, data: dict, where: str) -> dict:
     return data
 
 
+YOUTUBE_ANSWERS = ("made_for_kids", "altered_content")
+
+
+def check_youtube_answers(raw) -> dict:
+    """The youtube: block of a story. Only true, false or null (unanswered) are accepted."""
+    if raw in (None, ""):
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError("youtube: should be a set of fields such as made_for_kids: false")
+    extra = sorted(set(raw) - set(YOUTUBE_ANSWERS))
+    if extra:
+        raise ValueError(f"youtube: unknown field{'s' if len(extra) > 1 else ''} {', '.join(extra)} "
+                         f"(allowed: {', '.join(YOUTUBE_ANSWERS)})")
+    out = {}
+    for key, value in raw.items():
+        if value is not None and not isinstance(value, bool):
+            raise ValueError(f"youtube.{key} should be true, false or left out, not {value!r}")
+        if value is not None:
+            out[key] = value
+    return out
+
+
+THUMBNAIL_TYPES = (".png", ".jpg", ".jpeg")
+
+
+def check_thumbnail(raw, folder: Path) -> str:
+    """The thumbnail: field of a story: an image file inside the story's own folder."""
+    if raw in (None, ""):
+        return ""
+    name = str(raw).strip()
+    rel = Path(name)
+    if rel.anchor or ".." in rel.parts:  # anchor: also catches /tmp/x.png on Windows
+        raise ValueError(f"thumbnail: should be a file in the story's folder, such as thumbnail.png, not {name}")
+    if rel.suffix.lower() not in THUMBNAIL_TYPES:
+        raise ValueError(f"thumbnail: should be a PNG or JPG file, not {name}")
+    if not (Path(folder) / rel).is_file():
+        raise ValueError(f"thumbnail: {name} was not found next to story.yaml")
+    return rel.as_posix()
+
+
 def load_story(path: Path) -> Story:
-    data = yaml.safe_load(Path(path).read_text())
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("The story file should be a set of fields such as id, channel, title and scenes.")
     sources = [Source(**_known(Source, s, f"source {i}")) for i, s in enumerate(data.pop("sources", None) or [], 1)]
     scenes = [Scene(**_known(Scene, s, f"scene {i}")) for i, s in enumerate(data.pop("scenes", None) or [], 1)]
     data["tags"] = [str(t) for t in data.get("tags") or []]
+    data["youtube"] = check_youtube_answers(data.get("youtube"))
+    data["thumbnail"] = check_thumbnail(data.get("thumbnail"), Path(path).parent)
     _known(Story, data | {"sources": 0, "scenes": 0, "path": 0}, "story")
+    first_own = next((i for i, s in enumerate(scenes) if s.short_only), len(scenes))
+    if any(not s.short_only for s in scenes[first_own:]):
+        raise ValueError("Scenes with short_only: true should come after all the others")
     for key in ("accessed",):
         for s in sources:
             s.accessed = str(s.accessed)
@@ -117,4 +185,6 @@ def save_story(story: Story) -> None:
 
     data = asdict(story)
     data.pop("path")
-    story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+    if not data.get("thumbnail"):
+        data.pop("thumbnail", None)
+    story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")

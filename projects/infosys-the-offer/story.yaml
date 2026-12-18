@@ -8,6 +8,7 @@ summary: >
   whether to sell it for one million dollars. This is the story of the years
   before that meeting, and what happened after it.
 ai_disclosure: true
+thumbnail: thumbnail.png   # chosen Canva design, 1280x720
 tags: [infosys, narayana murthy, sudha murty, startup, india, business history]
 sources:
   - id: wiki-infosys

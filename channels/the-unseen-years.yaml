@@ -6,6 +6,7 @@ palette:
   bg: "#15171A"
   text: "#EFE6D2"
   accent: "#D98E2B"
+  mark: "#A9650F"        # the channel's colour on the dashboard
   muted: "#4A5A6A"
 fonts:
   title: brand/fonts/Fraunces.ttf
@@ -25,3 +26,50 @@ music:
 transition: fade         # fade | fadeblack | dissolve | smoothleft | wipeleft
 shorts:
   enabled: true
+youtube:
+  category_id: 27          # Education. Uploads are always Private; you publish in YouTube Studio.
+  default_language: en
+look:
+  layout: centred        # centred | stark | ledger: how every scene is composed (studio/stages/looks.py)
+  motion: zoom           # zoom | push | drift
+  captions: {}           # sentence case, centred, no box
+thumbnail:
+  style: spotlight       # spotlight | headline | account. A thumbnail.png in the story's folder wins over this.
+length:
+  min_minutes: 6
+  max_minutes: 9
+cadence:
+  per_week: 2            # how many new videos to start a week
+  max_waiting_review: 4  # stop starting new ones while this many wait for you in YouTube Studio
+wording:
+  sign_off: "The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is in the description."
+  chapter_label: "Part {n}"
+script:
+  about: "the years before a famous founder made it: the jobs, debts and rejections that came before anyone was watching"
+  tone: "warm, patient and curious, like a good biography read aloud; dry understatement rather than drama"
+  opening: "with the person at an ordinary low point, giving their age and the year, before saying who they became"
+  structure: "year by year; each section is one stretch of years with its place, its work and its setback, and the year is said aloud"
+  ending: "on the last quiet day before things changed, then one sentence on what those years had already taught them"
+  research: "dates, ages, addresses, wages, debts, rejections and failed ventures before success, from biographies, interviews, company records and newspapers of the time"
+# The topic pool. The queue works down this list; add to the end. Each topic is made once.
+topics:
+  - title: "Harland Sanders before Kentucky Fried Chicken"
+    angle: "Four decades of jobs, a service station in Corbin, and starting again in his sixties when the road moved"
+  - title: "Soichiro Honda before the motorcycle"
+    angle: "The piston rings Toyota turned down, going back to school, and a factory lost to war and an earthquake"
+  - title: "Walt Disney before Mickey Mouse"
+    angle: "Laugh-O-Gram's bankruptcy in Kansas City and the rabbit he did not own"
+  - title: "Madam C. J. Walker before the fortune"
+    angle: "Nearly two decades as a washerwoman in St. Louis before selling her first tin"
+  - title: "Milton Hershey before the chocolate bar"
+    angle: "Candy businesses that failed in Philadelphia and New York, and the caramels that came first"
+  - title: "Sam Walton before Walmart"
+    angle: "The store in Newport, Arkansas that he built up and lost because of one line in a lease"
+  - title: "Momofuku Ando before instant noodles"
+    angle: "Jail, a failed credit association, and a year of experiments in a backyard shed at 47"
+  - title: "Masaru Ibuka and Akio Morita before Sony was Sony"
+    angle: "A bombed department store, a rice cooker that did not work, and a tape recorder nobody wanted"
+  - title: "Ray Kroc before McDonald's"
+    angle: "Thirty years of selling paper cups and milkshake mixers before he saw the stand in San Bernardino"
+  - title: "Dhirubhai Ambani before Reliance"
+    angle: "The clerk's years in Aden and the one-room yarn office in Bombay"

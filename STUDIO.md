@@ -30,7 +30,8 @@ It costs nothing to run. No paid service is called.
 
 ## Set up (once)
 
-You need Python 3.11 or newer and FFmpeg (ffmpeg.org lists builds for
+On Windows, follow [WINDOWS.md](WINDOWS.md): one script sets up both repos.
+Elsewhere you need Python 3.11 or newer and FFmpeg (ffmpeg.org lists builds for
 Windows, Mac and Linux).
 
 ```
@@ -49,8 +50,10 @@ half on a 4-core computer.
 
 ## Using the dashboard
 
-- **Overview** shows what needs you: videos ready for review, in production,
-  approved, and ones that need a fix.
+- **Production** is the front page: every channel's videos and the stage each one
+  is at. See [PRODUCTION.md](PRODUCTION.md).
+- **Stories** lists every story: ready for review, in production, approved, and
+  ones that need a fix.
 - **New story** starts a story from its sources.
 - **Edit story** is a text editor with live checks on the right.
 - **Preview storyboard** draws every scene in a few seconds, without narration,
@@ -58,7 +61,7 @@ half on a 4-core computer.
 - **Generate** runs the whole pipeline in the background. You can close the
   page; progress is saved. Renders queue and run one at a time, and the
   page shows each one's place in the queue.
-- **Render all waiting** on the overview queues every story that has no
+- **Render all waiting** on the Stories page queues every story that has no
   video yet and no problems to fix.
 - **Review**: Approve, Request changes (with a note) or Reject. Approving
   doesn't publish.
@@ -89,7 +92,9 @@ Every scene can have `narration`, an optional `speak` line for how the voice
 should pronounce it, `fact: true`, `sources: [ids]`, `hold` (extra seconds on
 screen, up to 10) and `short: true` to put it in the Short. If no scene is
 marked, the Short takes the opening, the closing and the strongest number,
-date and quote scenes. A story can also list `tags`. A misspelled field is
+date and quote scenes. A Short can also be written as its own piece: scenes with
+`short_only: true`, after all the others, appear only there, and `short_title` is its title.
+Stories from the production queue do this. A story can also list `tags`. A misspelled field is
 reported by name, so typos don't pass silently.
 
 `tests/fixtures/showcase/story.yaml` uses every scene kind.
@@ -98,7 +103,8 @@ reported by name, so typos don't pass silently.
 
 `channels/*.yaml` holds each channel's name, handle, palette, fonts, motif,
 voice, transition (`fade`, `fadeblack`, `dissolve`, `slideleft`, and others
-listed in `studio/config.py`), music and Shorts setting. Kokoro voice names
+listed in `studio/config.py`), music and Shorts setting, and the layout, length,
+cadence, script brief and topic pool described in [PRODUCTION.md](PRODUCTION.md). Kokoro voice names
 start with `a` (American) or `b` (British); change `voice:` to try another.
 
 For music, set `generate:` to a mood (`warm`, `tense` or `minimal`) for an
@@ -112,19 +118,44 @@ same check.
 ## Command line
 
 ```
+python -m studio doctor                       # check tools, voice model, Creator OS, YouTube connections
+python -m studio queue [start|stop]           # the production queue
 python -m studio list
 python -m studio check dyson-trailer
 python -m studio storyboard dyson-trailer
 python -m studio render dyson-trailer
 python -m studio channels                     # check every channel profile
 python -m studio render-all --channel the-unseen-years
+python -m studio make dyson-trailer           # render, then upload the video and Short as Private
+python -m studio make --from-creator-os <run id or pack.json> --channel hard-light
+python -m studio connect the-unseen-years     # one YouTube token per channel (see WINDOWS.md)
+python -m studio youtube                      # connections and today's quota
+python -m studio upload dyson-trailer [--only main|short]
+python -m studio uploads [--channel hard-light]
 python -m pytest                              # includes a full render per channel
 ```
 
+## YouTube uploads
+
+Uploads always go up as **Private** with nothing scheduled; that is hard-coded.
+Each channel profile has its own token, checked against the profile's handle
+before every upload, and Fatal Flaws (@fatalflawsdocs) is blocked in the code.
+Made-for-kids and YouTube's altered-content question stay unset unless the story's
+`youtube:` block answers them. Setup and the OAuth client steps are in
+[WINDOWS.md](WINDOWS.md).
+
+## One story format for both repos
+
+Creator OS (ai-creator-os) researches and fact-checks; the studio renders. Its
+`creator-os export-story` command, or `python -m studio make --from-creator-os`,
+turns a Creator OS run or research pack into a studio `story.yaml`. Only verified
+facts with a source come across; anything else is dropped and listed at the top
+of the file.
+
 ## Not built yet
 
-- Uploading to YouTube. It needs your channel connected through Google's API,
-  and stays behind your approval.
-- Script drafting with a writing model (a free local one, or a paid one if you
-  approve a budget).
+- Publishing from the studio. You publish in YouTube Studio; the studio only
+  uploads Private.
+- Script drafting with a writing model in the studio itself (Creator OS does this;
+  bring its stories over with `make --from-creator-os`).
 - Licensed stock footage and archive images.

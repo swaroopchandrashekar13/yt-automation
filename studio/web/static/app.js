@@ -61,6 +61,13 @@ async function publish(pid) {
   toast(data.error || "Done");
 }
 
+async function uploadPrivate(pid, btn) {
+  btn.disabled = true; btn.textContent = "Uploading…";
+  const { ok, data } = await api(`/api/projects/${pid}/upload`);
+  if (!ok) { btn.disabled = false; btn.textContent = "Upload as Private"; toast(data.error || "Couldn't start the upload"); return; }
+  toast("Uploading as Private. The Uploads page shows the video IDs when it finishes.");
+}
+
 async function renderAll(btn, channel) {
   btn.disabled = true;
   const { ok, data } = await api(`/api/render-all${channel ? "?channel=" + encodeURIComponent(channel) : ""}`);

@@ -39,3 +39,47 @@ def run_setup() -> None:
         print(f"ok      {name}")
     print("ok      ffmpeg" if shutil.which("ffmpeg") else "missing ffmpeg: install it and make sure it's on your PATH")
     print("\nSetup finished. Start the dashboard with:  python -m studio serve")
+
+
+def doctor() -> bool:
+    """Checks everything the studio needs on this computer and says how to fix what's missing."""
+    import importlib
+    import sys
+
+    from .stages import voice
+    from .youtube import auth
+
+    ok = True
+
+    def line(good: bool, what: str, fix: str = "") -> None:
+        nonlocal ok
+        ok &= good
+        print(f"{'ok     ' if good else 'MISSING'} {what}" + ("" if good or not fix else f"\n        -> {fix}"))
+
+    line(sys.version_info >= (3, 11), f"Python {sys.version.split()[0]}", "install Python 3.11 or newer from python.org")
+    for mod in ("fastapi", "uvicorn", "yaml", "PIL", "numpy", "soundfile", "kokoro_onnx",
+                "googleapiclient", "google_auth_oauthlib"):
+        try:
+            importlib.import_module(mod)
+            line(True, f"package {mod}")
+        except ImportError:
+            line(False, f"package {mod}", "pip install -r requirements.txt")
+    line(shutil.which("ffmpeg") is not None, "ffmpeg", "winget install --id Gyan.FFmpeg -e  (then open a new terminal)")
+    line(voice.espeak_ready(), "espeak-ng (draft voice, only used when Kokoro isn't set up)",
+         "winget install --id eSpeak-NG.eSpeak-NG -e  (optional)")
+    line(voice.kokoro_ready(), f"Kokoro voice model in {config.MODELS_DIR}", "python -m studio setup")
+    try:
+        importlib.import_module("creator_os.studio_export")
+        line(True, "Creator OS (for make --from-creator-os)")
+    except ImportError:
+        print("note    Creator OS isn't installed here; only needed for make --from-creator-os")
+    secrets = auth.client_secrets_file()
+    line(secrets.exists(), f"OAuth client file {secrets}", "see WINDOWS.md, 'Connect your channels' (needed only to upload)")
+    for slug, st in auth.status().items():
+        if st["problem"]:
+            line(False, f"YouTube token for {st['name']}: {st['problem']}", f"python -m studio connect {slug}")
+        elif st["connected"]:
+            line(True, f"YouTube token for {st['name']} ({st['identity']['handle']})")
+        else:
+            print(f"note    {st['name']} isn't connected to YouTube (python -m studio connect {slug})")
+    return ok

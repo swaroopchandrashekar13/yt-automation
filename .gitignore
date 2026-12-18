@@ -5,3 +5,7 @@ models/
 output/
 .pytest_cache/
 projects/*/.check.yaml
+# OAuth client and per-channel tokens: never commit
+secrets/
+*.egg-info/
+studio.env

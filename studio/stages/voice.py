@@ -23,8 +23,23 @@ def kokoro_ready() -> bool:
     return (config.MODELS_DIR / KOKORO_MODEL).exists() and (config.MODELS_DIR / KOKORO_VOICES).exists()
 
 
+def espeak_path() -> str | None:
+    """espeak-ng on the PATH, or where the Windows installer puts it (it doesn't add itself to PATH)."""
+    import os
+
+    found = shutil.which("espeak-ng")
+    if found:
+        return found
+    for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)")):
+        if base:
+            exe = Path(base) / "eSpeak NG" / "espeak-ng.exe"
+            if exe.exists():
+                return str(exe)
+    return None
+
+
 def espeak_ready() -> bool:
-    return shutil.which("espeak-ng") is not None
+    return espeak_path() is not None
 
 
 def engine_status() -> dict:
@@ -61,7 +76,7 @@ def _kokoro_say(text: str, path: Path, voice: str, speed: float) -> None:
 
 def _espeak_say(text: str, path: Path, speed: float) -> None:
     raw = path.with_suffix(".raw.wav")
-    subprocess.run(["espeak-ng", "-v", "en-gb+m3", "-s", str(int(150 * speed)), "-w", str(raw), text],
+    subprocess.run([espeak_path() or "espeak-ng", "-v", "en-gb+m3", "-s", str(int(150 * speed)), "-w", str(raw), text],
                    check=True, capture_output=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-ar", str(SAMPLE_RATE), "-ac", "1", str(path)],
                    check=True)

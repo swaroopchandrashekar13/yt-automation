@@ -111,3 +111,9 @@ h2 { font-size: 16px; margin: 0 0 14px; }
 .short-col { display: flex; flex-direction: column; gap: 6px; align-items: center; }
 .player.short { aspect-ratio: 9 / 16; width: 100%; background: #000; }
 @media (max-width: 900px) { .players.with-short { grid-template-columns: 1fr; } .player.short { max-width: 260px; } }
+
+/* uploads */
+table.uploads { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.uploads th { text-align: left; font-weight: 500; color: var(--text-2); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.uploads td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.uploads a { color: var(--accent); }

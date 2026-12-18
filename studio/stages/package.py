@@ -42,22 +42,28 @@ def build(story: Story, channel: Channel, starts: list[float], total: float, iss
         "title": story.title[:100],
         "description": "\n".join(l for l in lines if l is not None).strip(),
         "tags": list(story.tags),
-        "made_for_kids": False,
-        "altered_or_synthetic_disclosure": story.ai_disclosure,
+        # Owner decisions: None means not answered, and the upload leaves it unset.
+        "made_for_kids": story.youtube.get("made_for_kids"),
+        "altered_content": story.youtube.get("altered_content"),
+        "synthetic_voice_disclosed": story.ai_disclosure,
         "voice_engine": voice_engine,
         "duration_seconds": round(total, 2),
         "chapters": chaps,
         "compliance": issues,
         "privacy": "private",
+        "video_file": f"{story.id}.mp4",
+        "captions_file": "captions.srt",
+        "thumbnail_file": "thumbnail.jpg",
     }
-    (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
-    (out_dir / "description.txt").write_text(meta["description"])
+    (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (out_dir / "description.txt").write_text(meta["description"], encoding="utf-8")
     return meta
 
 
 def build_short(story: Story, channel: Channel, total: float, voice_engine: str, out_dir: Path) -> dict:
     """Metadata for the vertical Short cut from the same story."""
-    title = story.title if len(story.title) <= 90 else story.title[:87].rstrip() + "..."
+    title = story.short_title or story.title
+    title = title if len(title) <= 90 else title[:87].rstrip() + "..."
     lines = []
     if story.summary:
         lines += [story.summary.strip(), ""]
@@ -74,11 +80,15 @@ def build_short(story: Story, channel: Channel, total: float, voice_engine: str,
         "title": title,
         "description": "\n".join(lines).strip(),
         "tags": list(story.tags) + ["shorts"],
-        "made_for_kids": False,
-        "altered_or_synthetic_disclosure": story.ai_disclosure,
+        # Owner decisions: None means not answered, and the upload leaves it unset.
+        "made_for_kids": story.youtube.get("made_for_kids"),
+        "altered_content": story.youtube.get("altered_content"),
+        "synthetic_voice_disclosed": story.ai_disclosure,
         "voice_engine": voice_engine,
         "duration_seconds": round(total, 2),
         "privacy": "private",
+        "video_file": f"{story.id}-short.mp4",
+        "captions_file": "captions-short.srt",
     }
-    (out_dir / "metadata-short.json").write_text(json.dumps(meta, indent=2))
+    (out_dir / "metadata-short.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     return meta

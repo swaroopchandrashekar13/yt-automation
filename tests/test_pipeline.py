@@ -93,3 +93,21 @@ def test_initials_do_not_split_sentences():
     from studio.stages.voice import sentences
     parts = sentences("Among them were N. R. Narayana Murthy and Nandan Nilekani. Then he spoke.")
     assert parts == ["Among them were N. R. Narayana Murthy and Nandan Nilekani.", "Then he spoke."]
+
+
+def test_a_short_can_be_its_own_piece(tmp_path):
+    import yaml
+
+    from studio.stages import package
+    from studio.story import load_story
+    scenes = [{"kind": "text", "text": "a", "narration": "one two"}, {"kind": "end", "narration": "bye"},
+              {"kind": "text", "text": "b", "narration": "three", "short_only": True}, {"kind": "end", "short_only": True}]
+    path = tmp_path / "story.yaml"
+    data = {"id": "t", "channel": "the-unseen-years", "title": "Long title", "short_title": "Why?", "scenes": scenes}
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    s = load_story(path)
+    assert s.main_scenes() == [0, 1] and s.short_scenes() == [2, 3] and s.word_count == 3
+    assert package.build_short(s, channel(), 30, "kokoro", tmp_path)["title"] == "Why?"
+    path.write_text(yaml.safe_dump({**data, "scenes": scenes[::-1]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="after all the others"):
+        load_story(path)

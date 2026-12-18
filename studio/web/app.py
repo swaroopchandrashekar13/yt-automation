@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -15,6 +16,8 @@ from .. import config, db, pipeline
 from ..config import load_channels
 from ..stages import compliance, voice
 from ..story import load_story
+from . import production_pages
+from .guard import guard
 
 HERE = Path(__file__).parent
 
@@ -25,10 +28,16 @@ async def lifespan(_app):
     # a render that was running when the app stopped can't still be running
     db.execute("UPDATE jobs SET status='failed', error='Stopped when the app closed' WHERE status IN ('running','queued')")
     db.execute("UPDATE projects SET status='failed' WHERE status IN ('generating','queued')")
+    # the production queue carries on from here: a story whose render was cut off is started again
+    production_pages.runner = production_pages.production.Runner()
+    production_pages.runner.start()
     yield
+    production_pages.runner.stop()
 
 
 app = FastAPI(title="Studio", lifespan=lifespan)
+app.middleware("http")(guard)
+app.include_router(production_pages.router)
 templates = Jinja2Templates(directory=HERE / "templates")
 config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
@@ -86,6 +95,13 @@ def ctx(request: Request, **extra) -> dict:
 # --- pages -------------------------------------------------------------------
 
 @app.get("/", response_class=HTMLResponse)
+def front(request: Request, channel: str = ""):
+    if channel:  # links from before the production page
+        return RedirectResponse(f"/stories?channel={channel}" if channel in load_channels() else "/stories")
+    return production_pages.front_page(request)
+
+
+@app.get("/stories", response_class=HTMLResponse)
 def dashboard(request: Request, channel: str = ""):
     pipeline.sync_projects()
     sql = "SELECT * FROM projects" + (" WHERE channel=?" if channel else "") + " ORDER BY updated_at DESC"
@@ -104,11 +120,15 @@ def project_page(request: Request, pid: str):
     channel = load_channels()[story.channel]
     issues = [i.as_dict() for i in compliance.check(story, channel)]
     meta_path = pipeline.out_dir(pid) / "metadata.json"
-    meta = yaml.safe_load(meta_path.read_text()) if meta_path.exists() else None
+    meta = yaml.safe_load(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else None
     reviews = db.rows("SELECT * FROM reviews WHERE project_id=? ORDER BY id DESC", pid)
     frames = sorted((pipeline.out_dir(pid) / "frames").glob("*-preview.jpg"))
+    from ..youtube import auth as yt_auth, upload as yt_upload
+    yt_state = yt_auth.status().get(channel.slug, {})
+    uploads = [r for r in yt_upload.uploads(channel.slug) if r["project_id"] == pid]
     return templates.TemplateResponse(request, "project.html", ctx(
         request, p=project_view(p), story=story, channel=channel, issues=issues, meta=meta, reviews=reviews,
+        yt_state=yt_state, uploads=uploads, upload_busy=pid in _uploading,
         frames=[media_url(str(f)) for f in frames], stages=pipeline.STAGES,
         short_ids=story.short_scenes() if channel.shorts.get("enabled", True) else []))
 
@@ -119,7 +139,7 @@ def edit_page(request: Request, pid: str):
     if not p:
         raise HTTPException(404)
     return templates.TemplateResponse(request, "edit.html", ctx(request, p=project_view(p),
-                                                        text=Path(p["story_path"]).read_text()))
+                                                        text=Path(p["story_path"]).read_text(encoding="utf-8")))
 
 
 @app.get("/new", response_class=HTMLResponse)
@@ -155,9 +175,22 @@ def create(channel: str = Form(...), title: str = Form(...), summary: str = Form
             {"kind": "end", "narration": ""},
         ],
     }
-    (folder / "story.yaml").write_text(yaml.safe_dump(story, sort_keys=False, allow_unicode=True))
+    (folder / "story.yaml").write_text(yaml.safe_dump(story, sort_keys=False, allow_unicode=True), encoding="utf-8")
     pipeline.sync_projects()
     return RedirectResponse(f"/projects/{folder.name}/edit", status_code=303)
+
+
+@app.get("/uploads", response_class=HTMLResponse)
+def uploads_page(request: Request, channel: str = ""):
+    from ..youtube import auth as yt_auth, quota, upload as yt_upload
+    state = yt_auth.status()
+    rows = yt_upload.uploads()
+    by_channel = {slug: [r for r in rows if r["channel"] == slug] for slug in load_channels()}
+    titles = {r["id"]: r["title"] for r in db.rows("SELECT id, title FROM projects")}
+    return templates.TemplateResponse(request, "uploads.html", ctx(
+        request, state=state, by_channel=by_channel, titles=titles, quota=quota.used_today(),
+        client_file=yt_auth.client_secrets_file(), client_ok=yt_auth.client_secrets_file().exists(), active=channel,
+        busy=sorted(_uploading)))
 
 
 @app.get("/settings", response_class=HTMLResponse)
@@ -170,11 +203,13 @@ def settings_page(request: Request):
 @app.post("/settings")
 def save_settings(monthly_budget_usd: float = Form(0.0), burn_captions: str = Form(""),
                   make_shorts: str = Form(""), music_enabled: str = Form(""),
-                  publish_enabled: str = Form(""), confirm_publish: str = Form("")):
+                  publish_enabled: str = Form(""), confirm_publish: str = Form(""),
+                  auto_upload_private: str = Form("")):
     db.set_setting("monthly_budget_usd", max(0.0, monthly_budget_usd))
     db.set_setting("burn_captions", bool(burn_captions))
     db.set_setting("make_shorts", bool(make_shorts))
     db.set_setting("music_enabled", bool(music_enabled))
+    db.set_setting("auto_upload_private", bool(auto_upload_private))
     # turning publishing on needs the extra confirmation box ticked as well
     db.set_setting("publish_enabled", bool(publish_enabled and confirm_publish))
     return RedirectResponse("/settings?saved=1", status_code=303)
@@ -249,10 +284,10 @@ async def save_story(pid: str, request: Request):
         return JSONResponse({"ok": False, "error": f"This isn't valid YAML yet: {exc}"}, status_code=422)
     path = Path(p["story_path"])
     if not body.get("dry_run"):
-        path.write_text(text)
+        path.write_text(text, encoding="utf-8")
     else:
         path = path.with_name(".check.yaml")
-        path.write_text(text)
+        path.write_text(text, encoding="utf-8")
     try:
         story = load_story(path)
         channel = load_channels()[story.channel]
@@ -285,6 +320,45 @@ async def review(pid: str, request: Request):
     return {"ok": True}
 
 
+_uploading: set[str] = set()
+_upload_lock = threading.Lock()
+
+
+@app.post("/api/projects/{pid}/upload")
+def upload_private(pid: str):
+    """Uploads the rendered video and Short to the story's channel as Private, in the background."""
+    from ..youtube import auth as yt_auth
+    p = db.row("SELECT * FROM projects WHERE id=?", pid)
+    if not p:
+        raise HTTPException(404)
+    if p["status"] not in ("ready_for_review", "approved", "changes_requested", "published"):
+        return JSONResponse({"ok": False, "error": "Render the video first."}, status_code=409)
+    if not yt_auth.token_file(p["channel"]).exists():
+        return JSONResponse({"ok": False, "error": f"Connect the channel first: python -m studio connect {p['channel']}"},
+                            status_code=409)
+    with _upload_lock:
+        if pid in _uploading:
+            return {"ok": True, "started": False}
+        _uploading.add(pid)
+
+    def run():
+        from ..youtube import upload as yt_upload
+        try:
+            yt_upload.upload_project(pid, say=lambda m: None)
+        except Exception:
+            pass  # recorded in the upload log
+        finally:
+            _uploading.discard(pid)
+    threading.Thread(target=run, daemon=True, name=f"upload-{pid}").start()
+    return {"ok": True, "started": True}
+
+
+@app.get("/api/uploads")
+def uploads_json(channel: str = ""):
+    from ..youtube import quota, upload as yt_upload
+    return {"uploads": yt_upload.uploads(channel), "quota": quota.used_today(), "busy": sorted(_uploading)}
+
+
 @app.post("/api/projects/{pid}/publish")
 def publish(pid: str):
     p = db.row("SELECT * FROM projects WHERE id=?", pid)
@@ -294,5 +368,5 @@ def publish(pid: str):
         return JSONResponse({"ok": False, "error": "Publishing is switched off in Settings."}, status_code=403)
     if p["status"] != "approved":
         return JSONResponse({"ok": False, "error": "Approve the video first."}, status_code=403)
-    return JSONResponse({"ok": False, "error": "YouTube isn't connected yet. Uploading arrives once you connect your channel."},
-                        status_code=501)
+    return JSONResponse({"ok": False, "error": "This studio only uploads as Private. Make a video public yourself in "
+                                              "YouTube Studio when you're ready."}, status_code=501)

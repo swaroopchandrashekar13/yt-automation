@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from . import config
 
 _LOCK = threading.Lock()
+_READY: set[str] = set()   # database files whose tables exist
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (
@@ -49,6 +50,62 @@ CREATE TABLE IF NOT EXISTS costs (
   at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS uploads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  format TEXT NOT NULL,           -- main | short
+  file_sha256 TEXT NOT NULL,
+  title TEXT,
+  status TEXT NOT NULL,           -- uploading | uploaded | failed
+  youtube_video_id TEXT,
+  youtube_channel_id TEXT,
+  privacy TEXT NOT NULL DEFAULT 'private',
+  thumbnail TEXT,                 -- set | failed: ... | skipped
+  captions TEXT,                  -- uploaded | failed: ... | skipped
+  attempts INTEGER NOT NULL DEFAULT 0,
+  error TEXT,
+  started_at TEXT NOT NULL,
+  finished_at TEXT
+);
+CREATE TABLE IF NOT EXISTS quota (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,              -- the Pacific-time day Google counts quota in
+  method TEXT NOT NULL,
+  units INTEGER NOT NULL,
+  project_id TEXT,
+  at TEXT NOT NULL
+);
+-- The production queue (studio/production.py). One row per video, from its topic to its upload.
+CREATE TABLE IF NOT EXISTS queue (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  channel TEXT NOT NULL,
+  topic_key TEXT NOT NULL,        -- a topic is made once per channel
+  title TEXT NOT NULL,
+  angle TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL,           -- pool (from the channel profile) | added (typed in) | story (an existing project)
+  position REAL NOT NULL,
+  stage TEXT NOT NULL,            -- where it is, or where it carries on from
+  status TEXT NOT NULL DEFAULT 'waiting',  -- waiting | running | retrying | holding | failed | uploaded | reviewed | removed
+  attempts INTEGER NOT NULL DEFAULT 0,
+  next_try_at TEXT,
+  note TEXT,
+  error TEXT,
+  run_id TEXT,                    -- Creator OS run
+  project_id TEXT,                -- studio project
+  job_id INTEGER,                 -- render job
+  created_at TEXT NOT NULL,
+  started_at TEXT,
+  uploaded_at TEXT,
+  updated_at TEXT NOT NULL,
+  UNIQUE (channel, topic_key)
+);
+CREATE TABLE IF NOT EXISTS queue_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  item_id INTEGER,
+  at TEXT NOT NULL,
+  text TEXT NOT NULL
+);
 """
 
 
@@ -63,7 +120,9 @@ def connect():
         con = sqlite3.connect(config.DB_PATH)
         con.row_factory = sqlite3.Row
         try:
-            con.executescript(SCHEMA)
+            if str(config.DB_PATH) not in _READY or not config.DB_PATH.exists():
+                con.executescript(SCHEMA)
+                _READY.add(str(config.DB_PATH))
             yield con
             con.commit()
         finally:

@@ -1,0 +1,21 @@
+{% for c in s.channels if not c.external %}
+<article class="entry" data-channel="{{ c.slug }}">
+  <h3 class="name">{{ c.name }}</h3>
+  <p class="quiet">{{ '%g'|format(c.per_week) }} a week. {% if c.reason == 'On schedule' %}The next one starts <time data-t="{{ c.next_due }}">{{ c.next_due }}</time>.{% elif c.reason %}{{ c.reason }}.{% elif s.on %}The next one starts in a moment.{% else %}The next one starts when you start production.{% endif %}</p>
+  <ol class="topics">{% for w in s.waiting if w.channel == c.slug %}
+    <li><span>{{ w.title }}{% if w.angle %}<small>{{ w.angle }}</small>{% endif %}</span><button class="small" data-post="/api/queue/{{ w.id }}/remove" data-confirm="Drop “{{ w.title }}” from the queue?" aria-label="Drop {{ w.title }}">Drop</button></li>
+  {% else %}<li class="quiet">No topics left.</li>{% endfor %}</ol>
+  {% if c.waiting %}<div class="actions"><button data-post="/api/production/channels/{{ c.slug }}/next">Make the next one now</button></div>{% endif %}
+</article>
+{% endfor %}
+<form class="entry" data-add>
+  <h3>Add a topic</h3>
+  <label>Channel <select name="channel">{% for c in s.channels if not c.external %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</select></label>
+  <label>Topic <input name="title" required maxlength="150" autocomplete="off"></label>
+  <label>Angle (optional) <input name="angle" maxlength="300" autocomplete="off"></label>
+  <button>Add topic</button>
+</form>
+{% if stories %}<article class="entry"><h3>Stories you already have</h3>
+  <p class="quiet">These skip research and go straight to the voice stage.</p>
+  <ul class="topics">{% for p in stories %}<li data-channel="{{ p.channel }}"><span>{{ p.title }}<small>{{ looks[p.channel].name if p.channel in looks else p.channel }}</small></span><button class="small" data-post="/api/queue" data-body='{{ {"project": p.id}|tojson }}'>Add to queue</button></li>{% endfor %}</ul>
+</article>{% endif %}
