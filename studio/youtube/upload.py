@@ -196,6 +196,8 @@ def upload_project(project_id: str, formats: tuple[str, ...] = ("main", "short")
 
 
 def _upload_project(project_id: str, formats, build, sleep, say) -> list[dict]:
+    if project_id.startswith("portal-"):
+        raise UploadError("Approve each video separately on the portal.")
     p = db.row("SELECT * FROM projects WHERE id=?", project_id)
     if not p:
         raise UploadError(f"No project named {project_id!r}.")

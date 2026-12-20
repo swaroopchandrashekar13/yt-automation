@@ -13,6 +13,14 @@ _LOCK = threading.Lock()
 _READY: set[str] = set()   # database files whose tables exist
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS portal_jobs (
+    id TEXT PRIMARY KEY, record TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS portal_claims (
+    job_id TEXT NOT NULL, package TEXT NOT NULL, digest TEXT NOT NULL, claimed_at TEXT NOT NULL,
+    PRIMARY KEY (job_id, package)
+);
+
 CREATE TABLE IF NOT EXISTS projects (
   id TEXT PRIMARY KEY,
   channel TEXT NOT NULL,

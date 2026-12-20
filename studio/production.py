@@ -317,7 +317,7 @@ def _import(it: dict, ch: config.Channel) -> str:
     """The finished script becomes projects/<id>/story.yaml, in the channel's own wording."""
     from .creator_os import import_story
 
-    sid = f"{key(it['title'])[:48].strip('-')}-{it['id']}"
+    sid = it.get("portal_project") or f"{key(it['title'])[:48].strip('-')}-{it['id']}"
     path = config.PROJECTS_DIR / sid / "story.yaml"
     if not path.exists():   # it exists when a restart came right after the import
         try:

@@ -129,7 +129,7 @@ def generate(project_id: str, job: Job | None = None) -> Path:
         db.set_project(project_id, status="failed")
         raise
     s = db.get_settings()
-    if s.get("auto_upload_private") and not s.get("upload_by_hand", True):   # the owner uploads by hand: never behind their back
+    if not project_id.startswith("portal-") and s.get("auto_upload_private") and not s.get("upload_by_hand", True):   # the owner uploads by hand: never behind their back
         upload_after_render(project_id, job)
     return video
 

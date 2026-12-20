@@ -1,9 +1,10 @@
 {
-  // One VS Code window for both repos. Open this file with File > Open Workspace from File.
+  // One VS Code window for all three repos. Open this file with File > Open Workspace from File.
   // The second folder assumes ai-creator-os is cloned next to this repo; change its path if not.
   "folders": [
     { "name": "studio (yt-automation)", "path": "." },
-    { "name": "Creator OS (ai-creator-os)", "path": "../ai-creator-os" }
+    { "name": "Creator OS (ai-creator-os)", "path": "../ai-creator-os" },
+    { "name": "Portal (agent-platform)", "path": "../agent-platform" }
   ],
   "settings": {
     // One shared Python environment for both repos, made by scripts\setup.ps1.

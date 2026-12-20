@@ -143,6 +143,11 @@ class Syncer:
             log.exception("The dashboard couldn't be put together for the portal")
             data = None
         body: dict = {"version": VERSION, "results": self.results[:200]}
+        from . import portal_jobs
+        try:
+            body["production"] = portal_jobs.reports()
+        except Exception:
+            log.exception("The production queue could not be read")
         digest = None
         if data is not None:
             digest = fingerprint(data)
@@ -164,6 +169,11 @@ class Syncer:
         if "snapshot" in body:
             self.sent_hash, self.sent_at = digest, self.clock()
         self.results += apply(answer.get("ticks") or [])
+        if "production" in body and answer.get("production"):
+            try:
+                portal_jobs.advance(answer["production"])
+            except Exception:
+                log.exception("The production queue could not advance")
         every = answer.get("every_seconds")
         every = every if isinstance(every, int) and 10 <= every <= 3600 else DEFAULT_EVERY
         return 2 if self.results else every            # report applied ticks soon
