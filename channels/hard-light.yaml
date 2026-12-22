@@ -40,8 +40,26 @@ look:
 thumbnail:
   style: headline        # spotlight | headline | account. A thumbnail.png in the story's folder wins over this.
 length:
-  min_minutes: 4
-  max_minutes: 6.5
+  min_minutes: 12
+  max_minutes: 20
+episode:
+  # Growth strategy v2: 12-20 minute episodes in six parts, each cut into a three-part cliffhanger Shorts series
+  # (studio/release.py writes the days to publish and the Related video links to set). format: classic switches it off.
+  format: series
+  days: [wed, sat]
+  time: "20:30"
+  timezone: Asia/Kolkata
+  wedge: "the minutes that mattered: one person in a crisis on a clock, what they knew at each moment and the decision they made, with the lesson kept separate from the facts"
+  parts:
+    moment: "Inside the worst minute, in the present tense, with the clock time or the countdown, before any explanation"
+    mechanism: "The clock and the numbers that were running out: time, fuel, depth, distance, people, options"
+    warnings: "How it began and every warning or doubt along the way, then the shrinking steps of time to the decision, saying the time at each step"
+    decide: "The viewer in the person's place with only what they knew then: what would you have done?"
+    changed: "The documented result in plain sentences, and the procedure, rule or training that exists because of it"
+  series:
+    - {name: "Out of Fuel, Out of Options", hashtag: "#OutOfFuel", words: [fuel, glider, engines, airliner, hydraulics, landing, hudson, ditching]}
+    - {name: "One Person, One Decision", hashtag: "#OneDecision", words: [missile, submarine, alarm, torpedo, nuclear, visas, orders, leaflets]}
+    - {name: "Alone Against It", hashtag: "#AloneAgainstIt", words: [rainforest, canyon, andes, island, mountain, trapped, miners, cave]}
 cadence:
   per_week: 14           # how many new videos to start a week (14, the most a profile allows: one every 12 hours)
   max_waiting_review: 50 # stop starting new ones while this many finished videos wait to be uploaded or reviewed (50 is the most)

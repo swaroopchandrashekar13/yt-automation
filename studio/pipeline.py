@@ -26,7 +26,7 @@ STAGES = [
     ("captions", "Timing captions"),
     ("motion", "Animating scenes"),
     ("assemble", "Mixing the final video"),
-    ("short", "Making the vertical Short"),
+    ("short", "Making the vertical Short(s)"),
     ("thumbnail", "Making the thumbnail"),
     ("package", "Writing title and description"),
 ]
@@ -152,7 +152,7 @@ def upload_after_render(project_id: str, job: Job) -> list[dict]:
 
 @dataclass
 class Format:
-    name: str            # "main" or "short"
+    name: str            # "main", "short", or "part1".."part3" for a Shorts series
     width: int
     height: int
     scenes: list[int]    # indexes into story.scenes, in order
@@ -187,10 +187,13 @@ def _generate(project_id: str, job: Job) -> Path:
     formats = [Format("main", W, H, story.main_scenes(), 0.30, 0.86)]
     if settings.get("make_shorts", True) and channel.shorts.get("enabled", True) and len(story.scenes) >= 2:
         short_w = min(W, H) if W > H else W
-        formats.append(Format("short", short_w - short_w % 2, int(short_w * 16 / 9) // 2 * 2,
-                              story.short_scenes(), 0.86, 0.96))
+        sw, sh = short_w - short_w % 2, int(short_w * 16 / 9) // 2 * 2
+        # a Shorts series makes one vertical video per part; otherwise the one Short
+        verticals = [(f"part{n}", story.part_scenes(n)) for n in story.parts] or [("short", story.short_scenes())]
         formats[0].hi = 0.80
-        formats[1].lo = 0.80
+        step = 0.16 / len(verticals)
+        for k, (name, ids) in enumerate(verticals):
+            formats.append(Format(name, sw, sh, ids, 0.80 + step * k, 0.80 + step * (k + 1)))
 
     # Narration once per scene, shared by every format (each sentence is cached on disk).
     job.stage("voice", 0.05)
@@ -227,12 +230,27 @@ def _generate(project_id: str, job: Job) -> Path:
     else:
         for stale in (out / f"{project_id}-short.mp4", out / "metadata-short.json"):
             stale.unlink(missing_ok=True)
+    made = [n for n in story.parts if f"part{n}" in results]
+    for n in made:
+        package.build_part(story, channel, n, results[f"part{n}"][1], engine, out)
+    for stale in out.glob("metadata-part*.json"):   # parts from an earlier render that this one no longer has
+        n = stale.stem.removeprefix("metadata-part")
+        if not n.isdigit() or int(n) not in made:
+            stale.unlink(missing_ok=True)
+            (out / f"{project_id}-part{n}.mp4").unlink(missing_ok=True)
+    if made:
+        package.build_release_plan(story, channel, out)
+    else:
+        (out / "release_plan.md").unlink(missing_ok=True)
     _prune_clip_cache(out / "cache" / "clips", used_clips)
 
     db.set_project(project_id, status="ready_for_review", video_path=str(video), thumb_path=str(thumb),
                    duration=total)
     took = time.time() - started
     extra = f", plus a {results['short'][1]:.0f}-second Short" if "short" in results else ""
+    if made:
+        lengths = ", ".join("%.0f" % results["part%d" % n][1] for n in made)
+        extra = f", plus a {len(made)}-part Shorts series ({lengths} seconds)"
     job.log(f"Ready for review: {total:.0f} seconds{extra}, voice: {engine}, made in {took / 60:.1f} minutes.")
     job.finish(True)
     return video
@@ -241,7 +259,7 @@ def _generate(project_id: str, job: Job) -> Path:
 def _render_format(story, channel, fmt: Format, job: Job, out: Path, work: Path, audio, lengths, timings,
                    fps: int, settings: dict, used_clips: set[str]):
     lo, span = fmt.lo, fmt.hi - fmt.lo
-    is_short = fmt.name == "short"
+    is_short = fmt.name != "main"
     if is_short:
         job.stage("short", lo)
     else:

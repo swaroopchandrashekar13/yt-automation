@@ -111,6 +111,13 @@ class Channel:
     script: dict = field(default_factory=dict)             # the brief Creator OS writes from (SCRIPT_FIELDS)
     wording: dict = field(default_factory=dict)            # sign_off, chapter_label
     topics: list = field(default_factory=list)             # the topic pool: {title, angle}
+    # Growth strategy v2: format (series or classic), days and time to publish, wedge, parts, series. See STUDIO.md.
+    episode: dict = field(default_factory=dict)
+
+    @property
+    def series_cut(self) -> bool:
+        """12-20 minute episodes in six parts, each with a three-part Shorts series."""
+        return (self.episode or {}).get("format") == "series"
 
     @property
     def per_week(self) -> float:
@@ -210,9 +217,48 @@ def _validate_pipeline(ch: Channel) -> list[str]:
     extra = sorted(set(ch.script) - set(SCRIPT_FIELDS))
     if extra:
         problems.append(f"script: unknown field {', '.join(extra)} (allowed: {', '.join(SCRIPT_FIELDS)})")
+    problems += _validate_episode(ch)
     for n, topic in enumerate(ch.topics or [], 1):
         if not (isinstance(topic, dict) and str(topic.get("title") or "").strip() and set(topic) <= {"title", "angle"}):
             problems.append(f"topics: entry {n} needs a title (and may have an angle)")
+    return problems
+
+
+EPISODE_FIELDS = ("format", "days", "time", "timezone", "wedge", "parts", "series")
+EPISODE_PARTS = ("moment", "mechanism", "warnings", "decide", "changed")   # Creator OS's six parts (sources is added there)
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def _validate_episode(ch: Channel) -> list[str]:
+    ep = ch.episode or {}
+    if not ep:
+        return []
+    problems = []
+    extra = sorted(set(ep) - set(EPISODE_FIELDS))
+    if extra:
+        problems.append(f"episode: unknown field {', '.join(extra)} (allowed: {', '.join(EPISODE_FIELDS)})")
+    if ep.get("format", "classic") not in ("series", "classic"):
+        problems.append("episode.format should be series or classic")
+    days = [str(d).strip().lower()[:3] for d in ep.get("days") or []]
+    if ch.series_cut and (not days or any(d not in WEEKDAYS for d in days) or len(set(days)) != len(days)):
+        problems.append("episode.days should list the publishing days, like [tue, fri]")
+    time = str(ep.get("time", "20:30"))
+    hh, _, mm = time.partition(":")
+    if not (hh.isdigit() and mm.isdigit() and int(hh) < 24 and int(mm) < 60):
+        problems.append(f"episode.time should be a 24-hour time like 20:30, not {time!r}")
+    try:
+        from zoneinfo import ZoneInfo
+        ZoneInfo(str(ep.get("timezone", "Asia/Kolkata")))
+    except Exception:
+        problems.append(f"episode.timezone isn't a time zone: {ep.get('timezone')!r}")
+    parts = ep.get("parts") or {}
+    if not isinstance(parts, dict) or set(parts) - set(EPISODE_PARTS):
+        problems.append(f"episode.parts may only describe: {', '.join(EPISODE_PARTS)}")
+    for n, s in enumerate(ep.get("series") or [], 1):
+        if not (isinstance(s, dict) and s.get("name") and str(s.get("hashtag") or "").lstrip("#").isalnum()):
+            problems.append(f"episode.series: entry {n} needs a name and a hashtag of letters and numbers")
+    if ch.series_cut and float(ch.length.get("min_minutes", 0)) < 12:
+        problems.append("a series-cut channel's length.min_minutes should be at least 12 (the episodes are 12-20 minutes)")
     return problems
 
 

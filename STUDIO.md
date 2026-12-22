@@ -118,6 +118,34 @@ Every profile is checked before each render: colours, font files, motif,
 transition, voice, music and handle. `python -m studio channels` runs the
 same check.
 
+## Episodes and Shorts series (growth strategy v2)
+
+All three channels now make 12-20 minute episodes in six parts, each with a three-part cliffhanger Shorts series, set by
+the `episode:` block in `channels/<slug>.yaml`:
+
+- `format: series` (or `classic` for the old 4-11 minute videos with one Short). The script request to Creator OS
+  carries the channel's `wedge`, its own words for the six `parts` and its `series` with their hashtags, so each
+  channel keeps its own voice. This needs Creator OS with the series cut for studio channels (ai-creator-os PR 10).
+- `days`, `time` and `timezone`: when episodes go out (Hard Light Wednesday and Saturday, The Unseen Years Monday and
+  Thursday, Fortune and Folly Thursday and Sunday, all 20:30 Asia/Kolkata).
+
+In story.yaml the parts are `short_only` scenes with `part: 1`, `2` or `3`, after the episode's scenes, and a `series:`
+block holds the parts' titles ("Story, Part 2/3: Question?"), the series name, its hashtag and the episode's question.
+Parts 2 and 3 open on a "PART n OF 3" card with a one-line recap; every part ends on "Part n tomorrow." or "The full story
+is linked below."
+
+A render then makes the episode plus `<id>-part1.mp4` to `-part3.mp4` (no single Short), each with its own captions and
+`metadata-partN.json` (title, the series hashtag first, the next part, and the order of the series to pin), and
+`release_plan.md`, which the dashboard lists with the files to upload:
+
+- Day 1: publish the episode and Part 1; Part 1's Related video is the episode; pin the comments.
+- Day 2: publish Part 2, linked to the episode; change Part 1's Related video to Part 2.
+- Day 3: publish Part 3, linked to the episode; change Part 2's Related video to Part 3.
+
+YouTube has no API for a Short's Related video, so those links are set by hand in YouTube Studio on a desktop. The channel
+needs advanced features, and the linked video must be public or unlisted. `python -m studio upload ID` uploads every
+part as Private too (`--only part2` for one).
+
 ## Command line
 
 ```

@@ -266,8 +266,12 @@ NOBODY_TO_ASK = "that can search the web is set up"   # Claude Code and Codex ar
 
 def channel_brief(ch: config.Channel) -> dict:
     """What Creator OS is told about the channel it writes for."""
-    return {"slug": ch.slug, "name": ch.name, "handle": ch.handle, "words": ch.words,
-            **{k: " ".join(str(v).split()) for k, v in ch.script.items() if v}}
+    brief = {"slug": ch.slug, "name": ch.name, "handle": ch.handle, "words": ch.words,
+             **{k: " ".join(str(v).split()) for k, v in ch.script.items() if v}}
+    if ch.series_cut:   # 12-20 minute episodes with a three-part Shorts series, in this channel's own words
+        ep = ch.episode
+        brief["episode"] = {"format": "series", **{k: ep[k] for k in ("wedge", "parts", "series") if ep.get(k)}}
+    return brief
 
 
 def _write(it: dict, now: datetime) -> None:

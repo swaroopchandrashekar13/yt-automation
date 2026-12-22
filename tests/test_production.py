@@ -169,7 +169,10 @@ def test_each_channel_is_briefed_from_its_own_profile(s):
     briefs = {ch["slug"]: ch for _, ch in s.creator.started}
     assert set(briefs) == set(SLUGS)
     assert len({b["opening"] for b in briefs.values()}) == len({b["structure"] for b in briefs.values()}) == 3
-    assert briefs["hard-light"]["words"]["max"] < briefs["fortune-and-folly"]["words"]["max"]
+    # every channel makes 12-20 minute episodes now (growth strategy v2), each with its own wedge and series
+    assert {b["words"]["min"] for b in briefs.values()} == {1800} and {b["words"]["max"] for b in briefs.values()} == {3000}
+    assert len({b["episode"]["wedge"] for b in briefs.values()}) == 3
+    assert len({b["episode"]["series"][0]["hashtag"] for b in briefs.values()}) == 3
 
 
 # --- cadence --------------------------------------------------------------------------
