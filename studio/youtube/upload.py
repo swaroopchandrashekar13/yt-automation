@@ -172,15 +172,19 @@ def find_existing(yt, title: str, project_id: str, limit: int = 25) -> str | Non
 def _files(project_id: str) -> list[dict]:
     out = config.OUTPUT_DIR / project_id
     found = []
-    for fmt, name in (("main", "metadata.json"), ("short", "metadata-short.json")):
+    parts = sorted((p for p in out.glob("metadata-part*.json") if p.stem.removeprefix("metadata-part").isdigit()),
+                   key=lambda p: int(p.stem.removeprefix("metadata-part")))
+    for fmt, name in (("main", "metadata.json"), ("short", "metadata-short.json"),
+                      *((p.stem.removeprefix("metadata-"), p.name) for p in parts)):
         mp = out / name
         if not mp.exists():
             continue
         meta = json.loads(mp.read_text(encoding="utf-8"))
-        video = out / meta.get("video_file", f"{project_id}{'' if fmt == 'main' else '-short'}.mp4")
+        tail = "" if fmt == "main" else f"-{fmt}"
+        video = out / meta.get("video_file", f"{project_id}{tail}.mp4")
         if not video.exists():
             continue
-        caps = out / meta.get("captions_file", "captions.srt" if fmt == "main" else "captions-short.srt")
+        caps = out / meta.get("captions_file", "captions.srt" if fmt == "main" else f"captions{tail}.srt")
         thumb = out / meta["thumbnail_file"] if meta.get("thumbnail_file") else None
         found.append({"format": fmt, "meta": meta, "video": video,
                       "captions": caps if caps.exists() else None,
@@ -188,9 +192,10 @@ def _files(project_id: str) -> list[dict]:
     return found
 
 
-def upload_project(project_id: str, formats: tuple[str, ...] = ("main", "short"), build=None,
+def upload_project(project_id: str, formats: tuple[str, ...] | None = None, build=None,
                    sleep=time.sleep, say=print) -> list[dict]:
-    """Uploads a rendered project's video and Short to its channel as Private. Returns one result per file."""
+    """Uploads a rendered project's video and its Short (or each part of its Shorts series) to its channel as Private.
+    Returns one result per file. formats limits it to some of them, by name: main, short, part1, part2, part3."""
     with _one_at_a_time:
         return _upload_project(project_id, formats, build, sleep, say)
 
@@ -204,7 +209,7 @@ def _upload_project(project_id: str, formats, build, sleep, say) -> list[dict]:
     channel = config.load_channel(p["channel"])
     if config.is_blocked(channel.handle):
         raise auth.WrongChannel(f"{channel.handle} is a channel this studio must never touch.")
-    todo = [f for f in _files(project_id) if f["format"] in formats]
+    todo = [f for f in _files(project_id) if formats is None or f["format"] in formats]
     if not todo:
         raise UploadError(f"No rendered files found for {project_id} in {config.OUTPUT_DIR / project_id}.")
 

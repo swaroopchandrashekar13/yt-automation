@@ -84,6 +84,16 @@ def check(story: Story, channel: Channel) -> list[Issue]:
         est = sum(len(story.scenes[i].narration.split()) / 2.6 + 1.0 for i in short_ids)
         if est > 175:
             issues.append(Issue("warning", None, f"The Short would run about {est:.0f} seconds; YouTube Shorts can be up to 3 minutes. Mark fewer scenes with short: true."))
+        for n in story.parts:   # a Shorts series: each part is 25-35 seconds and has a title of its own
+            est = sum(len(story.scenes[i].narration.split()) / 2.6 + 1.0 for i in story.part_scenes(n))
+            if est > 60:
+                issues.append(Issue("warning", None, f"Part {n} of the Shorts series would run about {est:.0f} seconds; "
+                                                     "the format is 25-35 seconds a part."))
+        if story.parts:
+            words = story.word_count
+            if channel.series_cut and words < 1350:
+                issues.append(Issue("warning", None, f"The episode has {words} words, about {words / 150:.0f} minutes; "
+                                                     "this channel's episodes are 12-20 minutes."))
 
     track = channel.music.get("track")
     if track:

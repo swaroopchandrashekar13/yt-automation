@@ -38,8 +38,27 @@ look:
 thumbnail:
   style: account         # spotlight | headline | account. A thumbnail.png in the story's folder wins over this.
 length:
-  min_minutes: 7
-  max_minutes: 11
+  min_minutes: 12
+  max_minutes: 20
+episode:
+  # Growth strategy v2: 12-20 minute episodes in six parts, each cut into a three-part cliffhanger Shorts series
+  # (studio/release.py writes the days to publish and the Related video links to set). format: classic switches it off.
+  format: series
+  days: [thu, sun]
+  time: "20:30"
+  timezone: Asia/Kolkata
+  wedge: "the one term on the deal: the clause, price or number on paper that decided the fortune, shown as the document, with a figure on what it cost or earned"
+  parts:
+    moment: "The price: the exact sum, who signed for it, and what it was worth later"
+    mechanism: "The deal on paper: the terms, the price paid against what it earned, the loss run up figure by figure"
+    warnings: "Why it looked sensible, who warned against it and how they were overruled, and the last moment it could have been undone"
+    decide: "The viewer at the table with only what the buyers knew then: would you have signed?"
+    changed: "Closing the account: the final figure, who paid, and the one assumption that turned out to be wrong"
+  series:
+    - {name: "Deals That Destroyed Value", hashtag: "#DealsThatDestroyedValue", words: [merger, acquisition, bought, takeover, deal, snapple]}
+    - {name: "Manias", hashtag: "#Manias", words: [mania, bubble, tulip, scheme, speculation, crash, darien]}
+    - {name: "Walked Away", hashtag: "#WalkedAway", words: [sold, shares, stake, gave, declined, turned]}
+    - {name: "Rogue Trades", hashtag: "#RogueTrades", words: [trader, rogue, fraud, account, bank, hedge]}
 cadence:
   per_week: 14           # how many new videos to start a week (14, the most a profile allows: one every 12 hours)
   max_waiting_review: 50 # stop starting new ones while this many finished videos wait to be uploaded or reviewed (50 is the most)

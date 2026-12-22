@@ -18,7 +18,7 @@
   connect SLUG                sign in and store that channel's token (one per channel)
   disconnect SLUG             revoke and delete a channel's token
   youtube                     which channels are connected, and today's quota
-  upload ID [--only main|short]
+  upload ID [--only main|short|part1|part2|part3]
                               upload a rendered story's video and Short as Private
   uploads [--channel SLUG]    the upload log with YouTube video IDs
 """
@@ -64,7 +64,7 @@ def main() -> None:
     sub.add_parser("youtube", help="connected channels and today's quota")
     up = sub.add_parser("upload", help="upload a rendered story as Private")
     up.add_argument("project")
-    up.add_argument("--only", choices=["main", "short"], default="")
+    up.add_argument("--only", choices=["main", "short", "part1", "part2", "part3"], default="")
     ul = sub.add_parser("uploads", help="the upload log")
     ul.add_argument("--channel", default="")
     ra = sub.add_parser("render-all", help="render every story that has no video waiting for review")
@@ -171,7 +171,7 @@ def _youtube_cmd(args) -> None:
                   f"{u['uploads']} of {u['uploads_limit']} uploads")
             print(f"OAuth client file: {auth.client_secrets_file()} ({'found' if auth.client_secrets_file().exists() else 'missing'})")
         elif args.cmd == "upload":
-            formats = (args.only,) if args.only else ("main", "short")
+            formats = (args.only,) if args.only else None
             for r in upload.upload_project(args.project, formats):
                 _print_result(r)
         elif args.cmd == "uploads":

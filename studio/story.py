@@ -37,6 +37,7 @@ class Scene:
     short: bool = False    # include this scene in the vertical Short
     short_only: bool = False   # only in the Short: a story can have a Short written as one. These come last in the list
     hold: float = 0.0      # extra seconds to linger on the scene after the narration
+    part: int = 0          # a part of the Shorts series (1, 2 or 3): only in that part's Short. short_only too
 
     def item(self, i: int) -> dict:
         """Items may be plain text or {value, label}; always returns a dict."""
@@ -62,6 +63,10 @@ class Story:
     # story's folder: thumbnail: thumbnail.png. Leave it out and one is drawn for you.
     thumbnail: str = ""
     short_title: str = ""  # the Short's own title; blank uses the story's title
+    # A Shorts series (growth strategy v2): each part is its own Short, posted on three days in a row, chained by
+    # YouTube's Related video links and ending on the full episode. {story, name, hashtag, question,
+    # parts: [{part, of, title}]}; the parts' scenes are the scenes with part: n.
+    series: dict = field(default_factory=dict)
     sources: list[Source] = field(default_factory=list)
     scenes: list[Scene] = field(default_factory=list)
     path: Path | None = None
@@ -84,6 +89,8 @@ class Story:
     def short_scenes(self, max_seconds: float = 58.0, words_per_second: float = 2.6) -> list[int]:
         """Scene indexes for the vertical Short. Scenes marked short: true win; otherwise the
         opening, the numbers and quotes, and the ending, trimmed to about max_seconds."""
+        if self.parts:
+            return []  # a story with a Shorts series has its parts instead of one Short
         own = [i for i, s in enumerate(self.scenes) if s.short_only]
         if own:
             return own
@@ -102,6 +109,21 @@ class Story:
             if secs(chosen + [i]) <= max_seconds:
                 chosen.append(i)
         return sorted(set(chosen))
+
+    @property
+    def parts(self) -> list[int]:
+        """The part numbers of the Shorts series, in order (empty when the story has none)."""
+        return sorted({s.part for s in self.scenes if s.part})
+
+    def part_scenes(self, n: int) -> list[int]:
+        """Scene indexes for Part n of the Shorts series."""
+        return [i for i, s in enumerate(self.scenes) if s.part == n]
+
+    def part_title(self, n: int) -> str:
+        for p in (self.series or {}).get("parts") or []:
+            if int(p.get("part") or 0) == n:
+                return str(p.get("title") or "")
+        return f"{self.title}, Part {n}/{len(self.parts)}"
 
     def main_scenes(self) -> list[int]:
         """Scene indexes for the full video."""
@@ -161,6 +183,33 @@ def check_thumbnail(raw, folder: Path) -> str:
     return rel.as_posix()
 
 
+def check_series(raw, scenes: list[Scene]) -> dict:
+    """The series: block of a story and its parts' scenes: parts numbered from 1 with no gap, each scene of a part
+    short_only, and a title for each part."""
+    numbers = sorted({s.part for s in scenes if s.part})
+    for i, s in enumerate(scenes, 1):
+        if s.part and not s.short_only:
+            raise ValueError(f"scene {i}: a scene of a Shorts series part (part: {s.part}) needs short_only: true")
+        if not isinstance(s.part, int) or isinstance(s.part, bool) or s.part < 0:
+            raise ValueError(f"scene {i}: part should be 1, 2 or 3")
+    if numbers and numbers != list(range(1, len(numbers) + 1)):
+        raise ValueError(f"Shorts series parts should be numbered 1, 2, 3 with none missing, not {numbers}")
+    if raw in (None, "", {}):
+        if numbers:
+            raise ValueError("scenes have part: numbers but the story has no series: block with the parts' titles")
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError("series: should be a set of fields such as name, hashtag and parts")
+    extra = sorted(set(raw) - {"story", "name", "hashtag", "question", "parts"})
+    if extra:
+        raise ValueError(f"series: unknown field{'s' if len(extra) > 1 else ''} {', '.join(extra)}")
+    parts = raw.get("parts") or []
+    if [int((p or {}).get("part") or 0) for p in parts] != numbers or not all(str((p or {}).get("title") or "").strip() for p in parts):
+        raise ValueError("series.parts should list each part that has scenes, in order, each with a title")
+    tag = str(raw.get("hashtag") or "").strip()
+    return {**raw, "hashtag": tag if not tag or tag.startswith("#") else f"#{tag}"}
+
+
 def load_story(path: Path) -> Story:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -174,6 +223,7 @@ def load_story(path: Path) -> Story:
     first_own = next((i for i, s in enumerate(scenes) if s.short_only), len(scenes))
     if any(not s.short_only for s in scenes[first_own:]):
         raise ValueError("Scenes with short_only: true should come after all the others")
+    data["series"] = check_series(data.get("series"), scenes)
     for key in ("accessed",):
         for s in sources:
             s.accessed = str(s.accessed)
@@ -187,4 +237,9 @@ def save_story(story: Story) -> None:
     data.pop("path")
     if not data.get("thumbnail"):
         data.pop("thumbnail", None)
+    if not data.get("series"):
+        data.pop("series", None)
+    for scene in data["scenes"]:
+        if not scene.get("part"):
+            scene.pop("part", None)
     story.path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")

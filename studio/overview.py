@@ -347,7 +347,7 @@ def _files(project_id: str | None) -> tuple[list[dict], dict | None]:
 
     files, meta = [], None
     for f in upload._files(project_id):
-        name = "Video" if f["format"] == "main" else "Short"
+        name = {"main": "Video", "short": "Short"}.get(f["format"]) or f"Short, Part {f['format'].removeprefix('part')}"
         files.append({"label": name, "path": str(f["video"])})
         if f["thumbnail"]:
             files.append({"label": f"{name} thumbnail", "path": str(f["thumbnail"])})
@@ -357,6 +357,9 @@ def _files(project_id: str | None) -> tuple[list[dict], dict | None]:
             m = f["meta"]
             meta = {"title": str(m.get("title") or ""), "description": str(m.get("description") or ""),
                     "tags": ", ".join(str(t) for t in (m.get("tags") or []))}
+    plan = config.OUTPUT_DIR / project_id / "release_plan.md"
+    if files and plan.exists():   # a Shorts series: the days to publish on and the Related video links to set
+        files.append({"label": "Release plan", "path": str(plan)})
     return files, meta
 
 
