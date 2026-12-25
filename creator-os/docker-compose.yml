@@ -1,0 +1,16 @@
+# Local or single-server deployment. Keeps data and secrets in volumes on your machine.
+services:
+  creator-os:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]   # only reachable from this machine; put HTTPS in front to expose it
+    env_file: backend/.env
+    volumes:
+      - ./data:/data
+      - ./secrets:/secrets:ro          # client_secret.json from Google Cloud goes here
+    restart: unless-stopped
+  # Optional PostgreSQL instead of SQLite: uncomment and set
+  # CREATOR_OS_DATABASE_URL=postgresql+psycopg://creator:change-me@db:5432/creator_os
+  # db:
+  #   image: postgres:17
+  #   environment: { POSTGRES_USER: creator, POSTGRES_PASSWORD: change-me, POSTGRES_DB: creator_os }
+  #   volumes: [ "./pgdata:/var/lib/postgresql/data" ]

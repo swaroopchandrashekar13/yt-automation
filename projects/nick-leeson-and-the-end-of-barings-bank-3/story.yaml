@@ -1,0 +1,375 @@
+# Exported from Creator OS run run_c88bc26500a54a90 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: nick-leeson-and-the-end-of-barings-bank-3
+channel: fortune-and-folly
+title: Nick Leeson and the end of Barings Bank
+short_title: What did Barings Bank sell for?
+summary: Account 88888 and how a 233-year-old bank lost more than it had
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s4
+  title: Dutch Rival Takes Formal Control Of Barings (AP, 7 March 1995), The Spokesman-Review / Associated Press
+  url: https://www.spokesman.com/stories/1995/mar/07/dutch-rival-takes-formal-control-of-barings-loss/
+  accessed: '2026-12-18'
+- id: s5
+  title: The Fall of the House of Barings (2 March 1995), The Baltimore Sun
+  url: https://www.baltimoresun.com/1995/03/02/the-fall-of-the-house-of-barings/
+  accessed: '2026-12-18'
+- id: s1
+  title: Implications of the Barings Collapse for Bank Supervisors (RBA Bulletin, November 1995, summarising the
+    Board of Banking Supervision report), Reserve Bank of Australia
+  url: https://www.rba.gov.au/publications/bulletin/1995/nov/1.html
+  accessed: '2026-12-18'
+- id: s7
+  title: NBER Working Paper 6823 on the 1995-96 trading-loss episodes, quoting the Board of Banking Supervision
+    report, National Bureau of Economic Research
+  url: https://www.nber.org/system/files/working_papers/w6823/w6823.pdf
+  accessed: '2026-12-18'
+- id: s2
+  title: Banking Supervision (House of Lords debate on the Barings report, 21 July 1995), UK Parliament, Hansard
+  url: https://api.parliament.uk/historic-hansard/lords/1995/jul/21/banking-supervision
+  accessed: '2026-12-18'
+- id: s6
+  title: 'On this day: The collapse of Barings Bank, City A.M.'
+  url: https://www.cityam.com/on-this-day-the-collapse-of-barings-bank/
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: £1
+  label: what ING paid to take control of Barings
+  narration: One pound. That is what ING paid to take control of Barings Bank, a firm founded in 1762 or 1763, after
+    its failure in February 1995. ING also put in £660 million to cover what Barings owed.
+  fact: true
+  sources:
+  - s4
+  - s5
+- kind: compare
+  title: Estimates of Barings' losses
+  items:
+  - value: £625 million
+    label: earlier estimate
+  - value: £860 million
+    label: ING's figure as Tokyo fell
+  narration: ING put Barings' accumulated losses at £860 million. That was up from an earlier estimate of £625 million,
+    as Tokyo share prices fell.
+  fact: true
+  sources:
+  - s4
+- kind: compare
+  title: Losses against capital
+  items:
+  - value: £350 million
+    label: recorded group capital
+  - value: £827 million
+    label: unreported losses by 27 Feb 1995
+  narration: Barings' recorded group capital was about £350 million. Its unreported losses reached £827 million
+    by 27 February 1995, more than double that. This is the story of how an account numbered 88888 made that possible.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s7
+- kind: chapter
+  label: Entry 1
+  title: The sixth great power
+  narration: The sixth great power.
+- kind: stat
+  value: 232-233 years
+  label: Barings' age when it failed in 1995
+  narration: Barings was founded in London by a German-born immigrant family. Sources differ on the year, 1762 or
+    1763, so it was about 232 or 233 years old when it failed.
+  fact: true
+  sources:
+  - s5
+  - s4
+- kind: quote
+  text: 'There are six great powers in Europe: England, France, Prussia, Austria, Russia, and the Baring Brothers.'
+  attribution: Remark attributed to the Duc de Richelieu
+  narration: 'Its reputation was summed up in a remark attributed to the Duc de Richelieu: ''There are six great
+    powers in Europe: England, France, Prussia, Austria, Russia, and the Baring Brothers.'''
+  fact: true
+  sources:
+  - s5
+- kind: list
+  title: Barings in the City
+  items:
+  - 8 Bishopsgate, City of London
+  - 20-storey building
+  - On the site since about 1805
+  - Financial services to the Queen
+  narration: The firm worked from 8 Bishopsgate in the City of London, a 20-storey building that replaced an 1880
+    structure by R. Norman Shaw. The firm had used the site since about 1805. Barings provided financial services
+    to the Queen.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: It had been in trouble before.
+  narration: It had been in trouble before. About a century earlier, Barings nearly failed over Argentine loans,
+    and the Bank of England rescued it. In 1995 no rescue came.
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: Entry 2
+  title: Account 88888
+  narration: Account 88888.
+- kind: date
+  value: 3 July 1992
+  label: Leeson opens account 88888
+  narration: On 3 July 1992, two days after Barings was granted membership of the Singapore exchange, SIMEX, Nick
+    Leeson opened account 88888. The Singapore unit's system described it as an error account.
+  fact: true
+  sources:
+  - s7
+- kind: compare
+  title: Leeson's remit
+  items:
+  - value: Authorised
+    label: low-risk Singapore–Osaka arbitrage
+  - value: Unauthorised
+    label: bets on Nikkei, bonds and volatility
+  narration: Leeson headed Barings Futures Singapore. He was authorised only for low-risk arbitrage between the
+    Singapore and Osaka futures exchanges.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: His hidden positions
+  items:
+  - Long Nikkei futures
+  - Short Japanese government bond futures
+  - Short volatility in Nikkei options
+  narration: 'For about two and a half years he did something else. He held unauthorised positions: long Nikkei
+    futures, short Japanese government bond futures, and short volatility in Nikkei options.'
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: No separation of front and back offices
+  narration: Nothing in Singapore stopped him. Front and back offices were not separated, so Leeson could conceal
+    his trades and park losses in secret accounts.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Account 88888 sat in London's daily margin file
+  narration: London did receive information. Account 88888 appeared in a margin file sent there every day, but London
+    did not investigate it. Essentially all the funding sent to Singapore went to margin payments to SIMEX, which
+    Leeson justified as being on behalf of clients.
+  fact: true
+  sources:
+  - s7
+- kind: stat
+  value: US$342 million
+  label: initial margin requirement on account 88888
+  narration: On 11 January 1995, SIMEX wrote to the Singapore unit asking how account 88888 was funded. London was
+    not told of the letter at the time. The account's initial margin requirement exceeded US$342 million.
+  fact: true
+  sources:
+  - s7
+- kind: compare
+  title: End of December 1994
+  items:
+  - value: £200 million+
+    label: unrecognised cumulative losses
+  - value: £102 million
+    label: pre-tax profit in draft accounts
+  narration: At the end of December 1994, unrecognised cumulative losses were over £200 million, including £185
+    million in 1994. Yet Barings' draft 1994 accounts still showed a pre-tax profit of £102 million, after transfers
+    to a group bonus pool of the same amount.
+  fact: true
+  sources:
+  - s1
+- kind: compare
+  title: Leeson's bonuses, per peers
+  items:
+  - value: £130,000
+    label: extra bonus for 1993
+  - value: £450,000
+    label: awarded for 1994
+  narration: In the House of Lords, peers said Leeson received an extra £130,000 bonus in 1993 and was awarded £450,000
+    for 1994. They said bonuses ran up to three times salary for about 50 directors. Those are speakers' statements,
+    not findings quoted from the report.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 3
+  title: Kobe and the last six weeks
+  narration: Kobe and the last six weeks.
+- kind: date
+  value: 17 Jan 1995
+  label: Kobe earthquake strikes at 5.46am
+  narration: The Kobe earthquake struck at 5.46am on 17 January 1995. The Nikkei opened that day at 19,322, and
+    did not close above that level until 7 December. Leeson's positions were bets on a stable or rising Japanese
+    market.
+  fact: true
+  sources:
+  - s6
+  - s1
+- kind: stat
+  value: £500 million
+  label: one peer's figure sent to Singapore in about six weeks
+  narration: Funding sent to Singapore from the parent and associated companies rose sharply toward the end of February.
+    Just before the collapse it reached twice Barings Group capital. One peer put the sum sent to Singapore at about
+    £500 million in roughly six weeks.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: £827 million
+  label: unreported losses by 27 February 1995
+  narration: Unreported cumulative losses grew almost threefold, to £827 million by 27 February 1995. Against recorded
+    group capital of about £350 million at December 1994, that was more than double what the bank had on its books.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: stat
+  value: £927 million
+  label: losses including the cost of closing all positions
+  narration: Including the cost of closing out all positions, losses on the unauthorised trading totalled £927 million.
+    About a quarter of the eventual gross losses were incurred on a single day.
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: 23 Feb 1995
+  label: 'Leeson leaves Singapore, note: ''I''m sorry'''
+  narration: Leeson left Singapore on 23 February 1995 and left a note reading 'I'm sorry'. He was later jailed
+    in Frankfurt while fighting extradition to Singapore.
+  fact: true
+  sources:
+  - s6
+  - s4
+- kind: chapter
+  label: Entry 4
+  title: The £1 sale and who paid
+  narration: The £1 sale and who paid.
+- kind: milestones
+  title: Collapse unfolds
+  items:
+  - value: 26 Feb 1995
+    label: Administrators appointed
+  - value: 27 Feb 1995
+    label: Chancellor announces inquiry
+  narration: Administrators were appointed to the Barings Group parent and other group companies on 26 February
+    1995. The next day, the Chancellor announced an inquiry by the Board of Banking Supervision.
+  fact: true
+  sources:
+  - s1
+- kind: compare
+  title: ING's takeover
+  items:
+  - value: £1
+    label: symbolic price paid
+  - value: £660 million
+    label: put in to cover liabilities
+  narration: Then came the sale. ING took control after British court approval, paying a symbolic £1 and putting
+    in £660 million to cover outstanding liabilities. Bondholders objected, and they faced heavy losses.
+  fact: true
+  sources:
+  - s4
+- kind: text
+  text: ING says it will not pay Leeson's bonus
+  narration: ING planned to keep Barings' roughly 4,000 staff and pay tens of millions of pounds in bonuses. Its
+    chairman, Aad Jacobs, said it would not pay Leeson's bonus.
+  fact: true
+  sources:
+  - s4
+- kind: chapter
+  label: Entry 5
+  title: The inquiry and the verdict
+  narration: The inquiry and the verdict.
+- kind: date
+  value: 18 July 1995
+  label: Board of Banking Supervision issues its report
+  narration: The Board of Banking Supervision issued its report on 18 July 1995. It did not hold the Bank of England
+    responsible for the collapse. It placed responsibility on Barings' management and board, though it criticised
+    the Bank's ongoing supervision of the Group.
+  fact: true
+  sources:
+  - s1
+- kind: quote
+  text: was due to the unauthorised and ultimately catastrophic activities of, it appears, one individual (Leeson)
+  attribution: Report's preliminary conclusion, quoted by peers
+  narration: Peers quoted the report's preliminary conclusion that the collapse 'was due to the unauthorised and
+    ultimately catastrophic activities of, it appears, one individual (Leeson)'. One peer said the report listed
+    Leeson, total management failure and regulatory failure as three factors.
+  fact: true
+  sources:
+  - s2
+- kind: quote
+  text: informal but effective
+  attribution: The Bank's view of Barings' controls, quoted by peers
+  narration: Peers also quoted a finding that the Bank regarded Barings' controls as 'informal but effective'.
+  fact: true
+  sources:
+  - s2
+- kind: compare
+  title: Losses against capital
+  items:
+  - value: £927 million
+    label: losses on unauthorised trading
+  - value: £350 million
+    label: recorded capital
+  narration: 'Closing the account. Losses on the unauthorised trading totalled £927 million, against about £350
+    million of recorded capital. ING put the accumulated losses at £860 million. The assumption that proved wrong
+    sits in that phrase: that controls regarded as informal but effective were enough.'
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s2
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: stat
+  value: £1
+  label: price of a bank over 230 years old
+  narration: A bank over 230 years old sold for £1.
+  fact: true
+  sources:
+  - s5
+  - s4
+  short_only: true
+- kind: text
+  text: ING takes control after court approval
+  narration: ING took control of Barings after British court approval.
+  fact: true
+  sources:
+  - s4
+  - s5
+  short_only: true
+- kind: compare
+  title: ING's deal for Barings
+  items:
+  - value: £1
+    label: symbolic price paid
+  - value: £660 million
+    label: put in to cover liabilities
+  narration: It paid a symbolic £1 and put in £660 million to cover outstanding liabilities.
+  fact: true
+  sources:
+  - s4
+  - s5
+  short_only: true
+- kind: text
+  text: Bondholders objected and faced heavy losses
+  narration: Bondholders objected, and they faced heavy losses.
+  fact: true
+  sources:
+  - s4
+  - s5
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

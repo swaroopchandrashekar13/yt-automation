@@ -1,14 +1,12 @@
 {
-  // One VS Code window for all three repos. Open this file with File > Open Workspace from File.
-  // The second folder assumes ai-creator-os is cloned next to this repo; change its path if not.
+  // One VS Code window for production and the Portal. Open this file with File > Open Workspace from File.
   "folders": [
-    { "name": "studio (yt-automation)", "path": "." },
-    { "name": "Creator OS (ai-creator-os)", "path": "../ai-creator-os" },
+    { "name": "Production (yt-automation)", "path": "." },
     { "name": "Portal (agent-platform)", "path": "../agent-platform" }
   ],
   "settings": {
-    // One shared Python environment for both repos, made by scripts\setup.ps1.
-    "python.defaultInterpreterPath": "${workspaceFolder:studio (yt-automation)}\\.venv\\Scripts\\python.exe",
+    // One shared Python environment for both production services, made by scripts\setup.ps1.
+    "python.defaultInterpreterPath": "${workspaceFolder:Production (yt-automation)}\\.venv\\Scripts\\python.exe",
     "python.terminal.activateEnvironment": true,
     "python.testing.pytestEnabled": true,
     "files.exclude": {
@@ -30,7 +28,7 @@
   },
   "tasks": {
     "version": "2.0.0",
-    "options": { "cwd": "${workspaceFolder:studio (yt-automation)}" },
+    "options": { "cwd": "${workspaceFolder:Production (yt-automation)}" },
     "inputs": [
       { "id": "project", "type": "promptString", "description": "Story id (folder name under projects\\)" },
       {
@@ -115,8 +113,8 @@
       {
         "label": "Tests: Creator OS",
         "type": "shell",
-        "command": "${workspaceFolder:studio (yt-automation)}\\.venv\\Scripts\\python -m pytest -q",
-        "options": { "cwd": "${workspaceFolder:Creator OS (ai-creator-os)}\\backend" },
+        "command": "${workspaceFolder:Production (yt-automation)}\\.venv\\Scripts\\python -m pytest -q",
+        "options": { "cwd": "${workspaceFolder:Production (yt-automation)}\\creator-os\\backend" },
         "group": "test",
         "problemMatcher": []
       }

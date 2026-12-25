@@ -1,0 +1,512 @@
+# Exported from Creator OS run run_9da3b5bab7c14f74 on 2026-12-22.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: momofuku-ando-before-instant-noodles-27
+channel: the-unseen-years
+title: 'Momofuku Ando Before Instant Noodles: Jail, Debt and a Shed'
+short_title: Who was Momofuku Ando at 47?
+summary: Jail, a failed credit association, and a year of experiments in a backyard shed at 47
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Our Founder – Nissin Foods Group, Nissin Foods Group (official company site)
+  url: https://www.nissin.com/en_jp/about/founder/
+  accessed: '2026-12-22'
+- id: s2
+  title: 'Andō Momofuku: An Inventor Who Used His Noodle to Change Global Food Culture (Shapers of Japanese History),
+    nippon.com'
+  url: https://www.nippon.com/en/views/b07206/ando-momofuku-an-inventor-who-used-his-noodle-to-change-global-food-culture.html
+  accessed: '2026-12-22'
+- id: s3
+  title: Andō Momofuku (nippon.com print edition)
+  url: https://www.nippon.com/en/articles/print/12691
+  accessed: '2026-12-22'
+- id: s5
+  title: Momofuku Ando (biography entry, citing NYT, FT, BBC, Japan Times obituaries), Wikipedia
+  url: https://en.wikipedia.org/wiki/Momofuku_Ando
+  accessed: '2026-12-22'
+- id: s4
+  title: Momofuku Ando – Lemelson-MIT Inventor Profile, Lemelson-MIT Program
+  url: https://lemelson.mit.edu/resources/momofuku-ando
+  accessed: '2026-12-22'
+scenes:
+- kind: stat
+  value: '47'
+  label: Ando's age when his credit union went bankrupt
+  narration: In 1957, Momofuku Ando was 47 years old, and a credit union he headed had just gone bankrupt.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+- kind: text
+  text: Left with one rented house in Ikeda, Osaka
+  narration: He lost nearly all his wealth. The one thing left was a rented house in Ikeda, Osaka.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: stat
+  value: Age 48
+  label: when he marketed the first precooked instant noodles
+  narration: Within about a year he would be marketing the first precooked instant noodles, at age 48. But that
+    came after a year of experiments, and after a long run of earlier failures.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: date
+  value: 5 March 1910
+  label: Momofuku Ando is born
+  narration: To see how a man reaches a low point like that, we start in 1910.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: chapter
+  label: Part 1
+  title: Taiwan and Osaka, 1910 to 1933
+  narration: Taiwan and Osaka, 1910 to 1933.
+- kind: text
+  text: Born in Taiwan, then ruled by Japan
+  narration: Momofuku Ando was born on March 5, 1910, in Taiwan, which was then ruled by Japan. He lost his parents
+    when he was young.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+  - s2
+- kind: list
+  title: His upbringing
+  items:
+  - Parents lost when he was young
+  - Raised by his grandparents
+  - Kimono or textile shop in Tainan
+  narration: His grandparents raised him. They ran a kimono or textile shop in Tainan.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s5
+- kind: stat
+  value: '22'
+  label: his age when he started his own business
+  narration: At 22, around 1932, he started his own business, selling knitted goods or textiles.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s5
+- kind: compare
+  items:
+  - value: A branch
+    label: 'one account: opened there the next year'
+  - value: '1933'
+    label: 'another account: he moved to Osaka'
+  narration: By about 1933 he was in Osaka. One account says he opened a branch there the next year, and another
+    says he moved there in 1933.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s5
+- kind: chapter
+  label: Part 2
+  title: Many ventures, then the war
+  narration: Many ventures, then the war.
+- kind: list
+  title: Ventures beyond textiles
+  items:
+  - Slide projector manufacturing
+  - Charcoal production
+  - Barrack housing
+  - Salt production
+  narration: Textiles were only the start. Over the years, Ando tried slide projector manufacturing, charcoal production,
+    barrack housing, salt production and even founding a school.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Nissin's own account says some of these failed
+  narration: That is a long list for one working life, and Nissin's own account says some of these ventures failed.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: A chain-reaction bankruptcy and the war cost him his company
+  narration: Then a chain-reaction bankruptcy, and the war, cost him his company.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s2
+- kind: milestones
+  items:
+  - value: Company lost
+    label: Bankruptcy and the war
+  - value: Salt business
+    label: Small start in Ikeda, Osaka
+  - value: Nissin
+    label: The salt business becomes its seed
+  narration: He started again with a small salt-making business in Ikeda, Osaka. That business became the seed of
+    Nissin.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s2
+- kind: text
+  text: A long ramen line at a black market near Osaka Station
+  narration: After the war, Ando saw a long line outside a black-market ramen stall near Osaka Station. It convinced
+    him that demand for noodles was strong.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: Part 3
+  title: Jail and a tax case, 1948
+  narration: Jail and a tax case, 1948.
+- kind: date
+  value: Around 1948
+  label: Ando faces a tax-evasion case
+  narration: Around 1948, when he was about 38, Ando faced a tax-evasion case.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: compare
+  title: The outcome is disputed
+  items:
+  - value: Found innocent
+    label: one account
+  - value: 2 years in jail
+    label: other biographies
+  narration: How it ended is disputed. One account says he was found innocent. Other biographies say he was convicted
+    and served about two years in jail.
+  fact: true
+  sources:
+  - s4
+  - s5
+- kind: text
+  text: 'His account: student scholarships counted as tax evasion'
+  narration: Ando's own account gives a reason for the charge. The scholarships he gave to students counted as tax
+    evasion under the rules of the time.
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: Part 4
+  title: The credit union, 1957
+  narration: The credit union, 1957.
+- kind: date
+  value: '1957'
+  label: Ando's credit union goes bankrupt
+  narration: In 1957, a credit union that Ando headed went bankrupt.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: stat
+  value: Nearly all
+  label: of his wealth lost, except a rented house
+  narration: He lost nearly all his wealth, except a rented house in Ikeda, Osaka. He was about 47, since he had
+    been born in March 1910.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+- kind: stat
+  value: 9 years
+  label: from the 1948 tax case to the credit union
+  narration: Going by the 1948 date, nine years separated the tax case from the credit union.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+  - s2
+  - s3
+- kind: list
+  items:
+  - Textiles
+  - Charcoal and salt
+  - Barrack housing and projectors
+  - A school and a tax case
+  narration: By then he had tried textiles, charcoal, salt, barrack housing, projectors and a school, and he had
+    been through a tax case.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s5
+- kind: stat
+  value: 1 year
+  label: of noodle experiments after the collapse
+  narration: The year that followed went into experiments with noodles.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: chapter
+  label: Part 5
+  title: A year in the backyard shed
+  narration: A year in the backyard shed.
+- kind: stat
+  value: About 4 hours
+  label: of sleep a night, with no day off for a year
+  narration: The work was done in a backyard shed, and it took about a year. In that time, Ando worked without a
+    day off, and slept roughly four hours a night.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: text
+  text: Tasty, long-lasting, quick, cheap, safe and sanitary
+  narration: He set himself five goals. The noodles had to taste good, keep a long time, cook quickly, be cheap,
+    and be safe and sanitary.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: The two technical problems
+  items:
+  - Preserving the noodles
+  - Making them ready with only hot water
+  narration: 'The main technical problems were two: how to preserve the noodles, and how to make them ready with
+    only hot water.'
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: 'The breakthrough: flash-frying'
+  narration: The breakthrough was flash-frying.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: compare
+  items:
+  - value: Tempura
+    label: 'Masako''s frying: oil drives out moisture'
+  - value: Noodles
+    label: flash-fried by the same method
+  narration: The idea came from his wife Masako's tempura frying, in which oil drives moisture out of the batter.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: list
+  title: What flash-frying gave
+  items:
+  - Noodles that keep well
+  - Noodles that rehydrate fast
+  narration: Applied to noodles, the same method gave a product that keeps well and rehydrates fast.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: chapter
+  label: Part 6
+  title: Chicken Ramen, August 1958
+  narration: Chicken Ramen, August 1958.
+- kind: date
+  value: 25 August 1958
+  label: first precooked instant noodles marketed
+  narration: On August 25, 1958, Ando marketed the first precooked instant noodles. He was 48.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: stat
+  value: ¥35
+  label: per serving, about six times udon (one source)
+  narration: Chicken Ramen cost ¥35 a serving. One biography puts that at about six times the price of udon or soba
+    at the time. Only one biography gives this figure, so it is best taken as a rough guide.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: ¥4.3 billion
+  label: yearly sales five years after launch
+  narration: Five years after launch, yearly sales reached ¥4.3 billion.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: chapter
+  label: Part 7
+  title: What came after
+  narration: What came after.
+- kind: date
+  value: 18 Sep 1971
+  label: Cup Noodles launched; Ando was 61
+  narration: Ando's company, Nissin Food Products, later launched Cup Noodles on September 18, 1971. He was 61.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: date
+  value: 5 January 2007
+  label: Ando dies of heart failure, aged 96
+  narration: He died of heart failure on January 5, 2007, at a hospital in Ikeda, Osaka. He was 96.
+  fact: true
+  sources:
+  - s5
+  - s4
+- kind: milestones
+  title: Ikeda, Osaka
+  items:
+  - value: After the war
+    label: Starts a small salt business
+  - value: '1957'
+    label: Keeps only a rented house
+  - value: '2007'
+    label: Dies at a hospital there
+  narration: Ikeda was the same town where he had started with a small salt-making business, and where he had kept
+    a rented house.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s2
+  - s1
+  - s3
+- kind: chapter
+  label: Part 8
+  title: The last quiet summer
+  narration: The last quiet summer.
+- kind: date
+  value: Summer 1958
+  label: before August 25
+  narration: Now go back to the summer of 1958, before August 25.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+- kind: text
+  text: A year of experiments nearly done, nothing on sale yet
+  narration: The year of experiments was coming to its end. The noodles were not yet on sale.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+  - s2
+  - s3
+- kind: stat
+  value: '48'
+  label: his age, with a frying method and nothing in shops
+  narration: Ando was 48, with a method taken from his wife's tempura frying, and nothing yet in the shops.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+  - s2
+  - s3
+- kind: compare
+  title: What the years showed
+  items:
+  - value: Nearly all lost
+    label: 1957 credit union collapse
+  - value: 1 year
+    label: worked on one idea, no day off
+  narration: Those years had already shown that he could lose nearly everything, and still spend a year working
+    on a single idea.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: stat
+  value: '47'
+  label: his age, with a rented house and little else
+  narration: At 47, he had a rented house and little else.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+  short_only: true
+- kind: date
+  value: '1957'
+  label: a credit union he headed goes bankrupt
+  narration: In 1957, a credit union he headed went bankrupt.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+  short_only: true
+- kind: text
+  text: Lost nearly all wealth except a rented house
+  narration: He lost nearly all his wealth, except a rented house in Ikeda, Osaka.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+  short_only: true
+- kind: list
+  title: Already tried
+  items:
+  - Textiles
+  - Charcoal
+  - Salt
+  - A school
+  narration: He had already tried textiles, charcoal, salt and a school.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  short_only: true
+- kind: date
+  value: August 1958
+  label: at 48, first precooked instant noodles
+  narration: A year later, at 48, he marketed the first precooked instant noodles.
+  fact: true
+  sources:
+  - s4
+  - s5
+  - s1
+  - s2
+  - s3
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

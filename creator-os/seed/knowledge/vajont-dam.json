@@ -1,0 +1,775 @@
+{
+  "slug": "vajont-dam",
+  "title": "The Dam That Held",
+  "working_title": "Vajont Dam 1963: The 25-Metre Margin",
+  "category": "engineering",
+  "format": "engineers_cut",
+  "angle": "The dam held; the mountain beside it didn't. The owners kept the lake inside a 25-metre safety margin set by a scale model, and the slide that came was twice the size of the lake.",
+  "audience": "Engineering students, engineers and curious viewers who want depth",
+  "signals": {
+    "evergreen": 0.85,
+    "visual_potential": 0.8,
+    "story_strength": 0.85,
+    "production_cost": 0.4,
+    "assumption_note": "Editor estimates stored with the seed pack, not measured audience data. Dam stories are Fatal Flaws' strongest topic (strategy v2, vidIQ, 19 Dec 2026)."
+  },
+  "research_note": "Test material for the engineer's cut. Figures come from Genevois and Ghirotti (2005), the Italian Civil Protection Department, ASDSO's case study and Wikipedia, read on 20 Dec 2026. Where sources differ (death toll 1,917 official to about 2,000; dam height 262 to 276 m; wave height), the narration uses the official or the more cautious figure. Before publishing, check every number against the Italian parliamentary inquiry and the trial records, as the strategy asks.",
+  "sources": [
+    {
+      "id": "genevois2005",
+      "title": "The 1963 Vaiont Landslide (Genevois and Ghirotti, 2005)",
+      "url": "https://damfailures.org/sites/default/files/wp-content/uploads/2019/02/Genevois2005.pdf",
+      "publisher": "the journal Giornale di Geologia Applicata",
+      "reliability": "academic"
+    },
+    {
+      "id": "protciv",
+      "title": "The Vajont landslide",
+      "url": "https://servizio-nazionale.protezionecivile.gov.it/en/pagina-base/vajont-landslide/",
+      "publisher": "Italy's Civil Protection Department",
+      "reliability": "official"
+    },
+    {
+      "id": "asdso",
+      "title": "Vajont Dam (Italy, 1963): case study and lessons learned",
+      "url": "https://damfailures.org/case-study/vajont-dam-italy-1963",
+      "publisher": "Association of State Dam Safety Officials",
+      "reliability": "reference"
+    },
+    {
+      "id": "wikipedia",
+      "title": "Vajont Dam",
+      "url": "https://en.wikipedia.org/wiki/Vajont_Dam",
+      "publisher": "Wikipedia",
+      "reliability": "reference"
+    },
+    {
+      "id": "merlin",
+      "title": "Biographical notes of Tina Merlin",
+      "url": "https://tinamerlin.it/?p=2439",
+      "publisher": "Tina Merlin archive",
+      "reliability": "reference"
+    }
+  ],
+  "sections": [
+    {
+      "id": "moment",
+      "part": "moment",
+      "title": "The dam that held"
+    },
+    {
+      "id": "mechanism",
+      "part": "mechanism",
+      "title": "A mountain on clay"
+    },
+    {
+      "id": "warnings",
+      "part": "warnings",
+      "title": "Warned for years"
+    },
+    {
+      "id": "last-days",
+      "part": "warnings",
+      "title": "The last days"
+    },
+    {
+      "id": "decide",
+      "part": "decide",
+      "title": "What would you have done?"
+    },
+    {
+      "id": "changed",
+      "part": "changed",
+      "title": "What changed"
+    }
+  ],
+  "facts": [
+    {
+      "id": "m1",
+      "section": "moment",
+      "claim": "On 9 October 1963 at 22:39 about 270 million cubic metres of rock slid from Monte Toc into the Vajont reservoir; the dam survived with minor damage.",
+      "narration": "At 10:39 on the night of 9 October 1963, a piece of mountain about 270 million cubic metres in size slid into the lake behind the Vajont Dam. The dam held. It is still standing today.",
+      "sources": [
+        "genevois2005",
+        "protciv"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 270,
+        "unit": "million m³",
+        "label": "of rock slid into the lake",
+        "sub": "Vajont, 9 October 1963"
+      },
+      "hook": true
+    },
+    {
+      "id": "m2",
+      "section": "moment",
+      "claim": "Almost 2,000 people died; the official death toll is 1,917, and 400 people were never found.",
+      "narration": "Within minutes, almost two thousand people were dead. Italy's official count is 1,917. Four hundred of them were never found.",
+      "sources": [
+        "protciv",
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 1917,
+        "label": "official death toll",
+        "sub": "400 people were never found"
+      }
+    },
+    {
+      "id": "m3",
+      "section": "moment",
+      "claim": "The wave crested about 140 m above the dam crest and overtopped the dam by more than 100 m, destroying Pirago, Villanova, Rivalta, Faè and most of Longarone.",
+      "narration": "The rock drove the lake out of its valley. A wave rose more than a hundred metres above the top of the dam, poured over it, and fell on the valley below. Most of the town of Longarone, and the villages of Pirago, Villanova, Rivalta and Faè, were swept away.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          "Rock enters the lake",
+          "Wave tops the dam by 100+ m",
+          "Longarone swept away"
+        ]
+      }
+    },
+    {
+      "id": "m6",
+      "section": "moment",
+      "claim": "The Vajont Dam, built by SADE between 1957 and 1960 to a design by Carlo Semenza, is a double-curvature thin arch dam about 262 m high, the highest double-arch dam in Europe.",
+      "narration": "The dam was a landmark. Built by the electricity company SADE between 1957 and 1960, to a design by the engineer Carlo Semenza, it is a thin arch curved in two directions, about 262 metres high. It was the highest dam of its kind in Europe.",
+      "sources": [
+        "genevois2005",
+        "wikipedia"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 262,
+        "unit": "m",
+        "label": "high, a thin double-curved arch",
+        "sub": "Finished in 1960"
+      }
+    },
+    {
+      "id": "m4",
+      "section": "moment",
+      "claim": "A 1:200 scale-model study led SADE to treat a reservoir level about 25 m below the crest as safe from an overtopping wave; on the night of the slide the reservoir stood at about 700.4 m, about 25 m (82 ft) below the crest.",
+      "narration": "Here is the number that matters. Before that night, a scale model had convinced the dam's owners that keeping the lake about 25 metres below the top of the dam would stop any landslide wave from spilling over. On the night of the slide, the lake was about 25 metres below the top. They were inside their own safety margin. The wave went over anyway.",
+      "sources": [
+        "wikipedia",
+        "asdso"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 25,
+        "unit": "m",
+        "label": "the 'safe' margin below the crest",
+        "sub": "set from a 1:200 scale model"
+      }
+    },
+    {
+      "id": "m5",
+      "section": "moment",
+      "claim": "The November 1960 slide was about 700,000 cubic metres; the October 1963 slide was about 270 million cubic metres.",
+      "narration": "Three years earlier, a slide of about seven hundred thousand cubic metres had already fallen into this lake. The one that came in 1963 was hundreds of times bigger. This film is about how the people running the dam got from one to the other, while the mountain warned them for years.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Nov 1960 slide",
+            "value": 0.7
+          },
+          {
+            "label": "Oct 1963 slide",
+            "value": 270
+          }
+        ],
+        "unit": "million m³"
+      }
+    },
+    {
+      "id": "k0",
+      "section": "mechanism",
+      "claim": "The Vajont reservoir was meant to collect water from reservoirs in the Cadore region and send it to the Soverzene power plant; it was considered the most significant engineering work for electricity production in Italy at the time.",
+      "narration": "It was built for a reason. The lake behind it was meant to gather water from other reservoirs in the Cadore mountains and send it on to the Soverzene power station. In its day, Italy saw it as the country's most important engineering work for electricity.",
+      "sources": [
+        "protciv"
+      ]
+    },
+    {
+      "id": "k00",
+      "section": "mechanism",
+      "claim": "A general geological report on the site by Dal Piaz in 1928 did not identify the ancient landslide.",
+      "narration": "The first geological report on the site, written by the geologist Dal Piaz back in 1928, was a general survey. It did not identify any ancient landslide on the slope. For years, the project went ahead on that picture of the valley.",
+      "sources": [
+        "genevois2005"
+      ]
+    },
+    {
+      "id": "k1",
+      "section": "mechanism",
+      "claim": "The 1959-60 geological study by Giudici and Semenza proposed that the left bank of the valley, on Monte Toc, was an old landslide.",
+      "narration": "To see why, start with the mountain. The lake filled a deep gorge, and on its left bank rose Monte Toc. In 1959 and 1960, the geologists Giudici and Edoardo Semenza studied that slope in detail and concluded that much of it was an ancient landslide: a huge block that had slid once before and come to rest.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "title",
+        "title": "An ancient landslide",
+        "subtitle": "The left bank, Monte Toc"
+      }
+    },
+    {
+      "id": "k2",
+      "section": "mechanism",
+      "claim": "In August 1960 Edoardo Semenza defined the old landslide's failure surface, geometry and volume.",
+      "narration": "By August 1960, Edoardo Semenza had worked out where the old sliding surface lay, how big the block was, and how it was shaped. The danger was never a few loose rocks. It was the mountainside itself.",
+      "sources": [
+        "genevois2005"
+      ]
+    },
+    {
+      "id": "k3",
+      "section": "mechanism",
+      "claim": "Rising reservoir levels and heavy rainfall reduced the shear strength of saturated ground and reactivated a historic failure surface; a saturated clay layer acted as a lubricant and a membrane.",
+      "narration": "Underneath the block lay thin layers of clay. Soaked clay loses its grip. Filling the reservoir pushed water into the foot of the slope, and heavy rain soaked it from above. The lake the engineers had made was weakening the ground that held the mountain in place.",
+      "sources": [
+        "asdso"
+      ],
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "Dry clay",
+          "lines": [
+            "Holds the block",
+            "Grips the slope"
+          ]
+        },
+        "right": {
+          "title": "Soaked clay",
+          "lines": [
+            "Loses strength",
+            "Lets the block slide"
+          ]
+        }
+      }
+    },
+    {
+      "id": "k4",
+      "section": "mechanism",
+      "claim": "Slope movements began in March 1960 when the reservoir reached 590 m above sea level; in December 1962, at 700 m, displacement rates exceeded 1.5 cm a day; the reservoir was then lowered to 650 m by March 1963.",
+      "narration": "The instruments showed the link. The slope began to move in March 1960, when the water reached 590 metres above sea level. In late 1962, with the lake at 700 metres, it was creeping more than a centimetre and a half a day. The operators lowered the lake to 650 metres, and by March 1963 it had come down.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "date": "Mar 1960",
+            "label": "590 m: slope starts to move"
+          },
+          {
+            "date": "Nov 1960",
+            "label": "650 m: first slide"
+          },
+          {
+            "date": "Dec 1962",
+            "label": "700 m: 1.5 cm a day"
+          },
+          {
+            "date": "Mar 1963",
+            "label": "Lowered to 650 m"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "k5",
+      "section": "mechanism",
+      "claim": "Refilling resumed in April 1963 and the slope's movement returned; in early September 1963 at 710 m velocity rose from 0.5 to 1.0 cm a day.",
+      "narration": "When the water went up again in April 1963, so did the movement. In early September, at 710 metres, the slope sped up from half a centimetre to a full centimetre a day. The water level was the throttle, and everyone could read the gauge.",
+      "sources": [
+        "genevois2005",
+        "asdso"
+      ]
+    },
+    {
+      "id": "k6",
+      "section": "mechanism",
+      "claim": "The full reservoir volume was 169 million cubic metres; the 1963 slide, about 270 million cubic metres, was roughly twice the volume of water impounded at the time.",
+      "narration": "Now the calculation. Full, the reservoir could hold about 169 million cubic metres of water, and on the last night it held less than that. The block that fell was about 270 million cubic metres, roughly twice the water in the lake. When the falling mass is bigger than the lake it lands in, the water has nowhere to go but up and out.",
+      "sources": [
+        "genevois2005",
+        "asdso"
+      ],
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "Reservoir, full",
+          "lines": [
+            "about 169 million m³",
+            "of water"
+          ]
+        },
+        "right": {
+          "title": "The slide",
+          "lines": [
+            "about 270 million m³",
+            "of rock"
+          ]
+        }
+      }
+    },
+    {
+      "id": "k7",
+      "section": "mechanism",
+      "claim": "The slide mass, about 250 m thick, moved 300 to 400 m horizontally in less than 45 seconds at an estimated 20 to 30 m/s.",
+      "narration": "And it fell fast. The block, about 250 metres thick, moved three to four hundred metres sideways in less than 45 seconds. That is an estimated 20 to 30 metres a second, roughly 70 to 110 kilometres an hour, for a piece of mountain two kilometres long.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 45,
+        "unit": "s",
+        "label": "from first movement to collapse",
+        "sub": "20 to 30 metres a second"
+      }
+    },
+    {
+      "id": "k8",
+      "section": "mechanism",
+      "claim": "The slide pushed the Colle Isolato, a hill of about 2.5 million cubic metres, about 50 m uphill.",
+      "narration": "It crossed the gorge and struck the far side so hard that it shoved a whole hill, the Colle Isolato, about fifty metres up the opposite slope.",
+      "sources": [
+        "genevois2005"
+      ]
+    },
+    {
+      "id": "k10",
+      "section": "mechanism",
+      "claim": "The wave first hit Erto and Casso, then about 50 million cubic metres of water overtopped the dam; the wave was still about 70 m high at the confluence with the Piave.",
+      "narration": "The water went both ways. The wave first rushed up the far slope toward the villages of Erto and Casso. Then about fifty million cubic metres of water went over the dam and down the narrow gorge. Where the Vajont meets the Piave river, the wave was still about seventy metres high.",
+      "sources": [
+        "protciv",
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          "Up toward Erto and Casso",
+          "50 million m³ over the dam",
+          "Still 70 m high at the Piave"
+        ]
+      }
+    },
+    {
+      "id": "k9",
+      "section": "mechanism",
+      "claim": "The dam survived with minor damage; it was later estimated to have withstood a load about eight times greater than it was designed for, and only its top metre or so of masonry was washed away.",
+      "narration": "The dam itself took the blow. One later analysis estimated it carried about eight times the load it was designed for, and it lost only about its top metre. As a structure, it did its job. As a system, the dam and its valley were a catastrophe.",
+      "sources": [
+        "genevois2005",
+        "wikipedia"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 8,
+        "unit": "x",
+        "label": "the load the dam was designed for",
+        "sub": "It lost only its top metre"
+      }
+    },
+    {
+      "id": "w1",
+      "section": "warnings",
+      "claim": "In March 1959 a landslide of about 6 million cubic metres at the Pontesei reservoir overtopped that dam by a few metres; one person was killed.",
+      "narration": "The first warning came from a neighbour. In March 1959, at the Pontesei reservoir in the same mountains, a landslide of about six million cubic metres fell into the lake and sent water over that dam. One person was killed.",
+      "sources": [
+        "genevois2005",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "w2",
+      "section": "warnings",
+      "claim": "While a road was built on Monte Toc, shifts and fractures appeared, and three experts told SADE that the mountainside was unstable.",
+      "narration": "Around the same time, cracks and shifts appeared while a road was being cut across Monte Toc. Three experts told the company building the dam, SADE, that the mountainside was unstable.",
+      "sources": [
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "w3",
+      "section": "warnings",
+      "claim": "Journalist Tina Merlin reported in l'Unità on the danger building up with the construction of the Vajont dam; she was prosecuted for spreading false and tendentious news meant to disturb public order and was acquitted by a court in Milan.",
+      "narration": "Outside the company, a local journalist, Tina Merlin, wrote in the newspaper l'Unità about the danger building up around the dam. She was prosecuted for spreading false news meant to disturb public order. A court in Milan acquitted her.",
+      "sources": [
+        "merlin"
+      ],
+      "visual": {
+        "type": "title",
+        "title": "Tina Merlin",
+        "subtitle": "Journalist, l'Unità"
+      }
+    },
+    {
+      "id": "w4",
+      "section": "warnings",
+      "claim": "At the end of October 1960 a continuous crack about one metre wide and two and a half kilometres long appeared on the slope, which was moving more than 3 cm a day.",
+      "narration": "In late October 1960, the mountain wrote its own warning. A continuous crack opened across the slope, about a metre wide and two and a half kilometres long. Everything above it was moving more than three centimetres a day.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 2.5,
+        "unit": "km",
+        "label": "long crack across the slope",
+        "sub": "About a metre wide, October 1960"
+      }
+    },
+    {
+      "id": "w5",
+      "section": "warnings",
+      "claim": "On 4 November 1960, with the reservoir at about 650 m, about 700,000 cubic metres detached from the western part of the old landslide and entered the reservoir.",
+      "narration": "On 4 November 1960, with the lake at about 650 metres, around seven hundred thousand cubic metres of rock broke off the western edge of the old landslide and fell into the water.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "big_stat",
+        "value": 700000,
+        "unit": "m³",
+        "label": "fell into the lake",
+        "sub": "4 November 1960"
+      }
+    },
+    {
+      "id": "w6",
+      "section": "warnings",
+      "claim": "After the November 1960 slide the reservoir was lowered to 600 m by early January 1961, and a bypass tunnel on the right side of the valley was completed in October 1961, after which refilling began.",
+      "narration": "SADE's answer was engineering. They lowered the lake to 600 metres by early January 1961. They dug a bypass tunnel through the opposite side of the valley, finished in October 1961. And then they began to fill the lake again.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "flow",
+        "steps": [
+          "Slide, Nov 1960",
+          "Lake lowered to 600 m",
+          "Bypass tunnel, Oct 1961",
+          "Refilling begins"
+        ]
+      }
+    },
+    {
+      "id": "w7",
+      "section": "warnings",
+      "claim": "In 1961 Leopold Müller formulated a technical study programme for SADE that recommended daily surveys and controlled changes of the reservoir level.",
+      "narration": "The geology was not ignored. It was managed. In 1961 the engineer Leopold Müller drew up a programme of studies for SADE: survey the slope every day, and raise or lower the lake slowly, under control.",
+      "sources": [
+        "genevois2005"
+      ]
+    },
+    {
+      "id": "w8",
+      "section": "warnings",
+      "claim": "SADE-funded experiments on a 1:200 scale model at Nove, run by Ghetti and Marzolo of the University of Padua in 1961 and 1962, led SADE to decide that keeping the reservoir about 25 m below the crest would prevent a displacement wave from overtopping the dam; the model's predictions were later criticised as approximate.",
+      "narration": "They also built a model of the reservoir at one two-hundredth scale, at Nove, and in 1961 and 1962 researchers from the University of Padua tested landslide waves in it. From those tests came the rule: keep the lake about 25 metres below the crest, and any wave would stay behind the dam. Later reviews called the model's predictions approximate.",
+      "sources": [
+        "wikipedia",
+        "asdso"
+      ],
+      "visual": {
+        "type": "compare",
+        "left": {
+          "title": "The model's rule",
+          "lines": [
+            "Lake 25 m below the crest",
+            "Wave stays behind the dam"
+          ]
+        },
+        "right": {
+          "title": "9 October 1963",
+          "lines": [
+            "Lake about 25 m below",
+            "Wave 100+ m over the top"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w10",
+      "section": "warnings",
+      "claim": "As the reservoir rose, residents reported earthquakes felt in the valley, and SADE played them down.",
+      "narration": "As the lake rose again, people in the valley reported earthquakes strong enough to feel in their homes. SADE played them down.",
+      "sources": [
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "w9",
+      "section": "warnings",
+      "claim": "Italy nationalised electricity in 1962 and the Vajont dam passed from SADE to the state company ENEL before the disaster.",
+      "narration": "Then the owner changed. Italy nationalised its electricity industry in 1962, and the dam passed from SADE to the new state company, ENEL. The people, the plans and the problem stayed the same.",
+      "sources": [
+        "wikipedia",
+        "asdso"
+      ]
+    },
+    {
+      "id": "d1",
+      "section": "last-days",
+      "claim": "In early September 1963 the reservoir reached 710 m, its highest recorded level, about 50 ft (15 m) below the crest.",
+      "narration": "By early September 1963, the lake stood at 710 metres, the highest it would ever reach, about fifteen metres below the top of the dam.",
+      "sources": [
+        "genevois2005",
+        "asdso"
+      ]
+    },
+    {
+      "id": "d2",
+      "section": "last-days",
+      "claim": "On 26 September 1963 ENEL decided to lower the reservoir; in early October it was lowered to about 700 m during the third drawdown.",
+      "narration": "At the end of September, the operators decided to lower the lake. It was the third time they had tried to calm the mountain this way. In early October, the water came down to about 700 metres.",
+      "sources": [
+        "wikipedia",
+        "genevois2005"
+      ]
+    },
+    {
+      "id": "d3",
+      "section": "last-days",
+      "claim": "At the beginning of October 1963 the slope moved 2 to 4 cm a day, and on 9 October about 20 cm a day, during the drawdown.",
+      "narration": "This time, lowering the water did not slow the slope down. In the first days of October, it was moving two to four centimetres a day. On the ninth, it was moving about twenty.",
+      "sources": [
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Early Sep",
+            "value": 1
+          },
+          {
+            "label": "Early Oct",
+            "value": 4
+          },
+          {
+            "label": "9 Oct",
+            "value": 20
+          }
+        ],
+        "unit": "cm a day"
+      }
+    },
+    {
+      "id": "d4",
+      "section": "last-days",
+      "claim": "On the day of the disaster trees fell and rocks rolled into the reservoir, and engineers gathered at the site that evening.",
+      "narration": "On the ninth, trees on the slope were falling and rocks were rolling into the water. That evening, engineers gathered at the dam.",
+      "sources": [
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "d5",
+      "section": "last-days",
+      "claim": "Days before the disaster the mayor of Erto issued a notice urging evacuation and few people left; the mayor of Casso ordered the slopes evacuated and posted notice of an expected wave.",
+      "narration": "In the villages above the lake, the mayor of Erto put up a notice urging people to leave the slope. Few did. The mayor of Casso ordered the slopes cleared and posted a notice that a wave was expected.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "d6",
+      "section": "last-days",
+      "claim": "Shortly before the disaster, traffic below the dam was restricted, while phone messages said there might be a little water over the dam that night but nothing to be alarmed about.",
+      "narration": "Shortly before the end, traffic on the road below the dam was restricted. The message passed along by phone was that there might be a little water over the dam tonight, but nothing to be alarmed about.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "d7",
+      "section": "last-days",
+      "claim": "The slide began at 22:39 local time; the water reached Longarone at about 22:43, about four minutes later; the technical staff in the control centre at the left abutment were all killed.",
+      "narration": "At 10:39 that night, the mountain went. About four minutes later, the water reached Longarone. Among the first to die were the technicians in the control building beside the dam, the people closest to the instruments.",
+      "sources": [
+        "genevois2005",
+        "asdso"
+      ],
+      "visual": {
+        "type": "timeline",
+        "events": [
+          {
+            "date": "22:39",
+            "label": "The slope gives way"
+          },
+          {
+            "date": "22:43",
+            "label": "Water reaches Longarone"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "q1",
+      "section": "decide",
+      "claim": "At the end of September 1963 the slope was accelerating while the reservoir was being lowered toward the level the scale model said was safe.",
+      "narration": "So stop here. It is the end of September 1963, and you run the dam. The slope is speeding up. Your scale model says a lake 25 metres below the crest is safe, and you are lowering the water toward that line. Thousands of people live in the valley below, and nothing has fallen yet. Do you order the valley emptied tonight? Or do you trust the margin? What would you have done? Pause the film, decide, and tell us in the comments.",
+      "sources": [
+        "wikipedia",
+        "genevois2005"
+      ],
+      "visual": {
+        "type": "title",
+        "title": "What would you have done?",
+        "subtitle": "End of September 1963"
+      }
+    },
+    {
+      "id": "c0",
+      "section": "changed",
+      "claim": "The government initially attributed the disaster to natural causes.",
+      "narration": "At first, the government called it a natural disaster, as if the mountain had simply fallen by itself. Everything you have seen in this film says otherwise: it was measured, warned about and managed for years.",
+      "sources": [
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "c1",
+      "section": "changed",
+      "claim": "No stability analyses of the slope were done during construction or first filling, even after the first slide into the reservoir.",
+      "narration": "Afterwards, the reviews found something simple. No stability analysis of the slope was done while the dam was built or while the lake was first filled, not even after the slide of November 1960. The movement was measured for years. The question of whether the whole mountain could fail at once was never worked through.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "c2",
+      "section": "changed",
+      "claim": "Lessons drawn from Vajont include thorough geotechnical investigation and reservoir slope stability analysis for dams in mountainous areas, and that geo-hazards can exist even when a dam is considered safe and does not fail.",
+      "narration": "That became the lesson dam engineers draw from Vajont. The slopes around a reservoir need the same investigation and the same stability analysis as the dam itself, especially in the mountains. A dam can do everything it was designed to do, and still be the cause of a disaster.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "c3",
+      "section": "changed",
+      "claim": "Risk at Vajont was normalised and a clear, concise warning to evacuate was never issued in time; external independent review can catch oversights.",
+      "narration": "The second lesson is about people. At Vajont the danger was known, measured and argued about for years, and still no clear order to leave was given in time. Independent reviewers from outside the project are now a standard way to catch what the people inside have learned to live with.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "c6",
+      "section": "changed",
+      "claim": "A lesson drawn from Vajont is that remediation options are limited once a dam has been built.",
+      "narration": "And a third lesson: once a dam is built and its lake is filling, the choices left are few. You can lower the water, watch the slope, and warn the people below. At Vajont, the first two were done for years. The third came too late.",
+      "sources": [
+        "asdso"
+      ]
+    },
+    {
+      "id": "c4",
+      "section": "changed",
+      "claim": "The trial was moved to L'Aquila and ended with lenient sentences for a handful of SADE and ENEL engineers; Montedison, which had acquired SADE, was later ordered to compensate the affected municipalities.",
+      "narration": "The courts took years. The trial was moved far away, to L'Aquila, and ended with light sentences for a handful of engineers from SADE and ENEL. Much later, Montedison, the company that had absorbed SADE, was ordered to compensate the towns.",
+      "sources": [
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "c5",
+      "section": "changed",
+      "claim": "UNESCO cited Vajont as one of five cautionary tales caused by the failure of engineers and geologists; the dam remains in place with no water behind it.",
+      "narration": "When UNESCO launched the International Year of Planet Earth, it named Vajont as one of five cautionary tales caused by the failure of engineers and geologists. The dam still stands above Longarone, with no lake behind it.",
+      "sources": [
+        "wikipedia",
+        "asdso"
+      ],
+      "visual": {
+        "type": "title",
+        "title": "Still standing",
+        "subtitle": "The Vajont Dam, with no lake behind it"
+      }
+    }
+  ],
+  "shorts": [],
+  "series": {
+    "story": "Vajont Dam",
+    "name": "Warned for Years: Dams",
+    "hashtag": "#WarnedForYears",
+    "question": "Would you have emptied the valley, or trusted the 25-metre margin?",
+    "parts": [
+      {
+        "title": "Vajont Dam, Part 1/3: Did the Vajont Dam Break?",
+        "recap": "",
+        "hook": "Vajont Dam held. How did the valley flood?",
+        "lines": [
+          "A landslide pushed water over the dam.",
+          "An entire mountainside slid into the reservoir in less than a minute.",
+          "The wave swept through the valley below, killing nearly two thousand people.",
+          "The concrete arch survived with minor damage."
+        ],
+        "cliffhanger": "How long had the mountain been moving?",
+        "fact_ids": [
+          "m1",
+          "k7",
+          "m2",
+          "k9"
+        ]
+      },
+      {
+        "title": "Vajont Dam, Part 2/3: Who Saw the Mountain Moving?",
+        "recap": "The dam held.",
+        "hook": "Who spotted the danger at Vajont?",
+        "lines": [
+          "Geologists identified an ancient landslide beside the reservoir.",
+          "In 1960, a crack two and a half kilometres long opened across the slope.",
+          "Weeks later, seven hundred thousand cubic metres of it fell into the lake.",
+          "The company lowered the water, dug a tunnel, and tested a scale model."
+        ],
+        "cliffhanger": "Then they filled the lake again. Why?",
+        "fact_ids": [
+          "k1",
+          "w4",
+          "w5",
+          "w6"
+        ]
+      },
+      {
+        "title": "Vajont Dam, Part 3/3: What Happened That Night?",
+        "recap": "The mountain had been moving for years.",
+        "hook": "At Vajont, trees began falling.",
+        "lines": [
+          "Rocks rolled into the reservoir as the slope sped up.",
+          "By October ninth, it was moving about twenty centimetres a day.",
+          "Days earlier, the mayor of Erto had urged people to leave. Few did.",
+          "Below the dam, people were told there was little cause for alarm."
+        ],
+        "cliffhanger": "At 10:39 that night, what came over the dam?",
+        "fact_ids": [
+          "d4",
+          "d3",
+          "k4",
+          "d5",
+          "d6"
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   One-time setup of the studio workspace on Windows: shared Python environment for
-  both repos, tool checks, the free Kokoro voice model, and Creator OS's .env.
+  both services, tool checks, the free Kokoro voice model, and Creator OS's .env.
 
 .DESCRIPTION
   Run from the yt-automation folder:
@@ -12,7 +12,7 @@
   tools are listed with the winget command to run yourself. It's safe to run again.
 
 .PARAMETER CreatorOsPath
-  Where ai-creator-os is cloned. Default: next to this repo (..\ai-creator-os).
+  Optional override for the bundled creator-os folder.
 
 .PARAMETER InstallTools
   Install missing Python, FFmpeg and eSpeak NG with winget.
@@ -28,7 +28,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
-if (-not $CreatorOsPath) { $CreatorOsPath = Join-Path (Split-Path -Parent $Root) "ai-creator-os" }
+if (-not $CreatorOsPath) { $CreatorOsPath = Join-Path $Root "creator-os" }
 
 function Step($t) { Write-Host ""; Write-Host "== $t" -ForegroundColor Cyan }
 function Ok($t)   { Write-Host "ok      $t" -ForegroundColor Green }
@@ -105,12 +105,12 @@ if ($HasCreatorOs) {
     if (-not ((Test-Path $studioEnv) -and (Select-String -Path $studioEnv -Pattern '^CREATOR_OS_URL=' -Quiet))) {
         [System.IO.File]::AppendAllText($studioEnv, "CREATOR_OS_URL=http://127.0.0.1:8000`r`n")
     }
-    $default = Join-Path (Split-Path -Parent $Root) "ai-creator-os"
+    $default = Join-Path $Root "creator-os"
     if ((Resolve-Path $CreatorOsPath).Path -ne $default) {
         # Tell the studio where Creator OS lives (studio.env is never committed).
         $keep = @(Get-Content $studioEnv -Encoding UTF8 | Where-Object { $_ -notlike "CREATOR_OS_HOME=*" })
         [System.IO.File]::WriteAllLines($studioEnv, [string[]](@("CREATOR_OS_HOME=$((Resolve-Path $CreatorOsPath).Path)") + $keep))
-        Note "Creator OS isn't next to this repo; wrote its path to studio.env. Edit the second folder in creator-studio.code-workspace to match."
+        Note "Saved custom Creator OS location in studio.env."
     }
 }
 Ok "Packages installed"

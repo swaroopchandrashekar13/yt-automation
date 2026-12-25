@@ -1,0 +1,298 @@
+# Exported from Creator OS run run_9977c462597f402e on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: vince-coleman-s-last-telegraph-message-halifax-1-13
+channel: hard-light
+title: Vince Coleman's Last Telegraph Message, Halifax 1917
+short_title: What did Vince Coleman do with his last minutes?
+summary: A dispatcher who knew what was burning in the harbour and went back to his key
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Vincent Coleman and the Halifax Explosion, Maritime Museum of the Atlantic (Nova Scotia Museum)
+  url: https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion
+  accessed: '2026-12-18'
+- id: s2
+  title: Vince Coleman (train dispatcher), Wikipedia
+  url: https://en.wikipedia.org/wiki/Vince_Coleman_(train_dispatcher)
+  accessed: '2026-12-18'
+- id: s3
+  title: Halifax Explosion, Wikipedia
+  url: https://en.wikipedia.org/wiki/Halifax_Explosion
+  accessed: '2026-12-18'
+- id: s4
+  title: Halifax Explosion, The Canadian Encyclopedia
+  url: https://thecanadianencyclopedia.ca/en/article/halifax-explosion
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: 35 seconds
+  label: left before the Mont-Blanc explodes
+  narration: It is 9:04 in the morning. A telegraph operator sits at his key in a small wooden station. The harbour
+    is a few feet away. Thirty-five seconds remain.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+- kind: chapter
+  label: '1'
+  title: The station by the water
+  narration: The station by the water.
+- kind: list
+  title: Coleman's job in Halifax
+  items:
+  - Dispatcher, Richmond rail yards
+  - Controlled trains into a wartime city
+  - Station a few feet from the harbour
+  narration: Go back. Vince Coleman is a dispatcher in the Richmond rail yards in Halifax. His job is to control
+    the trains coming into a crowded wartime city.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Trains Coleman controlled
+  items:
+  - value: Freight
+    label: for the wharves
+  - value: Troops, supplies
+    label: from Pier 2
+  narration: Some carry freight for the wharves. Others carry soldiers and supplies from Pier 2.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: The Mont-Blanc's cargo
+  items:
+  - TNT
+  - Picric acid
+  - Benzol
+  - Guncotton
+  narration: 'Out on the water lies a French ship, the Mont-Blanc. She is fully loaded with explosives: TNT and
+    picric acid, benzol and guncotton.'
+  fact: true
+  sources:
+  - s3
+- kind: chapter
+  label: '2'
+  title: '8:45'
+  narration: '8:45.'
+- kind: date
+  value: 6 Dec 1917
+  label: about 8:45 am, the Imo strikes the Mont-Blanc
+  narration: It is about 8:45 on the morning of 6 December 1917. The Imo strikes the Mont-Blanc at low speed. Some
+    accounts say only shortly before nine.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: text
+  text: Spilled benzol ignites and the fire spreads
+  narration: Barrels of benzol break open on the Mont-Blanc's deck. Sparks ignite the vapours. The fire spreads
+    out of control.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: stat
+  value: 19 minutes
+  label: left before the explosion
+  narration: Nineteen minutes remain.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: chapter
+  label: '3'
+  title: '8:55'
+  narration: '8:55.'
+- kind: stat
+  value: about 300
+  label: people on Passenger Train No. 10, due 8:55
+  narration: Ten minutes before the blast, Passenger Train No. 10 is due in Halifax. It left Saint John, New Brunswick,
+    overnight. It carries about 300 people.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Was Train No. 10 stopped?
+  items:
+  - value: Not stopped
+    label: '1917 interviews: already past Rockingham'
+  - value: Held 15 min
+    label: conductor's account, Moncton Transcript
+  narration: Whether it was stopped is still argued. Interviews from 1917 say it had already passed Rockingham and
+    could not be halted. The conductor told a newspaper the next day that the dispatcher at Rockingham held it for
+    fifteen minutes. Rockingham is about four miles from the downtown terminal.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '4'
+  title: The sailor at the door
+  narration: The sailor at the door.
+- kind: text
+  text: 'A sailor warns: the burning ship will explode'
+  narration: Somewhere in these last minutes, a sailor reaches the station. He is believed to have been sent ashore
+    by a naval officer. He tells Coleman and chief clerk William Lovett that the burning ship is full of ammunition
+    and about to explode.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Lovett starts to leave.
+  narration: Lovett starts to leave. Coleman starts to leave with him.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '5'
+  title: '9:04:35'
+  narration: '9:04:35.'
+- kind: stat
+  value: 2.9 kilotons
+  label: estimated TNT energy of the explosion
+  narration: The Mont-Blanc explodes at 9:04 and 35 seconds. The Maritime Museum gives about 9:05. The energy released
+    is estimated at about 2.9 kilotons of TNT.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: text
+  text: Coleman and Lovett are killed in the blast
+  narration: Coleman's station is crushed and buried. He likely died instantly. His body is found a few days later
+    in the wreckage of the rail yard. Lovett is also killed.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: Coleman's family survives
+  items:
+  - Wife Frances, back injuries
+  - Four children
+  - Eileen cut by the kitchen sink
+  narration: Coleman's wife Frances and their four children survive. Frances has serious back injuries. The youngest,
+    Eileen, is cut on the neck when the kitchen sink falls on her.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: 6 trains
+  label: relief trains sent with doctors, nurses, supplies
+  narration: Six relief trains leave Truro, Kentville, Amherst, New Glasgow and Moncton. They carry firefighters,
+    doctors, nurses and supplies. A snowstorm the next day slows them. American relief trains arrive two days later.
+  fact: true
+  sources:
+  - s1
+- kind: milestones
+  title: Who was to blame
+  items:
+  - value: 4 Feb 1918
+    label: inquiry blames captain and pilot
+  - value: 17 Apr 1918
+    label: jury acquits the commander
+  - value: 19 May 1919
+    label: 'Supreme Court: ships equally to blame'
+  - value: 22 Mar 1920
+    label: 'Privy Council: ships equally to blame'
+  narration: The Wreck Commissioner's inquiry reported on 4 February 1918. It blamed the Mont-Blanc's captain, its
+    pilot and a naval commander. A jury acquitted the commander on 17 April 1918. Later, the Supreme Court of Canada
+    and the Privy Council found both ships equally to blame. Accounts differ on which court made that ruling.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: chapter
+  label: '6'
+  title: Back to the key
+  narration: Back to the key.
+- kind: quote
+  text: Hold up the train. Ammunition ship afire in harbor making for Pier 6 and will explode. Guess this will be
+    my last message. Good-bye boys.
+  attribution: Coleman's message, widely reported version
+  narration: 'Return to the station, in the last minutes. Coleman turns back to the telegraph. Lovett phones terminal
+    agent Henry Dustan. Coleman sends a warning. In the widely reported version it reads: "Hold up the train. Ammunition
+    ship afire in harbor making for Pier 6 and will explode. Guess this will be my last message. Good-bye boys."
+    Newspapers of the day worded it slightly differently.'
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: milestones
+  title: How the warning spread
+  items:
+  - value: Line to Truro
+    label: warning sent along the line
+  - value: Stop
+    label: stations set order boards
+  - value: Halted
+    label: inbound trains stop
+  narration: The warning goes out along the line to Truro. Stations set their order boards to Stop. Inbound trains
+    halt. The message alerts the Intercolonial Railway to the disaster.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: text
+  text: Warned of the blast, he stayed at his key
+  narration: A sailor warned him the ship would explode. He stayed.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: text
+  text: The burning ship was full of ammunition
+  narration: A sailor told Coleman the burning ship was full of ammunition.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: compare
+  items:
+  - value: Lovett
+    label: started to leave
+  - value: Coleman
+    label: turned back to the key
+  narration: Chief clerk William Lovett started to leave. Coleman turned back to his telegraph key.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: milestones
+  items:
+  - value: Truro
+    label: his warning reaches the line
+  - value: Stop
+    label: stations set order boards
+  - value: Halted
+    label: inbound trains stop
+  narration: His warning reached Truro. Stations set boards to Stop, and inbound trains halted.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

@@ -1,0 +1,377 @@
+# Exported from Creator OS run run_0727b0bbf68b4e22 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: tulip-mania-and-what-the-records-really-show-2
+channel: fortune-and-folly
+title: Tulip mania and what the records really show
+short_title: Did tulips really ruin the Dutch economy?
+summary: Auction prices, unpaid contracts and how a small market became a legend
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Tulipmania (Peter M. Garber, Journal of Political Economy 97(3), 1989, pp. 535-560), Journal of Political
+    Economy / University of Chicago Press (PDF copy hosted at McMaster University)
+  url: https://ms.mcmaster.ca/~grasselli/Garber89.pdf
+  accessed: '2026-12-18'
+- id: s2
+  title: 'Review of Anne Goldgar, Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age, EH.Net (Economic
+    History Association)'
+  url: https://eh.net/book_reviews/tulipmania-money-honor-and-knowledge-in-the-dutch-golden-age/
+  accessed: '2026-12-18'
+- id: s3
+  title: 'Excerpt from Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age (Anne Goldgar, 2007), University
+    of Chicago Press'
+  url: https://press.uchicago.edu/Misc/Chicago/301259.html
+  accessed: '2026-12-18'
+- id: s4
+  title: 'The tulipmania: Fact or artifact? (Earl A. Thompson, Public Choice 130, 2007, pp. 99-114), Springer'
+  url: https://link.springer.com/article/10.1007/s11127-006-9074-4
+  accessed: '2026-12-18'
+scenes:
+- kind: compare
+  title: Semper Augustus price
+  items:
+  - value: 1,000 guilders
+    label: July 1623
+  - value: 2,000 guilders
+    label: July 1625
+  narration: Two thousand guilders. That is the price Peter Garber's table gives for the Semper Augustus tulip in
+    July 1625. Two years earlier, in July 1623, the same variety stood at about 1,000.
+  fact: true
+  sources:
+  - s1
+- kind: milestones
+  title: Semper Augustus, per Garber
+  items:
+  - value: July 1623
+    label: about 1,000 guilders
+  - value: July 1624
+    label: 1,200 guilders
+  - value: July 1625
+    label: 2,000 guilders
+  narration: In between, the table shows 1,200 guilders in July 1624. Garber notes that the earliest figures are
+    poorly documented, so even the starting point of this account carries a warning.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: Goldgar's archives
+  items:
+  - Notarial records
+  - Court records
+  - Amsterdam, Haarlem, other towns
+  narration: The usual story says tulips ruined a nation. Anne Goldgar went through notarial and court records from
+    Amsterdam, Haarlem and other towns to test that. This account follows what she and Garber found.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 1
+  title: A bloom, a virus, a bulb
+  narration: A bloom, a virus, a bulb.
+- kind: milestones
+  title: The tulip year
+  items:
+  - value: Apr–Jun
+    label: bloom lasts a week or two
+  - value: After bloom
+    label: bulbs are lifted
+  - value: September
+    label: bulbs are replanted
+  narration: Start with the product. Tulips bloomed in April, May or June, and the bloom lasted perhaps a week or
+    two. After flowering, bulbs were lifted, then replanted in September.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Most of the year, no one could inspect a bulb
+  narration: The result was awkward for any buyer. For most of the contract period, neither side could inspect a
+    bulb.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Streaked colour came from a mosaic virus
+  narration: The most prized tulips had streaked colours caused by a mosaic virus. According to Garber, that virus
+    could not be reliably introduced into healthy bulbs.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: Only offspring of infected bulbs were streaked
+  narration: The only predictable way to get a streaked tulip was to grow the offspring of a bulb that was already
+    infected. That kept the rarest varieties scarce, and scarcity supports a high price.
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: Entry 2
+  title: Contracts for bulbs nobody saw
+  narration: Contracts for bulbs nobody saw.
+- kind: compare
+  title: How bulbs were traded
+  items:
+  - value: Spot sale
+    label: pay and deliver now
+  - value: Contract
+    label: pay and deliver later
+  narration: Because bulbs were in the ground for most of the year, much of the trade was done as contracts. Payment
+    and delivery were set for a later date rather than settled on the spot.
+  fact: true
+  sources:
+  - s3
+  - s2
+- kind: stat
+  value: Rouwkoop
+  label: '"grieving money" paid by a buyer who backed out'
+  narration: Backing out had a price. A buyer who left a deal paid a sum called rouwkoop, which means grieving money,
+    to the disappointed seller.
+  fact: true
+  sources:
+  - s2
+- kind: compare
+  title: Amsterdam traders
+  items:
+  - value: '33'
+    label: merchants
+  - value: '4'
+    label: professional florists
+  narration: Who were these buyers? Goldgar counted the traders she could identify. In Amsterdam they included 33
+    merchants and 4 professional florists.
+  fact: true
+  sources:
+  - s2
+- kind: list
+  title: Haarlem traders
+  items:
+  - 43 merchants
+  - 18 bakers
+  - 10 brewers
+  - 10 bleachers, 11 innkeepers
+  narration: In Haarlem they included 43 merchants, 18 bakers, 10 brewers, 10 bleachers and 11 innkeepers. It was
+    a market of tradesmen and merchants.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Traders were mostly experienced merchants and craftsmen
+  narration: Goldgar's conclusion is that the people trading in 1636 and 1637 were mostly experienced merchants
+    and craftsmen. That is not the picture of a crowd of novices.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 3
+  title: What the price records show
+  narration: What the price records show.
+- kind: text
+  text: New varieties start dear and fall in price fast
+  narration: Garber argued in 1989 that most of the high prices for rare bulbs fit the normal pattern of the flower-bulb
+    trade. New varieties start very expensive and fall in price quickly.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: 2,000 guilders
+  label: rare bulb price, July 1625, a normal new-variety price
+  narration: On that reading, a rare bulb at 2,000 guilders was not necessarily madness. It was a new and scarce
+    variety priced the way such varieties were priced.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: 'Possible bubble: only the last month'
+  narration: 'Garber saw only one stretch as a possible bubble: the last month of the speculation. In that month
+    common bulbs rose sharply and then crashed.'
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: Entry 4
+  title: February 1637
+  narration: February 1637.
+- kind: date
+  value: 5 Feb 1637
+  label: Alkmaar auction, held in winter with no tulips to see
+  narration: On 5 February 1637, an auction was held at Alkmaar. It was winter, so no tulips were available for
+    inspection.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: High prices were promises about bulbs underground
+  narration: None of the high prices at that auction was paid on the spot. They were promises about bulbs still
+    underground.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: 'Early February 1637: buyers would not pay'
+  narration: In early February the market collapsed. Most buyers would not pay, and sellers were left holding bulbs.
+  fact: true
+  sources:
+  - s3
+- kind: quote
+  text: sickness
+  attribution: Jodocus Cats, Haarlem priest, writing of the florists, 1637
+  narration: In those same weeks a Haarlem priest, Jodocus Cats, wrote to his nephew about the sickness of the florists.
+  fact: true
+  sources:
+  - s3
+- kind: chapter
+  label: Entry 5
+  title: Who paid
+  narration: Who paid.
+- kind: date
+  value: 30 Nov 1636
+  label: contracts after this date to be treated as options
+  narration: The florists tried to settle it themselves, and the accounts differ. Thompson describes a proposal
+    that contracts written after 30 November 1636 be treated as options. Buyers would then owe only a small fixed
+    fee instead of the full price.
+  fact: true
+  sources:
+  - s4
+  - s1
+- kind: compare
+  title: Reported fee on contract price
+  items:
+  - value: 3.5 percent
+    label: Garber's official proposal
+  - value: 10 percent
+    label: florists' meeting, 24 Feb 1637
+  narration: Garber reports an official proposal with a 3.5 percent fee. Other accounts of the florists' delegates
+    meeting on 24 February 1637 give 10 percent. The reported fee therefore ranges from 3.5 to 10 percent of the
+    contract price.
+  fact: true
+  sources:
+  - s4
+  - s1
+- kind: date
+  value: 27 April 1637
+  label: States of Holland suspend tulip contracts
+  narration: On 27 April 1637, the States of Holland suspended the tulip contracts. Sellers were given the right
+    to sell the bulbs.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: Sellers holding bulbs bore much of the loss
+  narration: In practice, that left disputes to be settled by the parties and the towns. So the sellers, holding
+    bulbs and unpaid contracts, bore much of the loss.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: Damage hit trust and reputation, not the economy
+  narration: Goldgar found that the damage from the defaults was mainly to trust and reputation, not to the wider
+    Dutch economy.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 6
+  title: How a small market became a legend
+  narration: How a small market became a legend.
+- kind: text
+  text: The periodical press had nothing on the tulipmania
+  narration: If the harm was this narrow, why is the story so large? Goldgar found that the periodical press had
+    nothing on the tulipmania.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Pamphlets came almost entirely after the crash
+  narration: The pamphlets about it appeared almost entirely after the crash. Much of what is repeated today therefore
+    comes from after-the-fact moralising.
+  fact: true
+  sources:
+  - s2
+- kind: list
+  title: Treated as legend by Goldgar
+  items:
+  - The Viceroy goods list
+  - Weavers abandoning their looms
+  narration: Two famous details fare badly. Goldgar treats the Viceroy goods list as a repeated legend from the
+    pamphlet tradition, not a verified transaction. She treats the story of weavers abandoning their looms as legend,
+    not documented fact.
+  fact: true
+  sources:
+  - s3
+- kind: chapter
+  label: Entry 7
+  title: Closing the account
+  narration: Closing the account.
+- kind: text
+  text: The loss fell on trust and reputation
+  narration: 'Now the books can be closed. The records supplied here give no single total for the money lost. What
+    they do show is where the loss fell: on trust and reputation among the traders.'
+  fact: true
+  sources:
+  - s2
+- kind: compare
+  title: Garber's possible bubble
+  items:
+  - value: Last month
+    label: common bulbs rose, then crashed
+  - value: Earlier years
+    label: normal rare-variety prices
+  narration: There was a real collapse in February 1637, and sellers were left holding bulbs. Garber's possible
+    bubble was the last month, not the years of high prices for rare varieties.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: list
+  title: 'What proved wrong: national ruin'
+  items:
+  - Traders were experienced
+  - Wider economy not hit
+  - Story came from later pamphlets
+  narration: The assumption that proved wrong was the national ruin. The traders were mostly experienced merchants
+    and craftsmen, the damage did not reach the wider Dutch economy, and the grand version came from pamphlets written
+    after the crash.
+  fact: true
+  sources:
+  - s2
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: text
+  text: Did tulips ruin a nation? The records disagree.
+  narration: The famous story says tulips ruined a nation. The records disagree.
+  fact: true
+  sources:
+  - s2
+  short_only: true
+- kind: list
+  title: Anne Goldgar studied
+  items:
+  - Notarial records
+  - Court records
+  - Amsterdam, Haarlem, other towns
+  narration: Anne Goldgar studied notarial and court records from Amsterdam, Haarlem and other towns.
+  fact: true
+  sources:
+  - s2
+  short_only: true
+- kind: text
+  text: Damage was to trust, not the Dutch economy
+  narration: She found the damage from defaults was mainly to trust and reputation, not the wider Dutch economy.
+  fact: true
+  sources:
+  - s2
+  short_only: true
+- kind: text
+  text: The ruin story came from pamphlets after the crash
+  narration: Much of the ruin story came from pamphlets written after the crash.
+  fact: true
+  sources:
+  - s2
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

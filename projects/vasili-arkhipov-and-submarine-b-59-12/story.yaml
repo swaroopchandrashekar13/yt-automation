@@ -1,0 +1,340 @@
+# Exported from Creator OS run run_887506f5ccdc4830 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: vasili-arkhipov-and-submarine-b-59-12
+channel: hard-light
+title: 'Vasili Arkhipov and B-59: The Nuclear Torpedo Argument'
+short_title: Did B-59 really have a nuclear torpedo?
+summary: Depth charges, rising heat and the argument over a nuclear torpedo in October 1962
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s5
+  title: 'The Submarines of October: Chronology (from U.S. Navy deck logs and cables), National Security Archive,
+    George Washington University'
+  url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB75/subchron.htm
+  accessed: '2026-12-18'
+- id: s4
+  title: 'The Cuban Missile Crisis @ 60: The Most Dangerous Day, National Security Archive, George Washington University'
+  url: https://nsarchive.gwu.edu/briefing-book/cuba-cuban-missile-crisis/2022-10-27/cuban-missile-crisis-60-most-dangerous-day
+  accessed: '2026-12-18'
+- id: s3
+  title: Recollections of Vadim Orlov (USSR Submarine B-59), "We Will Sink Them All, But We Will Not Disgrace Our
+    Navy" (OCR text), National Security Archive (from A. Mozgovoi, The Cuban Samba of the Quartet of Foxtrots, 2002)
+  url: https://nsarchive.gwu.edu/media/28925/ocr
+  accessed: '2026-12-18'
+- id: s6
+  title: 'The Submarines of October: U.S. and Soviet Naval Encounters During the Cuban Missile Crisis (Briefing
+    Book 75), National Security Archive, George Washington University'
+  url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB75/
+  accessed: '2026-12-18'
+- id: s1
+  title: The Underwater Cuban Missile Crisis at 60 (briefing book with Arkhipov's 1997 account, Ketov interview
+    and Soviet Northern Fleet report), National Security Archive, George Washington University
+  url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis
+  accessed: '2026-12-18'
+- id: s2
+  title: 'The Underwater Cuban Missile Crisis: Soviet Submarines and the Risk of Nuclear War (Briefing Book 399,
+    with deck logs and Soviet reports), National Security Archive, George Washington University'
+  url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB399/
+  accessed: '2026-12-18'
+- id: s10
+  title: Foxtrot-class submarine, Wikipedia
+  url: https://en.wikipedia.org/wiki/Foxtrot-class_submarine
+  accessed: '2026-12-18'
+- id: s11
+  title: Soviet submarine B-59, Wikipedia
+  url: https://en.wikipedia.org/wiki/Soviet_submarine_B-59
+  accessed: '2026-12-18'
+- id: s9
+  title: Guardian article by Julian Borger (27 Oct 2022) on the 60th anniversary, as reproduced by the National
+    Security Archive, The Guardian via National Security Archive
+  url: https://nsarchive.gwu.edu/media/29344/ocr
+  accessed: '2026-12-18'
+- id: s8
+  title: 'The Cuban Missile Crisis at Sea: Avoidance of Nuclear War Not Left to Chance, Naval War College Review'
+  url: https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=8349&context=nwc-review
+  accessed: '2026-12-18'
+scenes:
+- kind: date
+  value: 27 Oct 1962
+  label: 'about 2050, Sargasso Sea: B-59''s batteries nearly dead'
+  narration: It is about 2050. Saturday, 27 October 1962. The Sargasso Sea. The batteries are nearly dead. The captain
+    is asking two officers what to do.
+  fact: true
+  sources:
+  - s5
+  - s4
+  - s3
+  - s6
+- kind: chapter
+  label: '1'
+  title: One Boat, One Torpedo
+  narration: One Boat, One Torpedo.
+- kind: date
+  value: 1 October 1962
+  label: four Soviet submarines leave Kola Bay
+  narration: Go back to 1 October. Four Soviet submarines leave Kola Bay. Each carries one nuclear-armed torpedo.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Foxtrot-class B-59
+  items:
+  - value: 90–91 m
+    label: length
+  - value: ~2,500 t
+    label: weight submerged
+  narration: B-59 is one of them, a diesel-electric Foxtrot-class boat. It is roughly 90 to 91 metres long and weighs
+    about 2,500 tonnes submerged.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s10
+  - s11
+- kind: stat
+  value: 1 of 22
+  label: torpedoes was nuclear, about 10 kilotons
+  narration: It carries 22 torpedoes. One is nuclear, usually described as a 10-kiloton warhead. The U.S. Navy does
+    not know the boats carry nuclear weapons.
+  fact: true
+  sources:
+  - s11
+  - s2
+  - s6
+- kind: text
+  text: 'Oral orders: if hulled, the captain may fire nuclear'
+  narration: The captains have oral instructions. If the boat is attacked and hulled, above or below the waterline,
+    they may use the nuclear torpedo.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: chapter
+  label: '2'
+  title: 24 October
+  narration: 24 October.
+- kind: stat
+  value: 4 or 5
+  label: harmless explosive signals to force a sub to surface
+  narration: Now 24 October. A U.S. Navy message sets out how to make a submerged submarine surface. Drop four or
+    five harmless explosive sound signals.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Soviet commanders say they never got the message
+  narration: The Soviet commanders say they never received that message.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: '3'
+  title: The Hunt
+  narration: The Hunt.
+- kind: list
+  title: The same day
+  items:
+  - A U-2 is shot down over Cuba
+  - Kennedy intensifies invasion threats
+  narration: Three days later, 27 October. A U-2 is shot down over Cuba. President Kennedy is intensifying threats
+    of invasion.
+  fact: true
+  sources:
+  - s6
+  - s4
+- kind: text
+  text: That evening, in the Sargasso Sea, U.S. destroyers from the carrier…
+  narration: That evening, in the Sargasso Sea, U.S. destroyers from the carrier Randolph's anti-submarine group
+    hunt B-59. Their logs call it C-19.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: stat
+  value: 14 ships
+  label: following the boat, by Orlov's account
+  narration: By Orlov's account, the hydroacoustic operators count 14 surface ships following the boat. Charges
+    explode next to the hull. He compares it to sitting in a metal barrel while someone hits it with a sledgehammer.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: chapter
+  label: '4'
+  title: Inside the Hull
+  narration: Inside the Hull.
+- kind: list
+  title: Inside B-59
+  items:
+  - Built for Arctic waters
+  - Now in the warm Sargasso Sea
+  - Equipment broken down
+  - Batteries exhausted
+  narration: B-59 was designed for Arctic waters. Now it is in the warm Sargasso Sea. Equipment has broken down.
+    The batteries are exhausted.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: stat
+  value: 45–50 °C
+  label: in the compartments; up to 60 °C in the engine room
+  narration: Orlov recalls compartment temperatures of 45 to 50 degrees Celsius. In the engine compartment, up to
+    60. Carbon dioxide is critically high. Duty officers faint like dominoes. It lasts about four hours.
+  fact: true
+  sources:
+  - s3
+- kind: quote
+  text: atrocious conditions
+  attribution: Northern Fleet report on these boats
+  narration: The Northern Fleet's own report describes atrocious conditions aboard these boats.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: chapter
+  label: '5'
+  title: The Argument
+  narration: The Argument.
+- kind: text
+  text: Savitsky cannot reach the General Staff in Moscow
+  narration: Captain Savitsky is exhausted. By Orlov's account, he cannot reach the General Staff in Moscow. He
+    becomes furious.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: quote
+  text: die but we will sink them all
+  attribution: Savitsky, by Orlov's account
+  narration: He orders the officer in charge of the nuclear torpedo to ready it. The war might already have begun,
+    he says. They will die, but they will sink them all, without disgracing the Navy.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: date
+  value: '2012'
+  label: Ketov tells Savranskaya torpedo No. 1 was ordered ready
+  narration: Ryurik Ketov commanded another boat in the same brigade. In 2012 he told researcher Svetlana Savranskaya
+    that Savitsky believed war had started, and ordered nuclear torpedo number one prepared.
+  fact: true
+  sources:
+  - s1
+  - s9
+- kind: list
+  title: Who had to agree to a launch
+  items:
+  - Captain Savitsky
+  - Political officer Maslennikov
+  - Vasili Arkhipov
+  narration: A launch needed agreement from two other officers besides the captain. Some accounts name them as political
+    officer Maslennikov and Vasili Arkhipov. Some say Arkhipov's seniority made his consent necessary.
+  fact: true
+  sources:
+  - s9
+  - s3
+  - s8
+- kind: text
+  text: Orlov does not record what they said
+  narration: Orlov's text does not record what Arkhipov and Maslennikov said.
+  fact: true
+  sources:
+  - s9
+  - s3
+  - s8
+- kind: text
+  text: Orlov's account of the order is disputed
+  narration: Orlov's account of the order is controversial. Other submarine commanders doubted Savitsky would have
+    given it. Orlov himself thought accident was a greater risk than deliberate use.
+  fact: true
+  sources:
+  - s6
+  - s8
+- kind: chapter
+  label: '6'
+  title: The Decision
+  narration: The Decision.
+- kind: list
+  title: Savitsky consulted
+  items:
+  - Vasili Arkhipov
+  - Ivan Maslennikov
+  narration: By Orlov's account, Savitsky consulted Arkhipov and Deputy Political Officer Ivan Maslennikov. He decided
+    to surface.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: text
+  text: 'The echo-locator signal said: we are surfacing'
+  narration: The boat sent an echo-locator signal, which signals surfacing under navigation rules. The pursuing
+    ships slowed.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: date
+  value: ~2050–2052
+  label: B-59 surfaces; aircraft photograph the boat
+  narration: B-59 surfaced at about 2050 to 2052. Savitsky declined assistance. Aircraft illuminated and photographed
+    the boat.
+  fact: true
+  sources:
+  - s5
+  - s4
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: stat
+  value: 1 of 22
+  label: B-59's torpedoes was nuclear
+  narration: One of its 22 torpedoes was nuclear.
+  fact: true
+  sources:
+  - s11
+  - s2
+  - s6
+  - s1
+  short_only: true
+- kind: date
+  value: 1 October 1962
+  label: B-59 leaves Kola Bay
+  narration: B-59 left Kola Bay on 1 October 1962. It carried 22 torpedoes. One was nuclear.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s11
+  - s6
+  short_only: true
+- kind: text
+  text: The U.S. Navy did not know the torpedo was aboard
+  narration: The U.S. Navy did not know. Captains had oral instructions to use it if the boat was attacked and hulled.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s11
+  - s6
+  short_only: true
+- kind: stat
+  value: 4 boats
+  label: each carrying one nuclear-armed torpedo
+  narration: Four boats sailed that way. Each carried one nuclear-armed torpedo.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s11
+  - s6
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

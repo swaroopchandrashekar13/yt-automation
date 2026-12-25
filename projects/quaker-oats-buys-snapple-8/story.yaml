@@ -1,0 +1,402 @@
+# Exported from Creator OS run run_3cb79d9b55fe47db on 2026-12-22.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: quaker-oats-buys-snapple-8
+channel: fortune-and-folly
+title: 'Quaker Oats Buys Snapple: $1.7 Billion In, $300 Million Out'
+short_title: How much did Quaker lose on Snapple?
+summary: 1.7 billion dollars in 1994, 300 million in 1997
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Quaker Oats Co Form 8-K (filed Dec 19, 1994) on completion of Snapple acquisition, SEC EDGAR / Quaker Oats
+    Co
+  url: https://www.sec.gov/Archives/edgar/data/0000081371/000008137194000022/0000081371-94-000022.txt
+  accessed: '2026-12-22'
+- id: s3
+  title: Quaker Oats Co Form 8-K (filed Apr 2, 1997) with news release on sale of Snapple to Triarc, SEC EDGAR /
+    Quaker Oats Co
+  url: https://www.sec.gov/Archives/edgar/data/0000081371/000008137197000003/0000081371-97-000003.txt
+  accessed: '2026-12-22'
+- id: s6
+  title: Quaker sells Snapple for over $1bln loss (Apr 1, 1997), The Moscow Times (syndicated wire/newspaper report)
+  url: https://www.themoscowtimes.com/archive/quaker-sells-snapple-for-over-1bln-loss
+  accessed: '2026-12-22'
+- id: s2
+  title: Quaker Oats Co Form 10-Q for quarter ended Dec 31, 1994, SEC EDGAR / Quaker Oats Co
+  url: https://www.sec.gov/Archives/edgar/data/0000081371/000008137195000001/0000081371-95-000001.txt
+  accessed: '2026-12-22'
+- id: s5
+  title: Can Quaker deliver on Snapple promise? (Nov 14, 1994), Supermarket News
+  url: https://supermarketnews.com/deli/can-quaker-deliver-on-snapple-promise-
+  accessed: '2026-12-22'
+- id: s4
+  title: Quaker Oats Co Form 10-Q for quarter ended June 30, 1997, SEC EDGAR / Quaker Oats Co
+  url: https://www.sec.gov/Archives/edgar/data/0000081371/000008137197000009/0000081371-97-000009.txt
+  accessed: '2026-12-22'
+- id: s7
+  title: Triarc Companies Form 8-K (2000) on sale of Snapple Beverage Group to Cadbury Schweppes, SEC EDGAR / Triarc
+    Companies
+  url: https://www.sec.gov/Archives/edgar/data/0000030697/000003069700000095/0001.txt
+  accessed: '2026-12-22'
+scenes:
+- kind: stat
+  value: $1.7 billion
+  label: paid for Snapple in December 1994
+  narration: One point seven billion dollars. That is roughly what Quaker Oats paid for Snapple Beverage Corp. in
+    December 1994. In March 1997, about 27 months after the purchase, Quaker agreed to sell it to Triarc Companies
+    for three hundred million.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+- kind: quote
+  text: This has been a disaster.
+  attribution: John McMillin, Prudential Securities analyst
+  narration: 'A Prudential Securities analyst, John McMillin, told reporters at the time of the sale: "This has
+    been a disaster."'
+  fact: true
+  sources:
+  - s6
+- kind: stat
+  value: $1.6 million
+  label: lost for each day Quaker owned the brand
+  narration: Press reports put the loss at well over a billion dollars. That works out at about 1.6 million dollars
+    for each day Quaker owned the brand.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: list
+  title: This account covers
+  items:
+  - What Quaker bought
+  - How it paid
+  - Who questioned the plan
+  - Where the money went
+  narration: This is the account of what Quaker bought, how it paid, who questioned the plan, and where the money
+    went.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+- kind: chapter
+  label: Entry 1
+  title: The November 1994 deal
+  narration: The November 1994 deal.
+- kind: milestones
+  title: November 1994
+  items:
+  - value: 1 Nov 1994
+    label: Merger agreement signed
+  - value: 4 Nov 1994
+    label: LOOP Acquisition starts tender offer
+  narration: The paperwork moved quickly. Quaker and Snapple signed a merger agreement and a stockholders agreement
+    on November 1, 1994. Three days later, on November 4, a Quaker subsidiary called LOOP Acquisition Corp. began
+    its tender offer.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: $14.00
+  label: cash per Snapple share, $1.64 billion in total
+  narration: The price was $14.00 a share, in cash. For the equity, that came to an aggregate purchase price of
+    1.64 billion dollars. The deal was completed on December 6, 1994.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Snapple shares
+  items:
+  - value: 96.5%
+    label: held by Quaker at completion
+  - value: 69%
+    label: signed up to sell at $14.00 in advance
+  narration: On completion, Quaker's subsidiary held 117,380,755 Snapple shares. That was about 96.5 percent of
+    the outstanding common stock. Holders of about 69 percent of the shares had already signed agreements committing
+    them to tender or sell at fourteen dollars.
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: Entry 2
+  title: 'Who paid: borrowed money'
+  narration: 'Who paid: borrowed money.'
+- kind: stat
+  value: $1.7 billion
+  label: commercial paper funding the purchase, Dec 1994
+  narration: Quaker paid with borrowed money. As of December 6, 1994, it had about 1.7 billion dollars of commercial
+    paper outstanding to fund the purchase.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: Three credit facilities
+  items:
+  - $600 million, five years
+  - $1.2 billion, 364 days, convertible
+  - $600 million, 364 days
+  narration: Behind that paper stood three revolving credit facilities, all dated November 30, 1994, with NationsBank
+    as administrative agent. One was 600 million dollars over five years. One was 1.2 billion dollars for 364 days,
+    which Quaker could convert to a two-year term loan. The third was 600 million dollars for 364 days.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: $1,687.4M
+  label: unallocated purchase costs, written off over 40 years
+  narration: The balance sheet recorded the other side of the trade. At December 31, 1994, Quaker carried 1,687.4
+    million dollars of preliminary unallocated purchase costs. That is the excess of the price over the assets acquired.
+    Quaker planned to write it off straight-line over 40 years.
+  fact: true
+  sources:
+  - s2
+- kind: stat
+  value: 41.9%
+  label: Quaker's effective tax rate, six months to Dec 1994
+  narration: There was a tax cost as well. Amortizing goodwill was not tax-deductible, so it raised Quaker's effective
+    tax rate to 41.9 percent for the six months to December 1994.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 3
+  title: The Gatorade thesis
+  narration: The Gatorade thesis.
+- kind: text
+  text: Smithburg believed Gatorade's success could be repeated
+  narration: The reasoning was not hard to follow. Chairman William Smithburg had turned Gatorade into a major success
+    after Quaker bought it in 1983. He was convinced he could repeat that with Snapple by combining their marketing.
+  fact: true
+  sources:
+  - s6
+- kind: quote
+  text: the most innovative distribution system in the beverage industry
+  attribution: William Smithburg, Quaker chairman
+  narration: Smithburg said the combined company would build "the most innovative distribution system in the beverage
+    industry". Quaker planned to add hundreds of thousands of local outlets through Snapple, alongside Gatorade's
+    warehouse delivery to chain retailers.
+  fact: true
+  sources:
+  - s5
+- kind: compare
+  title: How they reached shoppers
+  items:
+  - value: ~200,000
+    label: Gatorade outlets, mostly chains
+  - value: DSD
+    label: 'Snapple: independent distributors'
+  narration: The two businesses reached shoppers differently. Gatorade sold through about 200,000 mostly chain outlets,
+    with a goal of up to one million "points of sweat". Snapple relied on direct-store delivery by independent distributors,
+    serving local independent stores and convenience outlets.
+  fact: true
+  sources:
+  - s5
+- kind: quote
+  text: Can you do both warehouse delivery and DSD?
+  attribution: Tom Pirko, Bevmark, at the announcement
+  narration: 'Beverage consultant Tom Pirko of Bevmark questioned the plan at the announcement. His question was:
+    "Can you do both warehouse delivery and DSD?" At that point, Quaker had not yet decided how the two delivery
+    systems would be combined.'
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: Entry 4
+  title: 'March 1997: the sale'
+  narration: 'March 1997: the sale.'
+- kind: date
+  value: 27 March 1997
+  label: Quaker announces the sale of Snapple to Triarc
+  narration: On March 27, 1997, Quaker announced that it would sell 100 percent of Snapple Beverage Corp. to Triarc
+    for 300 million dollars.
+  fact: true
+  sources:
+  - s3
+- kind: quote
+  text: remove the financial burdens and risks Snapple brought to the portfolio
+  attribution: William Smithburg, March 1997
+  narration: Smithburg said the aim was to "remove the financial burdens and risks Snapple brought to the portfolio".
+    He added that Snapple's growth was best pursued by a company with synergies in independent distribution.
+  fact: true
+  sources:
+  - s3
+- kind: stat
+  value: $550 million
+  label: Snapple's annual sales, per Quaker's announcement
+  narration: Quaker's announcement put Snapple's annual sales at about 550 million dollars. The buyer, Triarc, was
+    run by Nelson Peltz and Peter May. It also owned Royal Crown, Diet Rite and Mistic.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: chapter
+  label: Entry 5
+  title: 'The cost: the ledger'
+  narration: 'The cost: the ledger.'
+- kind: date
+  value: 22 May 1997
+  label: sale closes for $300 million in cash
+  narration: The sale closed on May 22, 1997, for 300 million dollars in cash. Snapple's net sales for the six months
+    to June 30, 1997 were 172.5 million dollars.
+  fact: true
+  sources:
+  - s4
+- kind: stat
+  value: $1.41 billion
+  label: total pretax loss on the sale, $8.41 per share
+  narration: Quaker's total pretax loss on the sale was 1.41 billion dollars, or $8.41 per share. Most of it was
+    an impairment charge booked in the first quarter.
+  fact: true
+  sources:
+  - s4
+- kind: stat
+  value: $550 million
+  label: cash value of the sale with the tax recovery
+  narration: Quaker expected one offset. It expected to recover about 250 million dollars of taxes paid on earlier
+    capital gains from past divestitures. It said this brought the cash value of the sale to about 550 million dollars.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: stat
+  value: +$0.10
+  label: expected rise in 1997 earnings per share
+  narration: Quaker also expected earnings to rise about ten cents per share in 1997, once Snapple's losses and
+    debt were removed.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: compare
+  items:
+  - value: $1.15 billion
+    label: gap counting the tax recovery
+  - value: $1.41 billion
+    label: booked pretax loss
+  narration: Set 550 million against the 1.7 billion paid, and the gap is about 1.15 billion dollars. Depending
+    on whether you count the tax recovery, the loss runs from about 1.15 billion to 1.41 billion dollars.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+  - s4
+- kind: chapter
+  label: Entry 6
+  title: 'Aftermath: Triarc''s payoff'
+  narration: 'Aftermath: Triarc''s payoff.'
+- kind: stat
+  value: $1.45 billion
+  label: Cadbury Schweppes deal value for Snapple, 2000
+  narration: On September 18, 2000, Triarc agreed to sell its Snapple Beverage Group to Cadbury Schweppes. The enterprise
+    value was 1.45 billion dollars, made up of about 910 million in cash plus about 420 million of assumed debt.
+  fact: true
+  sources:
+  - s7
+  - s4
+- kind: compare
+  title: Triarc and Snapple
+  items:
+  - value: $300 million
+    label: paid to Quaker, 1997
+  - value: $1.45 billion
+    label: sale value to Cadbury, 2000
+  narration: Triarc had paid Quaker 300 million dollars for Snapple in 1997.
+  fact: true
+  sources:
+  - s7
+  - s4
+- kind: stat
+  value: $1.15 billion
+  label: cash gap after the expected tax recovery
+  narration: So, to close the account. Quaker's booked pretax loss on the sale was 1.41 billion dollars. After the
+    expected tax recovery, the cash gap was about 1.15 billion.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: text
+  text: The Gatorade success was not repeated with Snapple
+  narration: The assumption that failed was the one at the centre of the deal. Quaker believed the Gatorade success
+    could be repeated by combining the marketing. It had not yet decided how warehouse delivery and independent
+    distributors would work together. In the end, Smithburg said Snapple's growth was best pursued by a company
+    with synergies in independent distribution.
+  fact: true
+  sources:
+  - s6
+  - s5
+  - s3
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: compare
+  items:
+  - value: $1.7 billion
+    label: paid, December 1994
+  - value: $300 million
+    label: sold for, 1997
+  narration: Quaker paid $1.7 billion for Snapple and sold it for $300 million.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+  - s4
+  short_only: true
+- kind: stat
+  value: 27 months
+  label: between buying Snapple and agreeing to sell
+  narration: The two deals were about 27 months apart.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+  - s4
+  short_only: true
+- kind: stat
+  value: $1.41 billion
+  label: pretax loss booked, $8.41 per share
+  narration: Quaker booked a pretax loss of 1.41 billion dollars on the sale, or $8.41 per share.
+  fact: true
+  sources:
+  - s4
+  - s3
+  short_only: true
+- kind: compare
+  items:
+  - value: $250 million
+    label: earlier taxes expected back
+  - value: $550 million
+    label: cash value of the sale
+  narration: It expected to recover about 250 million dollars of earlier taxes, making the cash value of the sale
+    about 550 million.
+  fact: true
+  sources:
+  - s3
+  - s4
+  short_only: true
+- kind: stat
+  value: $1.15 billion
+  label: gap between price and proceeds
+  narration: Even counted that kindly, the gap between price and proceeds was about 1.15 billion dollars.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+  - s4
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

@@ -1,0 +1,483 @@
+# Exported from Creator OS run run_967f119831fb4590 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: stanislav-petrov-and-the-night-of-26-september-1-31
+channel: hard-light
+title: Stanislav Petrov and the False Alarm of 26 September 1983
+short_title: Why didn't Stanislav Petrov believe the missiles were real?
+summary: The minutes in which one duty officer had to decide whether five missiles were real, what he reported,
+  and what happened to him afterwards
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: '''I Had A Funny Feeling in My Gut'' (David Hoffman interview with Petrov, 10 Feb 1999), The Washington
+    Post'
+  url: https://www.washingtonpost.com/wp-srv/inatl/longterm/coldwar/soviet10.htm
+  accessed: '2026-12-18'
+- id: s2
+  title: Stanislav Petrov Interviewed by Yuri Vasilyev (The Moscow News, 2004), The Moscow News (reproduced by Bright
+    Star Sound)
+  url: https://www.brightstarsound.com/world_hero/the_moscow_news.html
+  accessed: '2026-12-18'
+- id: s3
+  title: 'Stanislav Petrov: The man who may have saved the world (Pavel Aksenov, 2013), BBC News'
+  url: https://www.bbc.com/news/world-europe-24280831
+  accessed: '2026-12-18'
+- id: s6
+  title: 'Officer Stanislav Petrov, who prevented nuclear war: ''I saved the world? It was a working episode'' (2013
+    interview), Komsomolskaya Pravda'
+  url: https://www.kp.ru/daily/26139.3/3028054/
+  accessed: '2026-12-18'
+- id: s14
+  title: Stanislav Petrov told Gazeta.Ru how he saved the world (2013 interview)
+  url: https://www.gazeta.ru/social/2013/02/26/4981721.shtml
+  accessed: '2026-12-18'
+- id: s4
+  title: Memoirs of Yu. V. Votintsev, 'Unknown Troops of a Vanished Superpower' (Military-Historical Journal, 1993),
+    Voenno-istoricheskii zhurnal (online copy)
+  url: https://arta46.narod.ru/libr/wotin/wotin_3.htm
+  accessed: '2026-12-18'
+- id: s7
+  title: History and the Current Status of the Russian Early-Warning System (Science & Global Security 10, 2002),
+    Pavel Podvig / Science & Global Security
+  url: https://scienceandglobalsecurity.org/archive/sgs10podvig.pdf
+  accessed: '2026-12-18'
+- id: s11
+  title: Future of Life Award 2018, Future of Life Institute
+  url: https://futureoflife.org/fla-award/future-of-life-award-2018/
+  accessed: '2026-12-18'
+- id: s10
+  title: 'Stanislaw Petrow: ''Habe nur meine Arbeit getan'' (2013 interview), Russia Beyond (RBTH)'
+  url: https://de.rbth.com/gesellschaft/2013/02/19/habe_nur_meine_arbeit_getan_22037
+  accessed: '2026-12-18'
+- id: s5
+  title: 40 minutes to the Third World War (Dmitry Likhanov, with Votintsev's account), Rodina historical magazine
+  url: https://rodina-history.ru/2017/09/19/rodina-stanislav-petrov.html
+  accessed: '2026-12-18'
+- id: s9
+  title: False Alarms in the Nuclear Age (Geoffrey Forden, MIT, 2001), PBS NOVA
+  url: https://www.pbs.org/wgbh/nova/article/nuclear-false-alarms/
+  accessed: '2026-12-18'
+- id: s8
+  title: Did Stanislav Petrov save the world in 1983?, Pavel Podvig, Russian Strategic Nuclear Forces
+  url: https://russianforces.org/blog/2022/10/did_stanislav_petrov_save_the_.shtml
+  accessed: '2026-12-18'
+- id: s13
+  title: Stanislav Petrov obituary (2017), The New York Times (via Legacy.com)
+  url: https://www.legacy.com/us/obituaries/nytimes/name/stanislav-petrov-obituary?pid=186706206
+  accessed: '2026-12-18'
+- id: s15
+  title: Friedenspreis Dresden (official prize site, laureates)
+  url: https://www.friedenspreis-dresden.de/
+  accessed: '2026-12-18'
+- id: s12
+  title: A posthumous honor for the man who saved the world (2018), Bulletin of the Atomic Scientists
+  url: https://thebulletin.org/2018/09/a-posthumous-honor-for-the-man-who-saved-the-world/
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: 10–15 min
+  label: Petrov's own estimate of his time to act
+  narration: A siren howls. A back-lit red screen reads 'launch'. The officer in the commander's chair has, by his
+    own estimate, ten to fifteen minutes.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: text
+  text: 'Computer''s reliability rating: highest level'
+  narration: The computer rates the warning at its highest level of reliability. He has to decide whether to believe
+    it.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: '1'
+  title: How it began
+  narration: How it began.
+- kind: date
+  value: '1972'
+  label: Petrov graduates and begins serving at his unit
+  narration: Go back. In 1972, Stanislav Petrov graduates from military college. By his own account, he serves at
+    the same unit from then on.
+  fact: true
+  sources:
+  - s14
+- kind: list
+  title: Serpukhov-15
+  items:
+  - Secret bunker near Moscow
+  - Monitors early-warning satellites
+  - Satellites watch the United States
+  narration: The unit is Serpukhov-15, a secret bunker near Moscow. From here, the Soviet Union monitors its early-warning
+    satellites watching the United States.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: Twice a month
+  label: how often Petrov stood watch, by his account
+  narration: Petrov is a lieutenant colonel and deputy head of a department responsible for combat algorithms and
+    programs. By his account, he is not a regular duty officer. He stands watch about twice a month.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: milestones
+  items:
+  - value: '1982'
+    label: early-warning system goes on combat duty
+  - value: A year later
+    label: the false alarm
+  narration: In 1982, the satellite early-warning system goes on combat duty. Petrov later calls it rushed into
+    service, and 'raw'.
+  fact: true
+  sources:
+  - s7
+  - s1
+- kind: text
+  text: 'Large screen: US territory from satellite data'
+  narration: In the control room, a large screen shows United States territory, drawn from satellite data.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: date
+  value: 26 Sept 1983
+  label: the night of the alarm, per Petrov and others
+  narration: Then comes the night. Petrov and others place it on 26 September 1983.
+  fact: true
+  sources:
+  - s4
+  - s11
+  - s2
+- kind: chapter
+  label: '2'
+  title: Ten to fifteen minutes
+  narration: Ten to fifteen minutes.
+- kind: stat
+  value: 1 base
+  label: the source of every reported launch
+  narration: Ten to fifteen minutes. The system reports a single launch. Then further launches, all from the same
+    base.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s10
+- kind: compare
+  title: Missiles reported
+  items:
+  - value: 4–5
+    label: missiles, across accounts
+  - value: 5 ICBMs
+    label: Minuteman, in Petrov's 1999 account
+  narration: Accounts put the total at four to five missiles, and in Petrov's 1999 account it is five Minuteman
+    ICBMs.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s10
+- kind: compare
+  title: How the alert was classed
+  items:
+  - value: Launch
+    label: a single launch registered
+  - value: Missile attack
+    label: several launches registered
+  narration: With several launches registered, the alert changes class. It is no longer a single 'launch'. It is
+    a 'missile attack'.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: stat
+  value: ~30 levels
+  label: system levels checked, all reporting normal
+  narration: The crew checks the system. About thirty levels, by Petrov's account. Each one reports that everything
+    is working correctly.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: 'Optical-band crew: no launch seen'
+  narration: One thing does not fit. The crew watching in the optical band, not the infrared, can see no launch.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: chapter
+  label: '3'
+  title: Ten to twelve minutes
+  narration: Ten to twelve minutes.
+- kind: stat
+  value: 10–12 min
+  label: leadership's time to consider a response
+  narration: Ten to twelve minutes. By Petrov's estimate, that is all a missile's flight time leaves the Soviet
+    leadership to consider a response. It is why his own window is so short.
+  fact: true
+  sources:
+  - s6
+  - s2
+- kind: text
+  text: No rule on how long a duty officer may think
+  narration: No rule says how long a duty officer may think before reporting a strike. But every second of delay
+    is taken from the leadership. Petrov later said his chair felt like a hot frying pan.
+  fact: true
+  sources:
+  - s3
+  - s10
+- kind: chapter
+  label: '4'
+  title: Seconds
+  narration: Seconds.
+- kind: quote
+  text: when people start a war, they don't start it with only five missiles
+  attribution: Stanislav Petrov, explaining his judgment
+  narration: Seconds. He weighs what he has. In his words, 'when people start a war, they don't start it with only
+    five missiles.'
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s2
+- kind: list
+  title: Why Petrov doubted it
+  items:
+  - Only five missiles
+  - All launches from a single base
+  - No missiles on Soviet ground radar
+  - Partly a guess, he said
+  narration: Every launch comes from a single base. Soviet ground radar sees no missiles. He later said the decision
+    was partly a guess.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s2
+- kind: compare
+  items:
+  - value: Missile attack
+    label: what the system declared
+  - value: False alarm
+    label: what Petrov reported up the chain
+  narration: A telephone in one hand, an intercom to his crew in the other, he reports up the chain of command.
+    He does not confirm an attack. He reports that the alarm is false.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s11
+- kind: list
+  title: Layers above the bunker, per Podvig
+  items:
+  - Early-warning army command
+  - Air Defence Forces
+  - General Staff
+  narration: 'Podvig argues that at least three more layers stood above the bunker: the early-warning army''s command,
+    the Air Defence Forces and the General Staff. In his view, any launch decision would have come only from the
+    very top.'
+  fact: true
+  sources:
+  - s8
+- kind: chapter
+  label: '5'
+  title: The commission and the logbook
+  narration: The commission and the logbook.
+- kind: compare
+  title: What caused the false alarm
+  items:
+  - value: Software flaw
+    label: 'Votintsev: under high solar activity'
+  - value: Sunlit clouds
+    label: 'later accounts: reflection fooled satellite'
+  narration: The alarm was false. Votintsev's memoir blames a flaw in the combat software under high solar activity.
+    Later accounts say sunlight reflecting off cloud tops fooled the satellite.
+  fact: true
+  sources:
+  - s4
+  - s11
+  - s2
+- kind: compare
+  title: When it happened
+  items:
+  - value: July 1983
+    label: Votintsev's memoir
+  - value: 26 Sept 1983
+    label: Petrov and others
+  narration: That memoir dates the incident to July 1983, not September.
+  fact: true
+  sources:
+  - s4
+  - s11
+  - s2
+- kind: text
+  text: Designers faced no disciplinary consequences
+  narration: Votintsev wrote that the defence minister ordered a commission, headed by General Staff First Deputy
+    Chief V. I. Varennikov. Defence Minister Ustinov accepted its report without questions. The system's designers
+    faced no disciplinary consequences.
+  fact: true
+  sources:
+  - s4
+- kind: text
+  text: Votintsev credited Petrov's quick analysis
+  narration: Votintsev credited Petrov with quickly analysing the situation and keeping false information from reaching
+    the missile-attack warning system's command post.
+  fact: true
+  sources:
+  - s4
+- kind: milestones
+  title: Votintsev's response
+  items:
+  - value: First
+    label: a decoration promised
+  - value: Then
+    label: why was the log not filled in?
+  narration: By Petrov's account, Votintsev first promised him a decoration. Then he asked why the operations log
+    had not been filled in.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: compare
+  items:
+  - value: Decoration
+    label: what Petrov was promised
+  - value: Dressing-down
+    label: what Petrov received
+  narration: Petrov answered that he had no free hand to write during the alert, and that filling it in afterwards
+    would have been forgery. He received a dressing-down, not a commendation.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: chapter
+  label: '6'
+  title: No medal
+  narration: No medal.
+- kind: date
+  value: '1984'
+  label: Petrov leaves the military, by his own choice
+  narration: Petrov was not promoted to full colonel. A few months later, in 1984, he left the military. By his
+    account it was his own choice, and he denied he had been dismissed.
+  fact: true
+  sources:
+  - s2
+  - s13
+- kind: date
+  value: '1993'
+  label: Votintsev's article makes the night public
+  narration: The public learned of the night only in the early 1990s, when Votintsev described it in a 1993 article
+    in the Soviet military-history journal.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: stat
+  value: €25,000
+  label: Dresden Peace Prize awarded to Petrov, 2013
+  narration: In 2013, Petrov received the Dresden Peace Prize, worth 25,000 euros. That year he said, 'I did nothing
+    heroic, only my work.'
+  fact: true
+  sources:
+  - s15
+  - s10
+- kind: milestones
+  items:
+  - value: 19 May 2017
+    label: Petrov dies, aged 77
+  - value: Sept 2017
+    label: his death widely reported
+  - value: '2018'
+    label: $50,000 Future of Life Award, posthumous
+  narration: He died on 19 May 2017, aged 77. His death was not widely reported until that September. In 2018, his
+    daughter Elena accepted a posthumous $50,000 Future of Life Award on his behalf in New York.
+  fact: true
+  sources:
+  - s12
+  - s13
+  - s11
+- kind: text
+  text: 'His report was correct: the alarm was false'
+  narration: On 26 September 1983, the system declared a missile attack. Stanislav Petrov reported it as a false
+    alarm. It was one.
+  fact: true
+  sources:
+  - s2
+  - s5
+  - s1
+  - s11
+  - s4
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: compare
+  items:
+  - value: Missile attack
+    label: what the screen said
+  - value: False alarm
+    label: what Petrov reported
+  narration: The screen said 'missile attack'. He reported a false alarm.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s11
+  - s5
+  short_only: true
+- kind: quote
+  text: when people start a war, they don't start it with only five missiles
+  attribution: Stanislav Petrov, explaining his judgment
+  narration: In his words, 'when people start a war, they don't start it with only five missiles.'
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s2
+  - s11
+  short_only: true
+- kind: stat
+  value: 1 base
+  label: source of every reported launch
+  narration: Every launch came from a single base.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s2
+  - s5
+  short_only: true
+- kind: stat
+  value: None
+  label: missiles seen by Soviet ground radar
+  narration: Soviet ground radar saw no missiles.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s2
+  - s5
+  short_only: true
+- kind: text
+  text: Sunlight off cloud tops fooled the satellite
+  narration: He said the decision was partly a guess. Later accounts say sunlight off cloud tops had fooled the
+    satellite.
+  fact: true
+  sources:
+  - s4
+  - s11
+  - s2
+  - s1
+  - s9
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

@@ -1,0 +1,452 @@
+# Exported from Creator OS run run_618eb255249a4d45 on 2026-12-21.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-hunt-brothers-and-silver-thursday-6
+channel: fortune-and-folly
+title: 'The Hunt Brothers and Silver Thursday: The 1980 Silver Collapse'
+short_title: What happens when an exchange stops new buyers?
+summary: Two brothers, a third of the world's private silver, and a rule change in 1980
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s2
+  title: Hearing on H.R. 7001, May 15, 1980, including Paul Volcker's Interim Report on Financial Aspects of the
+    Silver Market Situation in Early 1980, U.S. House Committee on Banking, Finance, and Urban Affairs (FRASER)
+  url: https://fraser.stlouisfed.org/title/modernize-federal-reserve-system-1018/fulltext
+  accessed: '2026-12-21'
+- id: s11
+  title: Consumer Price Index, 1913-, Federal Reserve Bank of Minneapolis
+  url: https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-
+  accessed: '2026-12-21'
+- id: s3
+  title: 'Business: Bunker''s Busted Silver Bubble (May 12, 1980), Time'
+  url: https://time.com/archive/6854741/business-bunkers-busted-silver-bubble/
+  accessed: '2026-12-21'
+- id: s12
+  title: Silver Thursday, Wikipedia
+  url: https://en.wikipedia.org/wiki/Silver_Thursday
+  accessed: '2026-12-21'
+- id: s1
+  title: 'The Silver Crisis of 1980: A Report of the Staff of the U.S. Securities and Exchange Commission (1982),
+    U.S. Securities and Exchange Commission (SEC Historical Society archive)'
+  url: https://sechistorical.org/wp-content/uploads/1982_1001_SECSilverCrisis_01.pdf
+  accessed: '2026-12-21'
+- id: s7
+  title: 3 Hunt guilty in plot to corner silver market (August 21, 1988), Deseret News
+  url: https://www.deseret.com/1988/8/21/18775716/3-hunt-guilty-in-plot-to-corner-silver-market/
+  accessed: '2026-12-21'
+- id: s10
+  title: 'COMEX Rulebook, Chapter 112: Silver Futures, CME Group'
+  url: https://www.cmegroup.com/content/dam/cmegroup/rulebook/COMEX/1a/112.pdf
+  accessed: '2026-12-21'
+- id: s4
+  title: Minpeco, S.A. v. Hunt, 693 F. Supp. 58 (S.D.N.Y. 1988), U.S. District Court, Southern District of New York
+    (Justia)
+  url: https://law.justia.com/cases/federal/district-courts/FSupp/693/58/2357549/
+  accessed: '2026-12-21'
+- id: s8
+  title: 'History of the CFTC: 1980s, Commodity Futures Trading Commission'
+  url: https://www.cftc.gov/About/HistoryoftheCFTC/history_1980s.html
+  accessed: '2026-12-21'
+- id: s5
+  title: W. Herbert Hunt on the Great Silver Swindle (reproduces Hunt's May 2, 1980 House testimony), The New American
+  url: https://thenewamerican.com/us/economy/sectors/w-herbert-hunt-on-the-great-silver-swindle/
+  accessed: '2026-12-21'
+- id: s6
+  title: Hunts guilty in silver hoarding case (August 20, 1988), UPI
+  url: https://www.upi.com/Archives/1988/08/20/Hunts-guilty-in-silver-hoarding-case/2155588052800/
+  accessed: '2026-12-21'
+- id: s9
+  title: 2 Hunts Fined And Banned From Trades (December 21, 1989), The New York Times
+  url: https://www.nytimes.com/1989/12/21/business/2-hunts-fined-and-banned-from-trades.html
+  accessed: '2026-12-21'
+- id: s13
+  title: Nelson Bunker Hunt, Wikipedia
+  url: https://en.wikipedia.org/wiki/Nelson_Bunker_Hunt
+  accessed: '2026-12-21'
+scenes:
+- kind: compare
+  title: One ounce of silver, 1980
+  items:
+  - value: $50.36
+    label: high on January 18
+  - value: $10.20–$11.10
+    label: March 27
+  narration: $50.36. That was the price of one ounce of silver at its high on January 18, 1980. By March 27, it
+    was somewhere between $10.20 and $11.10.
+  fact: true
+  sources:
+  - s2
+  - s11
+  - s3
+  - s12
+- kind: stat
+  value: 195 million oz
+  label: silver the Hunts and a related firm controlled, 1980
+  narration: Among those holding a great deal of it were two brothers, Bunker Hunt and Herbert Hunt. With a related
+    company, International Metals Investment Co., they controlled about 195 million troy ounces at the start of
+    1980.
+  fact: true
+  sources:
+  - s1
+  - s12
+- kind: compare
+  title: Estimates of the Hunts' share
+  items:
+  - value: World supply
+    label: about a third, in accounts of the 1988 case
+  - value: Private silver
+    label: almost two thirds, alleged in 1980
+  narration: How big a share that was depends on what you count, with figures running from about a third of world
+    supply to an allegation of almost two thirds of privately held silver.
+  fact: true
+  sources:
+  - s7
+  - s3
+- kind: chapter
+  label: Entry 1
+  title: Bars, Contracts and a $50 Price
+  narration: Bars, Contracts and a $50 Price.
+- kind: stat
+  value: About half
+  label: of the 195 million ounces was in futures contracts
+  narration: Not all of those 195 million ounces were metal in hand. Roughly half were held through futures contracts,
+    a distinction that matters a great deal to an auditor.
+  fact: true
+  sources:
+  - s1
+  - s12
+- kind: compare
+  title: COMEX silver
+  items:
+  - value: 5,000 troy oz
+    label: one standard futures contract
+  - value: About 1,000 oz
+    label: one delivery bar, at least .999 fine
+  narration: On the New York exchange known as COMEX, one standard silver contract covered 5,000 troy ounces. Delivery
+    meant refined bars, at least .999 fine, each about 1,000 ounces, or roughly 31 kilograms.
+  fact: true
+  sources:
+  - s10
+- kind: stat
+  value: $10–$10.50
+  label: silver price per ounce, late August 1979
+  narration: For a while, the arithmetic was very agreeable. In late August 1979, silver traded at about $10 to
+    $10.50 an ounce.
+  fact: true
+  sources:
+  - s2
+  - s11
+- kind: stat
+  value: About $197
+  label: the $50.36 high per ounce, in 2025 dollars
+  narration: Less than five months later, it touched $50.36. In 2025 money, that is about $197 for a single ounce.
+  fact: true
+  sources:
+  - s2
+  - s11
+- kind: text
+  text: What if market rules moved with the position still open?
+  narration: A rising price is kind to anyone holding silver by the million ounces. The open question was what would
+    happen if the market's rules moved while the position was still on the books.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s2
+  - s11
+- kind: chapter
+  label: Entry 2
+  title: 'January 1980: The Rules Change'
+  narration: 'January 1980: The Rules Change.'
+- kind: date
+  value: 1979–1980
+  label: exchanges raise margins in late 1979 and January 1980
+  narration: The rules did move. In late 1979 and January 1980, the futures exchanges raised margin requirements,
+    the money traders must put up to hold their contracts. The new requirements were also graduated.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: list
+  title: New exchange restrictions
+  items:
+  - Higher, graduated margin requirements
+  - Position limits
+  - Limits on trading in silver
+  narration: The exchanges also imposed position limits and limits on trading in silver. Holding a very large position
+    was becoming more expensive and more restricted.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: date
+  value: 21 Jan 1980
+  label: COMEX limits silver futures to liquidation only
+  narration: Then came January 21. COMEX adopted an emergency rule limiting silver futures to liquidation. Traders
+    could close positions, but speculators could not open new ones.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s4
+- kind: compare
+  title: Under the emergency rule
+  items:
+  - value: Allowed
+    label: closing existing positions
+  - value: Barred
+    label: new positions by speculators
+  narration: Think of a shop that announces, during a sale of your belongings, that new customers may not come in.
+    You are still welcome to sell. Finding someone to sell to is your department.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s4
+- kind: compare
+  title: COMEX governors present
+  items:
+  - value: '10'
+    label: voted for liquidation only
+  - value: '5'
+    label: abstained
+  narration: Among the COMEX governors present for that vote, ten voted in favor and five abstained.
+  fact: true
+  sources:
+  - s4
+- kind: chapter
+  label: Entry 3
+  title: Silver Thursday
+  narration: Silver Thursday.
+- kind: date
+  value: 26 March 1980
+  label: Volcker is told the Hunts failed to meet margin calls
+  narration: On March 26, 1980, at midday, Federal Reserve Chairman Paul Volcker was notified that the Hunts had
+    failed to meet margin calls. A margin call is a demand for more money. This one had gone unanswered.
+  fact: true
+  sources:
+  - s2
+- kind: compare
+  title: Silver per ounce, 1980
+  items:
+  - value: Above $50
+    label: in January
+  - value: $10.20–$11.10
+    label: on Silver Thursday, March 27
+  narration: The next day was Thursday, March 27, remembered as Silver Thursday. Silver fell to between $10.20 and
+    $11.10, depending on the price measure. In January it had been above $50.
+  fact: true
+  sources:
+  - s2
+  - s3
+  - s12
+  - s11
+- kind: stat
+  value: $122 million
+  label: unsecured debit in the Hunt accounts at Bache
+  narration: The problem did not stay with the Hunts. At March 27 prices, their accounts at the brokerage Bache
+    showed an unsecured debit of about $122 million. That was money owed without collateral to cover it.
+  fact: true
+  sources:
+  - s1
+  - s12
+- kind: text
+  text: SEC suspends trading in Bache stock until April 1
+  narration: The Securities and Exchange Commission suspended trading in Bache's own stock until April 1.
+  fact: true
+  sources:
+  - s1
+  - s12
+- kind: date
+  value: 28 March 1980
+  label: CFTC decides not to halt silver futures trading
+  narration: On March 28, the Commodity Futures Trading Commission considered its position and decided not to use
+    its emergency powers to halt silver futures trading.
+  fact: true
+  sources:
+  - s8
+- kind: chapter
+  label: Entry 4
+  title: Cornered Market or Rigged Game?
+  narration: Cornered Market or Rigged Game?.
+- kind: date
+  value: May 2, 1980
+  label: Herbert Hunt denies trying to corner silver
+  narration: So had the brothers tried to corner silver? On May 2, 1980, Herbert Hunt told a House subcommittee
+    that at no time did he attempt to corner, squeeze or manipulate the market.
+  fact: true
+  sources:
+  - s5
+  - s3
+- kind: text
+  text: 'Herbert Hunt''s argument: the exchanges broke the market'
+  narration: Herbert Hunt's account ran the other way. The exchanges, he argued, broke the market on January 21
+    and 22, leaving him compelled to sell without buyers. He asked Congress to examine whether conflicts of interest
+    existed.
+  fact: true
+  sources:
+  - s5
+- kind: date
+  value: February 1985
+  label: CFTC alleges the Hunts and others manipulated silver
+  narration: Regulators reached a different view of who had done what. In February 1985, the Commodity Futures Trading
+    Commission alleged that Nelson Bunker Hunt, William Herbert Hunt and others had manipulated, and attempted to
+    manipulate, silver prices.
+  fact: true
+  sources:
+  - s8
+- kind: date
+  value: August 1988
+  label: jury finds Bunker, Herbert and Lamar Hunt liable
+  narration: Then a jury heard a civil case brought by Minpeco, Peru's state minerals marketing company. In August
+    1988, in New York, it found Bunker, Herbert and their brother Lamar liable for conspiring to manipulate the
+    silver market.
+  fact: true
+  sources:
+  - s6
+  - s7
+- kind: chapter
+  label: Entry 5
+  title: Who Paid
+  narration: Who Paid.
+- kind: compare
+  title: Trebled damages
+  items:
+  - value: $134 million
+    label: as calculated by Minpeco
+  - value: $132.6 million
+    label: as calculated by the Hunts
+  narration: Damages against the Hunts and other defendants were trebled, meaning multiplied by three, and came
+    to somewhere between $132.6 million and $134 million.
+  fact: true
+  sources:
+  - s6
+  - s7
+- kind: stat
+  value: About $65M
+  label: pretrial settlements by financial firms with Minpeco
+  narration: Several financial firms named in the same suit had not waited for the jury. They settled with Minpeco
+    before trial for about $65 million.
+  fact: true
+  sources:
+  - s6
+  - s7
+- kind: stat
+  value: $10 million
+  label: Bunker's reported fine; both brothers banned
+  narration: In December 1989, Bunker and Herbert settled with the Commodity Futures Trading Commission. Both were
+    fined and banned from commodity trading. Bunker's fine was reported at $10 million.
+  fact: true
+  sources:
+  - s9
+  - s13
+- kind: list
+  title: Closing the account
+  items:
+  - '$122 million: Bache debit, 1980'
+  - '$130 million+: trebled damages'
+  - 'About $65 million: firms'' settlements'
+  - '$10 million: Bunker''s reported fine'
+  narration: Now to close the account. A $122 million hole at Bache in 1980. More than $130 million in trebled damages.
+    About $65 million in settlements by financial firms. A reported $10 million fine for Bunker.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s6
+  - s7
+  - s9
+  - s13
+- kind: text
+  text: Different measures, not to be added into one total loss
+  narration: Those figures measure different things, so an honest auditor does not add them together or call any
+    one of them the total loss.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s6
+  - s7
+  - s9
+  - s13
+- kind: milestones
+  title: The terms did not hold still
+  items:
+  - value: 1979–1980
+    label: margin requirements rise
+  - value: 21 Jan 1980
+    label: new speculative positions shut out
+  - value: 27 Mar 1980
+    label: the $50 price is gone
+  narration: The assumption that failed, on this auditor's reading, was that a huge position could be carried in
+    a market whose terms would hold still. Margins rose, new speculative buying was shut out, and by March 27 the
+    $50 price was gone.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s2
+  - s4
+  - s3
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: date
+  value: January 1980
+  label: the silver market changes its rules
+  narration: In January 1980, the silver market changed its rules.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s4
+  - s2
+  - s3
+  short_only: true
+- kind: stat
+  value: About 195M oz
+  label: silver controlled by the Hunts and a related firm
+  narration: Bunker Hunt, Herbert Hunt and a related company controlled about 195 million ounces.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s4
+  short_only: true
+- kind: compare
+  title: COMEX rule, January 21
+  items:
+  - value: Allowed
+    label: closing silver futures positions
+  - value: Barred
+    label: new positions by speculators
+  narration: On January 21, COMEX ruled that traders could close silver futures positions, but speculators could
+    not open new ones.
+  fact: true
+  sources:
+  - s1
+  - s12
+  - s4
+  short_only: true
+- kind: compare
+  title: Silver per ounce
+  items:
+  - value: Above $50
+    label: in January 1980
+  - value: $10.20–$11.10
+    label: by March 27
+  narration: By March 27, silver that had topped $50 was between $10.20 and $11.10.
+  fact: true
+  sources:
+  - s2
+  - s3
+  - s12
+  - s1
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

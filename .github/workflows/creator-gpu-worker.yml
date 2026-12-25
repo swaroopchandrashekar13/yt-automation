@@ -1,0 +1,48 @@
+# Builds the optional AI video worker (gpu-worker/) and pushes it to GitHub's container registry as
+# ghcr.io/<owner>/ai-creator-os-gpu-worker, which `creator-os gpu-setup` deploys on RunPod.
+# RunPod pulls it without a login, so after the first build open the package on GitHub
+# (your profile > Packages > ai-creator-os-gpu-worker > Package settings) and set it to Public.
+# The image holds code only, no keys or model weights.
+name: GPU worker image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["creator-os/gpu-worker/**", ".github/workflows/creator-gpu-worker.yml"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Free disk space (the PyTorch base image is large)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name (lower case, as GHCR requires)
+        id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ai-creator-os-gpu-worker" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: creator-os/gpu-worker
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.img.outputs.name }}:latest
+            ${{ steps.img.outputs.name }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=AI Creator OS video worker for RunPod Serverless

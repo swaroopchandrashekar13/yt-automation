@@ -1,0 +1,395 @@
+# Exported from Creator OS run run_682f1538fd314776 on 2026-12-19.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: madam-c-j-walker-before-the-fortune-24
+channel: the-unseen-years
+title: 'Madam C. J. Walker Before the Fortune: Years as a Washerwoman'
+short_title: What was Madam C. J. Walker doing in 1900?
+summary: Nearly two decades as a washerwoman in St. Louis before selling her first tin
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Madam C. J. Walker's Rags-to-Riches Story Found in the Holdings of the National Archives, U.S. National
+    Archives (Prologue blog)
+  url: https://prologue.blogs.archives.gov/2021/07/22/madam-c-j-walkers-rags-to-riches-story-found-in-the-holdings-of-the-national-archives/
+  accessed: '2026-12-19'
+- id: s2
+  title: Madame C.J. Walker, National Women's History Museum
+  url: https://www.womenshistory.org/education-resources/biographies/madam-cj-walker
+  accessed: '2026-12-19'
+- id: s4
+  title: About Madam C.J. Walker, Madam C.J. Walker official site (A'Lelia Bundles)
+  url: https://madamcjwalker.com/about/
+  accessed: '2026-12-19'
+- id: s3
+  title: Walker, Madame C.J. (1867–1919), Encyclopedia.com (Women in World History)
+  url: https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/walker-madame-cj-1867-1919
+  accessed: '2026-12-19'
+- id: s6
+  title: From Rags to Riches (May 2001) - Library of Congress Information Bulletin
+  url: https://www.loc.gov/loc/lcib/0105/glorifying_womanhood.html
+  accessed: '2026-12-19'
+- id: s7
+  title: 'Madam C.J. Walker: Her Crusade, TIME'
+  url: https://time.com/archive/6734185/madam-c-j-walker-her-crusade/
+  accessed: '2026-12-19'
+scenes:
+- kind: stat
+  value: $1.00 a day
+  label: her pay as a laundress, at the low end
+  narration: In 1900, Sarah Davis is thirty-two years old, and she washes other people's clothes in St. Louis, Missouri.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: '1900 census: Sarah Davis, laundress'
+  narration: The census lists her as a laundress, living with her daughter. It does not list anything grander, because
+    at that point there was nothing grander to list.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Her daily pay
+  items:
+  - value: $1.00
+    label: low estimate per day
+  - value: $1.50
+    label: high estimate per day
+  narration: Her pay was roughly one dollar to a dollar fifty a day. She saved enough from it to send her daughter
+    to the city's public schools.
+  fact: true
+  sources:
+  - s4
+  - s1
+- kind: milestones
+  title: Before the name
+  items:
+  - value: '1900'
+    label: Sarah Davis, laundress
+  - value: '1906'
+    label: takes the name Madam C. J. Walker
+  - value: '1917'
+    label: runs largest Black-owned U.S. company
+  narration: The world would later know her as Madam C. J. Walker. By 1917 she owned and ran the largest Black-owned
+    company in the United States. But in 1900 that was still seventeen years away, and the name was six years off.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+- kind: chapter
+  label: Part 1
+  title: Born free, orphaned at seven
+  narration: Born free, orphaned at seven.
+- kind: date
+  value: 23 Dec 1867
+  label: Sarah Breedlove born near Delta, Louisiana
+  narration: Sarah Breedlove was born on December 23, 1867, on a plantation near Delta, Louisiana. Her parents,
+    Owen and Minerva Anderson Breedlove, had been enslaved. She was the first of their children born into freedom.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: Age 7
+  label: orphaned, sent to live with sister in Vicksburg
+  narration: At seven, she was orphaned. She went to Vicksburg, Mississippi, to live with her older sister Louvenia
+    and her brother-in-law, Jesse Powell.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: Age 14
+  label: marries Moses McWilliams; daughter Lelia follows
+  narration: At fourteen, she married Moses McWilliams, and they had a daughter named Lelia, who later became known
+    as A'Lelia.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: date
+  value: '1887'
+  label: Moses dies; Sarah about 20, Lelia about 2
+  narration: In 1887, Moses died. Sarah was about twenty. Lelia was about two.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: chapter
+  label: Part 2
+  title: 'St. Louis: laundry and church'
+  narration: 'St. Louis: laundry and church.'
+- kind: list
+  title: Move to St. Louis
+  items:
+  - Husband has died
+  - Brothers work as barbers
+  - Move dated 1889 or late 1880s
+  narration: After her husband's death, Sarah moved to St. Louis, where her brothers worked as barbers. One biography
+    dates the move to 1889. Another says only the late 1880s.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: list
+  title: Her work in St. Louis
+  items:
+  - Laundress
+  - Cook
+  narration: In St. Louis she worked as a laundress, and she also worked as a cook.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: Her St. Louis life
+  items:
+  - St. Paul AME Church
+  - Mite Missionary Society
+  - Night school (one biography)
+  narration: She joined St. Paul African Methodist Episcopal Church and worked with its Mite Missionary Society.
+    One biography adds that she attended night school.
+  fact: true
+  sources:
+  - s2
+  - s3
+  - s4
+- kind: date
+  value: '1894'
+  label: marries John Davis; troubled, ends apart
+  narration: In 1894, she married John Davis. The marriage was troubled, and it ended in divorce or separation.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: The 1900 census records Sarah and John Davis
+  narration: 'By 1900, the census had recorded both of them under that surname: she appears as Sarah Davis, and
+    he appears as John Davis. So the second marriage left her a name, and not much else that the records show.'
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: Part 3
+  title: Hair loss and Annie Malone
+  narration: Hair loss and Annie Malone.
+- kind: text
+  text: A scalp ailment in the 1890s cost her much of her hair
+  narration: Sometime in the 1890s, Sarah developed a scalp ailment. It caused her to lose much of her hair.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: list
+  title: What she tried
+  items:
+  - Homemade remedies
+  - Store-bought products
+  - Annie Malone's products
+  narration: She tried homemade remedies. She tried store-bought products too, including those of Annie Malone.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: date
+  value: About 1904
+  label: struggling, she starts using Malone's Hair Grower
+  narration: By about 1904, she was struggling financially, and she was still losing her hair. She began using Annie
+    Turnbo Malone's Great Wonderful Hair Grower.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: text
+  text: She sold Malone's product door to door
+  narration: Then she became one of Malone's sales agents, selling door to door. The first tin she carried from
+    house to house was Malone's, and not her own.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: chapter
+  label: Part 4
+  title: 'Denver, 1905: the first tin'
+  narration: 'Denver, 1905: the first tin.'
+- kind: milestones
+  title: Denver
+  items:
+  - value: July 1905
+    label: moves to Denver as Malone's agent
+  - value: Sept 1906
+    label: her time in Denver ends
+  narration: In July 1905, Sarah moved to Denver as a sales agent for Malone. She lived there until September 1906.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: text
+  text: In Denver she married Charles Joseph Walker
+  narration: In that period, she married a newspaper advertising man named Charles Joseph Walker.
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: compare
+  title: Her start-up money, by her account
+  items:
+  - value: $1.25
+    label: in one account
+  - value: $1.50
+    label: in another account
+  narration: By her own account, she started her own business with a tiny sum. She gave it as between a dollar twenty-five
+    and a dollar fifty.
+  fact: true
+  sources:
+  - s3
+  - s2
+- kind: text
+  text: 'Her story: a dream told her what to mix'
+  narration: She also gave her own account of the formula. She said it came to her in a dream, in which a big Black
+    man told her what to mix. She said it contained a sulfur-based mixture, and that it cured her baldness.
+  fact: true
+  sources:
+  - s6
+  - s4
+- kind: list
+  title: Her first products
+  items:
+  - Wonderful Hair Grower
+  - Glossine
+  - Vegetable Shampoo
+  narration: Her first products were Wonderful Hair Grower, Glossine and Vegetable Shampoo. Around 1906, she took
+    the name Madam C. J. Walker from her third husband.
+  fact: true
+  sources:
+  - s3
+  - s6
+- kind: stat
+  value: $117,000
+  label: business value in eight years, by her telling
+  narration: By her own telling, the business grew to be worth one hundred and seventeen thousand dollars in eight
+    years.
+  fact: true
+  sources:
+  - s3
+  - s2
+- kind: chapter
+  label: Part 5
+  title: The 1912 speech and the tin
+  narration: The 1912 speech and the tin.
+- kind: text
+  text: '1910 census: Indianapolis, hair goods manufacturer'
+  narration: By 1910, the census had her in Indianapolis, listed as a manufacturer in the hair goods industry. The
+    laundress of 1900 had a new line of work on paper.
+  fact: true
+  sources:
+  - s1
+- kind: quote
+  text: Surely you are not going to shut the door in my face.
+  attribution: Sarah Walker to Booker T. Washington, Chicago, July 1912
+  narration: In July 1912, she went to the National Negro Business League convention in Chicago. Booker T. Washington
+    had ignored her for three days. She told him, "Surely you are not going to shut the door in my face."
+  fact: true
+  sources:
+  - s3
+  - s1
+- kind: text
+  text: She then described her own road in her own words.
+  narration: She then described her own road in her own words. "I am a woman who came from the cotton fields of
+    the South. I was promoted from there to the washtub. Then I was promoted to the cook kitchen, and from there
+    I promoted myself into the business of manufacturing hair goods and preparations."
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s7
+- kind: text
+  text: 'Summer 1905: still Malone''s agent, still losing her hair'
+  narration: Go back to the summer of 1905, before Denver. She was still an agent for another woman's product, and
+    she was still losing her hair.
+  fact: true
+  sources:
+  - s2
+  - s3
+  - s4
+- kind: list
+  title: Her climb, in her words
+  items:
+  - Cotton field
+  - Washtub
+  - Cook kitchen
+  - Promoted herself
+  narration: 'Those years had already taught her what she later told the room in Chicago: that she had climbed from
+    the cotton field to the washtub to the kitchen, and that in the end she had to promote herself.'
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s7
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: stat
+  value: '1900'
+  label: the future Madam C. J. Walker is doing laundry
+  narration: In 1900, the future Madam C. J. Walker was doing laundry.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  short_only: true
+- kind: text
+  text: '1900 census: Sarah Davis, laundress, St. Louis'
+  narration: The census lists her as Sarah Davis, a laundress in St. Louis.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: compare
+  title: Her daily pay
+  items:
+  - value: $1.00
+    label: low estimate per day
+  - value: $1.50
+    label: high estimate per day
+  narration: Her pay was roughly one dollar to a dollar fifty a day.
+  fact: true
+  sources:
+  - s4
+  - s1
+  - s2
+  short_only: true
+- kind: text
+  text: Her savings sent her daughter to public school
+  narration: She saved enough to send her daughter to the city's public schools.
+  fact: true
+  sources:
+  - s4
+  - s1
+  - s2
+  short_only: true
+- kind: stat
+  value: '1917'
+  label: she runs the largest Black-owned U.S. company
+  narration: By 1917, she owned and ran the largest Black-owned company in the United States.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

@@ -1,0 +1,275 @@
+# Exported from Creator OS run run_abd67464398948c5 on 2026-12-22.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-walk-out-of-the-andes-1972-17
+channel: hard-light
+title: 'The walk out of the Andes, 1972: the ten-day decision'
+short_title: What did Nando Parrado decide on day ten?
+summary: The decision to stop waiting for rescue, and the ten-day climb
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s4
+  title: ALIVE! Survivor Nando Parrado on the Spirit of a True Survivor (interview), National Geographic
+  url: https://www.nationalgeographic.com/adventure/article/interview-with-alives-nando-parrado
+  accessed: '2026-12-22'
+- id: s1
+  title: 'Uruguayan Air Force Flight 571 (encyclopedia entry, used to locate the books and accounts it cites: Parrado,
+    Canessa, Read), Wikipedia'
+  url: https://en.wikipedia.org/wiki/Uruguayan_Air_Force_Flight_571
+  accessed: '2026-12-22'
+- id: s2
+  title: How the Andes Flight Disaster Survivors Endured 72 Days (Kieran Mulvaney), History.com
+  url: https://www.history.com/articles/miracle-andes-disaster-survival
+  accessed: '2026-12-22'
+- id: s3
+  title: 'Nothing is impossible: Andes plane crash survivor Nando Parrado (interview), IESE Business School'
+  url: https://www.iese.edu/insight/articles/nothing-impossible-andes-plane-crash-survivor-nando-parrado-society-snow-bayona/
+  accessed: '2026-12-22'
+- id: s5
+  title: Roberto Canessa on surviving the Andes crash (book talk, Canessa's own account), National Geographic
+  url: https://www.nationalgeographic.com/culture/article/160403-andes-uruguay-rugby-cannibal-plane-crash-canessa-ngbooktalk
+  accessed: '2026-12-22'
+scenes:
+- kind: quote
+  text: We were dead.
+  attribution: Nando Parrado, on the tenth day
+  narration: 'Day ten on the mountain. A transistor radio is on. Nando Parrado listens, and he concludes: we were
+    dead.'
+  fact: true
+  sources:
+  - s4
+- kind: quote
+  text: A script of what was going to happen
+  attribution: Nando Parrado, on what he saw and did not like
+  narration: He sees a script of what is going to happen. He does not like it. He decides he will do everything
+    rather than accept it.
+  fact: true
+  sources:
+  - s4
+- kind: chapter
+  label: '1'
+  title: Back to the crash
+  narration: Back to the crash.
+- kind: date
+  value: 13 Oct 1972
+  label: plane crashes in the Andes with 45 aboard
+  narration: Go back ten days. 13 October 1972. A Fairchild FH-227D carrying the Uruguayan rugby team crashes in
+    the Andes. Forty-five people are aboard.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: date
+  value: 21 Oct 1972
+  label: the official search is cancelled
+  narration: Eight days later, on 21 October, rescuers cancel the official search. The survivors learn it from the
+    radio, on the tenth or eleventh day, depending on the account.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: text
+  text: Parrado resolves to walk out and reach his father
+  narration: Parrado answers the news with a resolution. He will walk out and try to reach his father. He would
+    rather die trying than wait idly in the plane.
+  fact: true
+  sources:
+  - s3
+- kind: chapter
+  label: '2'
+  title: Eight days after the search ends
+  narration: Eight days after the search ends.
+- kind: stat
+  value: 8 people
+  label: killed when an avalanche buries the fuselage
+  narration: 29 October. About sixteen days after the crash, an avalanche buries the fuselage. Eight people are
+    killed.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: The survivors grow surer they must leave
+  narration: The survivors become more certain that they have to leave.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '3'
+  title: Nearly a week of waiting
+  narration: Nearly a week of waiting.
+- kind: list
+  title: The four chosen
+  items:
+  - Nando Parrado
+  - Roberto Canessa
+  - Antonio Vizintín
+  - Numa Turcatti (infected leg)
+  narration: 'Four men are chosen for the expedition: Parrado, Canessa, Antonio Vizintín and Numa Turcatti. Turcatti''s
+    infected leg keeps him from going.'
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: Nearly a week
+  label: the wait for warmer temperatures
+  narration: The chosen men get larger meat rations and the warmest clothing. They are excused from chores. At Canessa's
+    urging, they wait nearly a week for warmer temperatures.
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: '4'
+  title: 12 December
+  narration: 12 December.
+- kind: date
+  value: 12 Dec 1972
+  label: the final climb west begins
+  narration: 12 December. Parrado, Canessa and Vizintín begin the final climb west, from about 3,664 metres. They
+    carry only about three days of meat.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: A sleeping bag sewn from plane insulation
+  narration: By Canessa's account, they have no special equipment or clothing. They have a sleeping bag the survivors
+    sewed together from plane insulation. The temperature is around ten below zero.
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: '5'
+  title: The third morning
+  narration: The third morning.
+- kind: stat
+  value: 4,503 m
+  label: the ridge Vizintín and Parrado reach
+  narration: The third morning, about 14 or 15 December. Vizintín and Parrado reach a ridge at about 4,503 metres.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s5
+- kind: text
+  text: Vizintín turns back so the food lasts longer
+  narration: Vizintín turns back. He slides down to the fuselage on an aircraft seat, so the food will last longer
+    for the two who continue.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s5
+- kind: chapter
+  label: '6'
+  title: Down into Chile
+  narration: Down into Chile.
+- kind: compare
+  title: The distance is counted differently
+  items:
+  - value: about 60 km
+    label: by one count
+  - value: about 80 miles
+    label: by Canessa's count
+  narration: 'Parrado and Canessa go on alone. Accounts of the descent into Chile run from seven to eleven days.
+    Counts of the distance differ too: about 60 kilometres by one, about 80 miles by Canessa''s.'
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+  - s3
+- kind: list
+  title: Signs of people
+  items:
+  - A rusted soup can
+  - A horseshoe
+  - Cow dung
+  - Cows
+  narration: 'On day six, by Canessa''s account, the snow stops. He sees water and grass. Then come signs of people:
+    a rusted soup can, a horseshoe, cow dung, and finally cows.'
+  fact: true
+  sources:
+  - s5
+  - s2
+  - s1
+- kind: chapter
+  label: '7'
+  title: The river
+  narration: The river.
+- kind: date
+  value: 20 Dec 1972
+  label: a note thrown across the river to Catalán
+  narration: The evening of 20 December. Across a river, a man on horseback. He is the Chilean muleteer Sergio Catalán.
+    The current is too loud to talk over, so Parrado ties a note to a rock and throws it across.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: text
+  text: Catalán gives the two men bread and rides for help.
+  narration: Catalán gives the two men bread and rides for help. They are taken to Los Maitenes. On 21 December
+    they are with Chilean police and reporters. Then they guide Chilean Air Force helicopters to the crash site.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: 72 days
+  label: before all 16 survivors are rescued
+  narration: Parrado had decided to walk out and try to reach his father. Helicopters took the first survivors on
+    22 December and returned for the rest on the morning of 23 December. All 16 were rescued after 72 days.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: stat
+  value: Day 10
+  label: a radio, and a decision
+  narration: Day ten. A radio. A decision.
+  fact: true
+  sources:
+  - s1
+  - s4
+  short_only: true
+- kind: date
+  value: 21 Oct 1972
+  label: the search is cancelled; heard on a radio
+  narration: Rescuers had cancelled the search. The survivors heard it on a transistor radio.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s3
+  short_only: true
+- kind: quote
+  text: We were dead.
+  attribution: Nando Parrado, on the tenth day
+  narration: Parrado concluded they were dead. He saw a script he did not like.
+  fact: true
+  sources:
+  - s4
+  - s3
+  short_only: true
+- kind: text
+  text: He decides to walk out rather than wait
+  narration: He decided to do everything, and to walk out rather than wait.
+  fact: true
+  sources:
+  - s4
+  - s3
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

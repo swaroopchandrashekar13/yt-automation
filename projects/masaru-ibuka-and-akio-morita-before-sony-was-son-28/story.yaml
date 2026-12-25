@@ -1,0 +1,376 @@
+# Exported from Creator OS run run_1338b54b8b3e409b on 2026-12-22.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: masaru-ibuka-and-akio-morita-before-sony-was-son-28
+channel: the-unseen-years
+title: Masaru Ibuka and Akio Morita Before Sony Was Sony
+short_title: What was Ibuka's first product that failed?
+summary: A bombed department store, a rice cooker that did not work, and a tape recorder nobody wanted
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s6
+  title: 'Masaru Ibuka biography - A Science Odyssey: People and Discoveries (Transistorized!), PBS'
+  url: https://www.pbs.org/transistor/album1/addlbios/ibuka.html
+  accessed: '2026-12-22'
+- id: s10
+  title: History of Sony (used to locate the Sony and Japan Times references), Wikipedia
+  url: https://en.wikipedia.org/wiki/History_of_Sony
+  accessed: '2026-12-22'
+- id: s8
+  title: Sony Corporation - Museum of Magnetic Sound Recording
+  url: https://museumofmagneticsoundrecording.org/ManufacturersSony.html
+  accessed: '2026-12-22'
+- id: s1
+  title: Volume 1 Chapter 1 Forming Tokyo Tsushin Kogyo - Sony Group History, Sony Group Corporation
+  url: https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/1-01.html
+  accessed: '2026-12-22'
+- id: s2
+  title: History - Sony Group Portal, Sony Group Corporation
+  url: https://www.sony.com/en/SonyInfo/CorporateInfo/History/
+  accessed: '2026-12-22'
+- id: s3
+  title: The Founding Prospectus - Sony Group Portal, Sony Group Corporation
+  url: https://www.sony.com/en/SonyInfo/CorporateInfo/History/prospectus.html
+  accessed: '2026-12-22'
+- id: s5
+  title: Sony Corporation (International Directory of Company Histories), St. James Press / Encyclopedia.com
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/sony-corporation
+  accessed: '2026-12-22'
+- id: s7
+  title: Akio Morita biography - Transistorized!, PBS
+  url: https://www.pbs.org/transistor/album1/addlbios/morita.html
+  accessed: '2026-12-22'
+- id: s4
+  title: 'Sony Professional Audio: Story 01 (GT-3 / G model tape recorder), Sony Corporation'
+  url: https://www.sony.co.jp/en/Products/proaudio/en/story/story01.html
+  accessed: '2026-12-22'
+- id: s9
+  title: ASCII article on Sony's history archive (G-type tape recorder)
+  url: https://weekly.ascii.jp/elem/000/002/619/2619469/
+  accessed: '2026-12-22'
+scenes:
+- kind: date
+  value: September 1945
+  label: Ibuka opens a radio repair shop in Tokyo
+  narration: In September 1945, Japan had surrendered. In Tokyo, a man named Masaru Ibuka started a radio repair
+    shop in a bomb-damaged department store. Within about twelve years, his company would be called Sony.
+  fact: true
+  sources:
+  - s6
+  - s10
+  - s8
+- kind: text
+  text: A bombed-out department store in Nihonbashi
+  narration: The shop was in the Shirokiya department store building, in the Nihonbashi district. The building had
+    been damaged by bombing. That was the place he chose to begin again.
+  fact: true
+  sources:
+  - s6
+  - s10
+- kind: list
+  title: What this story covers
+  items:
+  - A rice cooker that did not work
+  - A tape recorder few people wanted
+  narration: This is the story of what happened in that building, and in the years right after it. It includes a
+    rice cooker that did not work and a tape recorder that few people wanted.
+  fact: true
+  sources:
+  - s6
+  - s10
+- kind: chapter
+  label: Part 1
+  title: The Plaque and the Prospectus
+  narration: The Plaque and the Prospectus.
+- kind: date
+  value: October 1945
+  label: 'Plaque: Tokyo Tsushin Kenkyujo goes up'
+  narration: Ibuka and his colleagues rented a room on the third floor of the Shirokiya building. In October 1945,
+    they put up a plaque. It named them Tokyo Tsushin Kenkyujo, the Tokyo Telecommunications Research Institute.
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: January 1946
+  label: Ibuka draws up the founding prospectus
+  narration: In January 1946, Ibuka drew up a founding prospectus. Sony's own history says so, and the company still
+    treats that document as the origin of the Sony Group.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: compare
+  title: First staff, by account
+  items:
+  - value: About 20
+    label: engineers said to have joined Ibuka
+  - value: '8'
+    label: employees in his original shop
+  narration: Accounts of how many people were there at the start differ. About twenty engineers are said to have
+    joined Ibuka. Other accounts give smaller numbers, down to eight employees for his original shop.
+  fact: true
+  sources:
+  - s3
+  - s8
+- kind: date
+  value: 7 May 1946
+  label: Tokyo Tsushin Kogyo is formally founded
+  narration: Then, on the seventh of May, 1946, the company was formally founded. Its name was Tokyo Tsushin Kogyo,
+    the Tokyo Telecommunications Engineering Corporation.
+  fact: true
+  sources:
+  - s2
+  - s8
+  - s10
+- kind: chapter
+  label: Part 2
+  title: Two Founders, Almost No Money
+  narration: Two Founders, Almost No Money.
+- kind: compare
+  title: Starting capital, by account
+  items:
+  - value: About $375
+    label: lowest estimate
+  - value: About $530
+    label: highest estimate
+  narration: The money was small. Accounts of the starting capital range from about 375 dollars to about 530 dollars,
+    and one says it was borrowed. All of them describe a tiny sum, and a space in a bombed-out department store.
+  fact: true
+  sources:
+  - s5
+  - s7
+  - s8
+- kind: stat
+  value: About 25
+  label: Akio Morita's age when the company was founded
+  narration: The second founder was Akio Morita. He was born in Nagoya in 1921, into a family of sake brewers. That
+    made him about 25 when the company was founded in 1946.
+  fact: true
+  sources:
+  - s7
+  - s5
+- kind: compare
+  title: When Morita joined
+  items:
+  - value: '1946'
+    label: 'some sources: co-founder in May'
+  - value: '1947'
+    label: one source's date
+  narration: Sources disagree on when he joined Ibuka. Some say 1946, as a co-founder in May. One says 1947.
+  fact: true
+  sources:
+  - s6
+  - s7
+  - s8
+- kind: text
+  text: Morita's father later provided further capital
+  narration: What is documented is that Morita's father later provided further capital. So a brewing family's money
+    helped the radio company along.
+  fact: true
+  sources:
+  - s7
+  - s5
+- kind: chapter
+  label: Part 3
+  title: The Rice Cooker That Failed
+  narration: The Rice Cooker That Failed.
+- kind: text
+  text: 'First consumer product: an electric rice cooker'
+  narration: Ibuka's first consumer product was an electric rice cooker. It was made at a crude facility on a hill
+    in southern Tokyo.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: list
+  title: The early rice cooker
+  items:
+  - A wooden pot
+  - Aluminum electrodes
+  - Failed to cook rice evenly
+  narration: The cooker was a wooden pot with aluminum electrodes. It failed to cook rice evenly. Ibuka came to
+    call it his Failed Prototype Number One.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: The first household product did not sell
+  narration: It failed commercially as well. The company's first product for ordinary households did not sell.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: list
+  title: Other early products
+  items:
+  - Electric heating pad
+  - Electric rice cooker
+  - 'Museum term: electric rice heater'
+  narration: The early products also included an electric heating pad. One museum account calls the rice cooker
+    an electric rice heater instead.
+  fact: true
+  sources:
+  - s8
+- kind: chapter
+  label: Part 4
+  title: The Tape Recorder in 1950
+  narration: The Tape Recorder in 1950.
+- kind: stat
+  value: 35 kg
+  label: weight of the GT-3 tape recorder, 1950
+  narration: In 1950, the company released Japan's first domestic tape recorder. It was called the GT-3, also known
+    as the G model, or G-type. It weighed about 35 kilograms.
+  fact: true
+  sources:
+  - s4
+- kind: stat
+  value: 160,000 yen
+  label: price of the G-type, about $450 at the time
+  narration: The G-type sold for 160,000 yen. That was about 450 dollars at the time, or about 2,600 dollars by
+    one museum's conversion. Sony itself calls the price quite expensive.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: list
+  title: The G-type
+  items:
+  - 19 cm per second
+  - 10-inch reels
+  - Sold mostly to the government
+  narration: It ran at 19 centimeters per second, with ten-inch reels. It was sold mostly to the government.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: text
+  text: Large and bulky, it drew little attention
+  narration: The machine was large and bulky, and it did not bring the company wide attention. Demand stayed low
+    at first.
+  fact: true
+  sources:
+  - s7
+  - s5
+- kind: chapter
+  label: Part 5
+  title: The Booklet and the Schools
+  narration: The Booklet and the Schools.
+- kind: quote
+  text: Nine Hundred and Ninety-Nine Uses of the Tape Recorder
+  attribution: title of the U.S. military booklet Ibuka found
+  narration: Demand stayed low until Ibuka found a U.S. military booklet. Its title was Nine Hundred and Ninety-Nine
+    Uses of the Tape Recorder.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: Translated, the booklet became a marketing tool
+  narration: The booklet was translated and used as a marketing tool. People who did not know what to do with a
+    tape recorder could now read nearly a thousand ideas.
+  fact: true
+  sources:
+  - s5
+- kind: date
+  value: '1951'
+  label: The compact H model sells well to schools
+  narration: In 1951, a more compact H model followed. It sold well in education, and it was installed in many schools
+    and classrooms.
+  fact: true
+  sources:
+  - s4
+- kind: chapter
+  label: Part 6
+  title: From Failures to the Name Sony
+  narration: From Failures to the Name Sony.
+- kind: date
+  value: Early 1950s
+  label: Ibuka learns of Bell Labs' transistor in the U.S.
+  narration: In the early 1950s, Ibuka went to the United States, looking for a market for the tape recorder. There
+    he learned of the transistor, developed at Bell Labs.
+  fact: true
+  sources:
+  - s6
+  - s10
+- kind: compare
+  title: Bell's view of the transistor
+  items:
+  - value: Hearing aids
+    label: the use Bell suggested
+  - value: Radio
+    label: Bell said it would be difficult
+  narration: He persuaded Bell to license the technology to his company. Bell suggested hearing aids as the transistor's
+    use, and said that radio would be difficult.
+  fact: true
+  sources:
+  - s6
+  - s10
+- kind: compare
+  title: The name Sony
+  items:
+  - value: '1957'
+    label: year of the change, per some sources
+  - value: '1958'
+    label: year of the change, per others
+  narration: Later, the company changed its name to Sony. Depending on the source, that was 1957 or 1958.
+  fact: true
+  sources:
+  - s8
+  - s10
+- kind: text
+  text: Before that, a booklet had turned an unwanted machine into one that…
+  narration: Before that, a booklet had turned an unwanted machine into one that schools bought. The years in a
+    bombed department store had already shown that a product nobody wanted could still find its use.
+  fact: true
+  sources:
+  - s5
+  - s4
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: text
+  text: 'First product: an electric rice cooker'
+  narration: Masaru Ibuka's first consumer product was a rice cooker.
+  fact: true
+  sources:
+  - s5
+  - s1
+  short_only: true
+- kind: list
+  title: How it was built
+  items:
+  - A wooden pot
+  - Aluminum electrodes
+  narration: It was a wooden pot with aluminum electrodes.
+  fact: true
+  sources:
+  - s1
+  - s5
+  short_only: true
+- kind: list
+  title: How it failed
+  items:
+  - It cooked rice unevenly
+  - It failed commercially
+  narration: It failed to cook rice evenly, and it failed commercially.
+  fact: true
+  sources:
+  - s1
+  - s5
+  short_only: true
+- kind: quote
+  text: Failed Prototype No. 1
+  attribution: Ibuka's name for the rice cooker
+  narration: Ibuka came to call it his Failed Prototype Number One.
+  fact: true
+  sources:
+  - s1
+  - s5
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

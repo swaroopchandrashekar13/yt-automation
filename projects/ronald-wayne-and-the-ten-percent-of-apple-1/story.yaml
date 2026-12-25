@@ -1,0 +1,570 @@
+# Exported from Creator OS run run_61cf623a58e34018 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: ronald-wayne-and-the-ten-percent-of-apple-1
+channel: fortune-and-folly
+title: Ronald Wayne and the Ten Percent of Apple He Gave Up for $800
+short_title: Why did Ronald Wayne give up ten percent of Apple?
+summary: A share given back within two weeks of signing, and why it was a reasonable decision at the time
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'Lot 241: Apple computer contract and dissolution of contract signed by Jobs, Wozniak and Wayne (3 documents),
+    Sotheby''s'
+  url: https://www.sothebys.com/en/auctions/ecatalogue/2011/fine-books-manuscripts-n08811/lot.241.html
+  accessed: '2026-12-18'
+- id: s9
+  title: Consumer Price Index, 1913-, Federal Reserve Bank of Minneapolis
+  url: https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-
+  accessed: '2026-12-18'
+- id: s4
+  title: 'Ronald Wayne: On Co-founding Apple and Working With Steve Jobs (interview), NextShark'
+  url: https://nextshark.com/ronald-wayne-interview
+  accessed: '2026-12-18'
+- id: s2
+  title: Apple's third co-founder, Fortune
+  url: https://fortune.com/2016/04/01/apples-third-co-founder
+  accessed: '2026-12-18'
+- id: s13
+  title: Apple Computer's Founding Contract Sold for $1.59 Million, KQED
+  url: https://www.kqed.org/news/49839/sothebys-auctioning-apple-computers-founding-contract
+  accessed: '2026-12-18'
+- id: s14
+  title: Apple Founding Document Nets $2.5 Million in Blockbuster Sale of American Artifacts, Artnet News
+  url: https://news.artnet.com/art-world/apple-contract-constitution-christies-sale-2720751
+  accessed: '2026-12-18'
+- id: s11
+  title: 'Prospectus: 4,600,000 Shares, Apple Computer, Inc., Common Stock (December 12, 1980), Apple Computer,
+    Inc. (scan hosted by SWTPC)'
+  url: https://www.swtpc.com/files/mholley/apple/apple_ipo.pdf
+  accessed: '2026-12-18'
+- id: s15
+  title: FOIA release 18-02062 (Apple Computer prospectus material), U.S. Securities and Exchange Commission
+  url: https://www.sec.gov/files/18-02062-foia.pdf
+  accessed: '2026-12-18'
+- id: s5
+  title: '''Lost'' Apple Founder Has No Regrets (interview transcript), NPR'
+  url: https://www.npr.org/transcripts/127816212
+  accessed: '2026-12-18'
+- id: s10
+  title: In re Safren (quoting former California Corporations Code section 15015), CourtListener
+  url: https://www.courtlistener.com/opinion/1831773/in-re-safren/
+  accessed: '2026-12-18'
+- id: s7
+  title: The Apple Story, Part 1 (Steve Wozniak interview, BYTE, December 1984), BYTE, reprinted by Apple II History
+  url: https://www.apple2history.org/museum-a-l/articles/byte8412/
+  accessed: '2026-12-18'
+- id: s8
+  title: Apple-1 Computer, sale 24898, lot 630, Bonhams
+  url: https://www.bonhams.com/auction/24898/lot/630/apple-1-computer-apple-1-motherboard-with-label-apple-computer-1-palo-alto-ca-copyright-1976/
+  accessed: '2026-12-18'
+- id: s3
+  title: 'Apple''s lost co-founder: No regrets (Bruce Newman, San Jose Mercury News), San Jose Mercury News, carried
+    by The Philadelphia Inquirer'
+  url: https://www.inquirer.com/philly/business/technology/060910_apples_lost_co-founder_no_regrets.html
+  accessed: '2026-12-18'
+- id: s6
+  title: Why I Left Apple Computer After Only 12 Days, In My Own Words (Ron Wayne's essay, reposted), Ron Wayne,
+    reposted on hongjun's Blog
+  url: https://www.hongjun.sg/2012/02/why-ron-wayne-left-apple.html
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: $800
+  label: what Wayne was paid for 10 percent of Apple
+  narration: Eight hundred dollars. That is what Ronald Wayne received for giving up ten percent of Apple, under
+    an amendment dated eleven days after the partnership agreement itself.
+  fact: true
+  sources:
+  - s1
+  - s9
+- kind: compare
+  title: The share and the paper
+  items:
+  - value: Roughly $4,500
+    label: his payment for the share, in 2025 money
+  - value: About $2.5M
+    label: founding contract sold, January 2026
+  narration: 'Adjusted for consumer prices, it comes to roughly $4,500 in 2025 money. Three men had signed the agreement:
+    Steve Wozniak, Steve Jobs, and Wayne, who drafted it. In January 2026, the founding contract was sold for about
+    $2.5 million.'
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: date
+  value: December 1980
+  label: Apple goes public at $22 a share
+  narration: That was the price of the paper alone. The company it created had gone public in December 1980, at
+    $22 a share.
+  fact: true
+  sources:
+  - s11
+  - s15
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: list
+  title: The entries to examine
+  items:
+  - What Wayne held
+  - What it might have cost him
+  - What he says he regrets
+  narration: 'Read backwards, from the millions to the $800, the decision looks absurd. Read forwards, it looks
+    a good deal more like bookkeeping. So let us take the entries in order: what Wayne held, what it might have
+    cost him, and which item he says he regrets.'
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s5
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: chapter
+  label: Entry 1
+  title: 'What was bought: three typed pages'
+  narration: 'What was bought: three typed pages.'
+- kind: stat
+  value: 3 pages
+  label: the full length of Apple's partnership agreement
+  narration: The document is not imposing. It runs to three typed pages, each eight and a half inches by eleven.
+    There are small staple holes, and a crease in the upper left corners.
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: 1 April 1976
+  label: the date on Apple's partnership agreement
+  narration: It is dated 1 April 1976, a date that invites a joke and will not be getting one here. The signing
+    took place at Wayne's apartment, with Randy Wigginton also present.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: 10%
+  label: Wayne's share, meant to make him the tie-breaker
+  narration: Wayne's share was ten percent, and by his own account the size had a purpose. It was meant to make
+    him the tie-breaker between Jobs and Wozniak. A tenth is a modest holding, until the other two partners disagree.
+  fact: true
+  sources:
+  - s4
+- kind: list
+  title: Two sides of a partnership share
+  items:
+  - A claim on what the business makes
+  - A connection to what the business owes
+  narration: So the asset was a small share with a useful vote. But a partnership share has two sides to it. One
+    is a claim on whatever the business makes. The other is a connection to whatever the business owes.
+  fact: true
+  sources:
+  - s4
+  - s10
+- kind: chapter
+  label: Entry 2
+  title: Why it looked good
+  narration: Why it looked good.
+- kind: list
+  title: Sold to fund the first circuit boards
+  items:
+  - Steve Jobs's van
+  - Steve Wozniak's HP calculator
+  narration: The product was a printed circuit board. To raise the money for the first ones, Wozniak said, Jobs
+    sold his van, and Wozniak sold his HP calculator. As funding rounds go, it was easy to audit.
+  fact: true
+  sources:
+  - s7
+- kind: compare
+  title: The Byte Shop's first big order
+  items:
+  - value: $25,000
+    label: 50 boards, by most accounts
+  - value: $50,000
+    label: about 100 boards, as Wozniak recalled
+  narration: Then there was a customer. The first big order came from Paul Terrell's Byte Shop, which wanted assembled
+    boards at $500 each. It was for somewhere between 50 and about 100 units, worth $25,000 to $50,000, with most
+    accounts giving the lower figures and Wozniak recalling the higher.
+  fact: true
+  sources:
+  - s8
+  - s7
+- kind: text
+  text: Parts had to come before any finished board
+  narration: The costly word there is "assembled". An assembled board needs components, and those have to be obtained
+    before there is anything finished to deliver. This was a business that had begun by selling a van and a calculator.
+  fact: true
+  sources:
+  - s7
+  - s8
+- kind: stat
+  value: $15,000
+  label: parts bought on 30 days' credit
+  narration: The answer was credit. Wozniak said suppliers checked the purchase order, checked the customer's credit,
+    and let the partners have parts on 30 days' terms. The parts debt was $15,000, or roughly $85,000 in 2025 money.
+  fact: true
+  sources:
+  - s7
+  - s3
+  - s9
+- kind: compare
+  title: On paper, a sensible trade
+  items:
+  - value: $25,000
+    label: the order, at its lower figure
+  - value: $15,000
+    label: the debt for parts
+  narration: On paper, this was a sensible trade. Even the smaller version of the order was worth $10,000 more than
+    the parts debt, before any other costs. There was a named buyer and an agreed price.
+  fact: true
+  sources:
+  - s8
+  - s7
+  - s3
+  - s9
+- kind: compare
+  title: Credit terms and sales pace
+  items:
+  - value: 30 days
+    label: credit allowed on the parts
+  - value: 9 to 10 months
+    label: to sell all but 25 of about 200 Apple-1s
+  narration: The wider sales record moved at a gentler pace. Wozniak said about 200 Apple-1s were made, and all
+    but 25 were sold, over nine or ten months. That is a respectable result. It is also a good deal longer than
+    30 days.
+  fact: true
+  sources:
+  - s7
+- kind: chapter
+  label: Entry 3
+  title: 'The warning: who the creditors would come for'
+  narration: 'The warning: who the creditors would come for.'
+- kind: quote
+  text: jointly for all other debts and obligations of the partnership
+  attribution: California's partnership statute, as printed in 1977
+  narration: The plainest warning in this account comes from a statute. California's partnership law, as printed
+    in 1977, made partners liable "jointly for all other debts and obligations of the partnership". That category
+    included contract debts.
+  fact: true
+  sources:
+  - s10
+- kind: text
+  text: The statute's phrase makes no exception for a small share
+  narration: The important word is "all". That phrase speaks of the partnership's debts, and of the partners together.
+    It does not pause to mention that one of them holds only a tenth.
+  fact: true
+  sources:
+  - s10
+  - s4
+- kind: stat
+  value: $1,500
+  label: 'Wayne''s own estimate: 10 percent of the parts debt'
+  narration: 'Wayne''s own description of his exposure was narrower. He put it at ten percent of the $15,000, which
+    is $1,500. He gave the reason, too: Apple was not yet a corporation.'
+  fact: true
+  sources:
+  - s5
+- kind: compare
+  title: Measured against $22,000 a year
+  items:
+  - value: $1,500
+    label: 'his estimated risk: under a month''s pay'
+  - value: $15,000
+    label: 'the whole parts debt: over eight months'' pay'
+  narration: Set that against his income. Wayne wrote that he was earning $22,000 a year at the time. His $1,500
+    would have been a little less than a month's pay. The entire parts debt would have been more than eight months'
+    pay.
+  fact: true
+  sources:
+  - s6
+  - s5
+  - s3
+  - s9
+- kind: list
+  title: When Wayne's earlier company collapsed
+  items:
+  - Creditors paid in full, he said
+  - Stock buyers repaid their purchase price
+  narration: He also had a history with creditors, and it does him credit. An earlier company of his own had collapsed,
+    and he chose not to shelter behind its corporate status. He said the creditors were paid in full, and people
+    who had bought stock got their purchase price back.
+  fact: true
+  sources:
+  - s4
+- kind: text
+  text: In April 1976, Apple was not yet a corporation
+  narration: So this was a man who had once had corporate protection available and declined to use it. At Apple,
+    in April 1976, there was no corporate protection to decline.
+  fact: true
+  sources:
+  - s4
+  - s5
+- kind: chapter
+  label: Entry 4
+  title: 'The exit: 12 April 1976'
+  narration: 'The exit: 12 April 1976.'
+- kind: date
+  value: 12 April 1976
+  label: the amendment ending Wayne's 10 percent stake
+  narration: The amendment ending Wayne's stake is dated 12 April 1976. The ten percent went back, and Wayne received
+    his $800.
+  fact: true
+  sources:
+  - s1
+  - s9
+- kind: compare
+  title: Wayne's two columns
+  items:
+  - value: $1,500
+    label: his risk if he stayed, by his own count
+  - value: $800
+    label: his payment for leaving
+  narration: Consider the two columns as he described them. Staying meant $1,500 of exposure, by his own count.
+    Leaving meant $800 received. For a share in a business that was days old on paper, that was not a foolish exchange.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s5
+- kind: text
+  text: Wayne left partly over the working environment he expected
+  narration: Nor was debt the whole explanation. Wayne wrote that he left partly because Apple would not be the
+    working environment he saw for himself. That is a reason no share price can correct. A company may become enormously
+    valuable and still be somewhere a person would rather not work.
+  fact: true
+  sources:
+  - s6
+- kind: milestones
+  title: No share price to consult yet
+  items:
+  - value: April 1976
+    label: Wayne gives up his share
+  - value: December 1980
+    label: Apple goes public
+  narration: And there was no share price to consult. The public offering was more than four and a half years away.
+    The information that makes the decision look expensive had not yet been produced.
+  fact: true
+  sources:
+  - s1
+  - s11
+  - s15
+- kind: chapter
+  label: Entry 5
+  title: How the figure ran up
+  narration: How the figure ran up.
+- kind: date
+  value: 3 January 1977
+  label: Apple becomes a corporation in California
+  narration: The first later entry is a legal one. Apple incorporated in California on 3 January 1977, less than
+    nine months after the amendment. The condition Wayne had cited, that Apple was not yet a corporation, no longer
+    applied.
+  fact: true
+  sources:
+  - s11
+  - s15
+  - s1
+  - s5
+- kind: compare
+  title: More than fifty times the debt
+  items:
+  - value: $15,000
+    label: the early parts debt
+  - value: $773,977
+    label: sales in Apple's first fiscal period
+  narration: The second entry is revenue. In its first fiscal period, the company recorded sales of $773,977. That
+    is more than fifty times the parts debt.
+  fact: true
+  sources:
+  - s11
+  - s15
+  - s3
+  - s9
+- kind: stat
+  value: $22 a share
+  label: Apple's price when it went public in December 1980
+  narration: The third is the stock market, in December 1980, at $22 a share. It is tempting here to multiply everything
+    by ten percent and gasp. An auditor should resist.
+  fact: true
+  sources:
+  - s11
+  - s15
+- kind: text
+  text: Any figure for the lost stake rests on assumptions
+  narration: A tenth of a three-man partnership in 1976 is not automatically a tenth of a public company in 1980.
+    Any figure for the lost stake has to assume what would have happened to it in between. That column stays blank.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s11
+  - s15
+- kind: compare
+  title: Wayne's original copy of the contract
+  items:
+  - value: $500
+    label: the price Wayne accepted
+  - value: $1.35M–$1.59M
+    label: its reported sale price in 2011
+  narration: There is, however, a loss with receipts. Wayne kept his original copy of the contract for a time, then
+    sold it for $500. In 2011 it was reported sold for between $1.35 million and $1.59 million.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: stat
+  value: $2.5 million
+  label: approximate price of the contract in January 2026
+  narration: Then, in January 2026, came the sale of the founding contract at about $2.5 million. That is some five
+    thousand times what Wayne was paid for his copy.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: chapter
+  label: Entry 6
+  title: Closing the account
+  narration: Closing the account.
+- kind: compare
+  title: 'Wayne''s receipts: $1,300 in all'
+  items:
+  - value: $800
+    label: paid for his share of Apple
+  - value: $500
+    label: paid for his copy of the contract
+  narration: So, the closing balance. Wayne received $800 for the share and $500 for the paper, making $1,300 in
+    all. The smaller of those two payments is the one that troubles him.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: text
+  text: 'Wayne''s one regret: selling the contract, not the share'
+  narration: Selling the contract is the one thing he says he regrets. Giving up ten percent of Apple is not on
+    the list.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: list
+  title: Why giving up the share made sense
+  items:
+  - A $15,000 parts debt
+  - No corporation behind the partners
+  - A salary of $22,000 a year
+  - A workplace that did not suit him
+  narration: The share can be defended line by line. There was a debt, there was no corporation, there was a salary
+    of $22,000, and there was a workplace he did not see himself in. The $800 closed that position.
+  fact: true
+  sources:
+  - s5
+  - s6
+  - s1
+  - s9
+- kind: stat
+  value: $1,349,500
+  label: his loss on the contract, at the lowest 2011 price
+  narration: The paper is harder to defend, though only because of what happened next. Measured against the lowest
+    price reported in 2011, the final figure lost is $1,349,500. The person who bore it was Wayne.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s13
+  - s14
+- kind: text
+  text: Three creased pages were worth far more than $500
+  narration: 'And the assumption that turned out to be wrong was not about computers, or creditors, or partners.
+    It was the one contained in the $500 price: that three creased pages were worth no more than that. Account closed.'
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s13
+  - s14
+  - s1
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: stat
+  value: $800
+  label: what Ronald Wayne was paid for 10 percent of Apple
+  narration: He held ten percent of Apple, and gave it up for $800.
+  fact: true
+  sources:
+  - s1
+  - s9
+  - s5
+  short_only: true
+- kind: milestones
+  title: Eleven days apart
+  items:
+  - value: 1 April 1976
+    label: Apple's partnership agreement
+  - value: 12 April 1976
+    label: the amendment ending Wayne's stake
+  narration: The amendment ending his stake is dated eleven days after the partnership agreement.
+  fact: true
+  sources:
+  - s1
+  - s9
+  short_only: true
+- kind: compare
+  title: Debt before incorporation
+  items:
+  - value: $15,000
+    label: Apple's debt for parts
+  - value: $1,500
+    label: what Wayne counted as his own risk
+  narration: Apple had a $15,000 parts debt and was not yet a corporation. Wayne put his own exposure at $1,500.
+  fact: true
+  sources:
+  - s5
+  - s3
+  - s9
+  short_only: true
+- kind: stat
+  value: $22,000
+  label: Wayne's yearly earnings when he left Apple
+  narration: He was earning $22,000 a year, and wrote that Apple would not be the working environment he saw for
+    himself.
+  fact: true
+  sources:
+  - s6
+  - s1
+  short_only: true
+- kind: compare
+  title: A reasonable trade in April 1976
+  items:
+  - value: $1,500
+    label: his risk if he stayed, by his own count
+  - value: $800
+    label: his money if he left
+  narration: So by his own count, staying meant $1,500 at risk, and leaving meant $800 received. In April 1976,
+    that was a reasonable trade.
+  fact: true
+  sources:
+  - s1
+  - s9
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

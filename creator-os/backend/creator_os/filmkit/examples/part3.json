@@ -1,0 +1,47 @@
+{
+  "title": "Why did both fail?",
+  "series": "Hidden Mechanics",
+  "format": "short",
+  "sources": {
+    "demo": {
+      "label": "Newton I • NASA Glenn",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "credit": "Original teaching diagram. Simplified sliding mass, no friction or spin. No NASA artwork."
+    }
+  },
+  "episode": 3,
+  "sound": {
+    "bed": "pulse",
+    "bed_db": -22
+  },
+  "scenes": [
+    {
+      "kind": "reverse",
+      "label": "Why did both fail?",
+      "line": "Two switches can fail for exactly the same reason. Can you spot it?",
+      "audio": "audio/3-1.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "switch",
+      "label": "First, the right way",
+      "line": "In this model the case slows down. The weight moves right and closes the gap.",
+      "audio": "audio/3-2.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "reverse",
+      "label": "Same stop. Wrong end.",
+      "line": "Turn the case around. The weight still wants to go right. This time the contact is on the left.",
+      "audio": "audio/3-3.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "compare",
+      "label": "One shared mistake",
+      "line": "Copy the reversed design and you copy the problem. When you add a backup, ask what could still take both out.",
+      "audio": "audio/3-4.wav",
+      "source": "demo"
+    }
+  ]
+}

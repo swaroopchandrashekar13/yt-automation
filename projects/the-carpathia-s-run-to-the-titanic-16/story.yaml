@@ -1,0 +1,425 @@
+# Exported from Creator OS run run_e35e790abef54ba9 on 2026-12-21.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-carpathia-s-run-to-the-titanic-16
+channel: hard-light
+title: 'Carpathia''s Run to Titanic: What Rostron Ordered That Night'
+short_title: What did Rostron do first?
+summary: What Arthur Rostron ordered in the hours between the distress call and the first lifeboat
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'US Senate Inquiry, Day 1: Testimony of Arthur H. Rostron, Titanic Inquiry Project (US Senate transcript)'
+  url: https://www.titanicinquiry.org/USInq/AmInq01Rostron01.php
+  accessed: '2026-12-21'
+- id: s3
+  title: 'British Wreck Commissioner''s Inquiry: Testimony of Arthur H. Rostron, Titanic Inquiry Project (British
+    inquiry transcript)'
+  url: https://www.titanicinquiry.org/BOTInq/BOTInq28Rostron01.php
+  accessed: '2026-12-21'
+- id: s7
+  title: 'British Wreck Commissioner''s Report: Rescue by the Carpathia, British Wreck Commissioner''s Inquiry'
+  url: https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php
+  accessed: '2026-12-21'
+- id: s9
+  title: Loss of the Steamship "Titanic" (report of the British formal investigation), Project Gutenberg (British
+    government report)
+  url: https://www.gutenberg.org/files/39415/39415-h/39415-h.htm
+  accessed: '2026-12-21'
+- id: s10
+  title: 'US Senate Inquiry Report: The Collision, US Senate Committee on Commerce'
+  url: https://www.titanicinquiry.org/USInq/USReport/AmInqRep05.php
+  accessed: '2026-12-21'
+- id: s4
+  title: 'British Wreck Commissioner''s Inquiry: Testimony of Harold T. Cottam, Titanic Inquiry Project (British
+    inquiry transcript)'
+  url: https://www.titanicinquiry.org/BOTInq/BOTInq15Cottam01.php
+  accessed: '2026-12-21'
+- id: s5
+  title: 'US Senate Inquiry: Testimony of Harold T. Cottam, Titanic Inquiry Project (US Senate transcript)'
+  url: https://www.titanicinquiry.org/USInq/AmInq01Cottam02.php
+  accessed: '2026-12-21'
+- id: s12
+  title: 'Titanic Related Ships: Carpathia, Titanic Inquiry Project'
+  url: https://www.titanicinquiry.org/ships/carpathia.php
+  accessed: '2026-12-21'
+- id: s11
+  title: 'US Senate Inquiry Report: The Rescue, US Senate Committee on Commerce'
+  url: https://www.titanicinquiry.org/USInq/USReport/AmInqRep08.php
+  accessed: '2026-12-21'
+- id: s6
+  title: Home From the Sea (Arthur H. Rostron's memoir), Internet Archive
+  url: https://archive.org/stream/in.ernet.dli.2015.523306/2015.523306.Home-From_djvu.txt
+  accessed: '2026-12-21'
+- id: s2
+  title: 'US Senate Inquiry, Day 1: Testimony of Arthur H. Rostron (continued), Titanic Inquiry Project (US Senate
+    transcript)'
+  url: https://www.titanicinquiry.org/USInq/AmInq01Rostron02.php
+  accessed: '2026-12-21'
+- id: s13
+  title: 'British Wreck Commissioner''s Inquiry: Testimony of Joseph G. Boxhall, Titanic Inquiry Project (British
+    inquiry transcript)'
+  url: https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall02.php
+  accessed: '2026-12-21'
+- id: s8
+  title: 'British Wreck Commissioner''s Report: Numbers Saved, British Wreck Commissioner''s Inquiry'
+  url: https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php
+  accessed: '2026-12-21'
+scenes:
+- kind: stat
+  value: 17–17.5 knots
+  label: Carpathia's rough speed, up from about 14
+  narration: 2:45 a.m. An iceberg. Captain Arthur Rostron's ship is running faster than it ordinarily does. He alters
+    course and presses on.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s7
+- kind: compare
+  title: Titanic hits the iceberg, 14 April 1912
+  items:
+  - value: 11:40 p.m.
+    label: British inquiry, ship's time
+  - value: 11:46 p.m.
+    label: US Senate report
+  narration: Go back. It is 14 April 1912. Between 11:40 and 11:46 p.m., by its own ship's time, Titanic collides
+    with an iceberg.
+  fact: true
+  sources:
+  - s9
+  - s10
+- kind: text
+  text: The receiver is still on Harold Cottam's head
+  narration: On another liner, Carpathia, wireless operator Harold Cottam has his coat off. He expects to turn in
+    within 10 to 15 minutes. His receiver is still on his head.
+  fact: true
+  sources:
+  - s4
+- kind: text
+  text: Cottam's own call to Titanic brings a distress call
+  narration: Cottam calls Titanic on his own initiative. Messages are waiting for it from Cape Cod. The answer is
+    a distress call. Come at once.
+  fact: true
+  sources:
+  - s5
+  - s4
+- kind: compare
+  title: When the news arrives, New York time
+  items:
+  - value: 10:35 p.m.
+    label: Cottam first hears the distress call
+  - value: 10:45 p.m.
+    label: Rostron's reckoning of when he is told
+  narration: Cottam puts that first call at 10:35 p.m. New York time, while Rostron's reckoning of when he hears
+    the news is 10:45.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: chapter
+  label: '1'
+  title: The Small Liner and the Giant
+  narration: The Small Liner and the Giant.
+- kind: stat
+  value: 540 feet
+  label: approximate length of the Cunard liner Carpathia
+  narration: Carpathia is a Cunard liner. It is about 540 feet long and about 13,600 gross tons, with four masts
+    and a single funnel.
+  fact: true
+  sources:
+  - s12
+  - s7
+- kind: stat
+  value: 852.5 feet
+  label: Titanic's length, at 46,328 gross tons
+  narration: The ship calling for help is far bigger. Titanic is 852.5 feet long and 46,328 gross tons.
+  fact: true
+  sources:
+  - s9
+- kind: stat
+  value: 5 compartments
+  label: forward spaces flooded almost immediately
+  narration: But the ice has torn its steel plating below the waterline. The five forward compartments flood almost
+    immediately.
+  fact: true
+  sources:
+  - s10
+- kind: chapter
+  label: '2'
+  title: Turn First, Then Make Sure
+  narration: Turn First, Then Make Sure.
+- kind: date
+  value: 12:35 a.m.
+  label: Rostron is told and orders the ship turned
+  narration: 12:35 a.m., Carpathia's time. Rostron is told of the signal. He orders his ship turned around immediately.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: text
+  text: 'Rostron checks: is it really a distress signal from Titanic?'
+  narration: Then he checks with Cottam. Is he sure it is a distress signal from Titanic?
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: stat
+  value: 58 miles
+  label: to Titanic's reported position, course N 52° W
+  narration: Rostron works out the distance to Titanic's reported position. It is 58 miles. The course is north
+    52 degrees west.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: chapter
+  label: '3'
+  title: Every Ounce of Steam
+  narration: Every Ounce of Steam.
+- kind: list
+  title: Orders to the chief engineer
+  items:
+  - Turn out another watch of stokers
+  - Make all possible speed
+  narration: Fifty-eight miles is a long way. Rostron tells the chief engineer to turn out another watch of stokers
+    and make all possible speed.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s11
+- kind: compare
+  title: Carpathia's speed
+  items:
+  - value: 14 knots
+    label: about what it ordinarily made
+  - value: 17–17.5 knots
+    label: about what it worked up to that night
+  narration: Carpathia ordinarily makes about 14 knots. That night, Rostron testified, it works up to about 17 or
+    17.5.
+  fact: true
+  sources:
+  - s3
+  - s7
+- kind: chapter
+  label: '4'
+  title: Turning a Liner Into a Rescue Ship
+  narration: Turning a Liner Into a Rescue Ship.
+- kind: list
+  title: Doctors take their posts
+  items:
+  - 'English doctor: first-class dining room'
+  - 'Italian doctor: second class'
+  narration: The ship is still on its way. Rostron sends the English doctor to the first-class dining room. The
+    Italian doctor goes to second class.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: text
+  text: Third class gets the Hungarian doctor, with restoratives
+  narration: The Hungarian doctor goes to third class. Each is to have stimulants and restoratives.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: list
+  title: Preparing to take people aboard
+  items:
+  - Boats ready to swing out
+  - Gangway doors opened
+  narration: The boats are to be made ready to swing out. The gangway doors are to be opened.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: Canvas ash bags are set out to lift children
+  narration: At the gangways, he wants a chair sling and pilot ladders. He wants canvas ash bags set out, to lift
+    children.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: Ready for survivors and crew
+  items:
+  - Coffee for the crew
+  - Hot drinks and soup for survivors
+  - Blankets at the ready
+  - Officers' cabins given up
+  narration: He orders coffee for his crew, and hot drinks and soup for survivors. Blankets must be ready. Officers'
+    cabins, including his own, are to be given up.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: text
+  text: Carpathia's own steerage passengers are kept off the deck
+  narration: He orders quiet and discipline. His own steerage passengers are to be controlled and kept off the deck.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: compare
+  title: When Titanic's engine room news came
+  items:
+  - value: About 1 a.m.
+    label: Rostron's US testimony
+  - value: About 1:45 a.m.
+    label: time put to him at the British inquiry
+  narration: Sometime between about 1:00 and 1:45 a.m., word comes from Titanic. Its engine room is filling.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: chapter
+  label: '5'
+  title: Rockets in the Ice
+  narration: Rockets in the Ice.
+- kind: date
+  value: 2:40 a.m.
+  label: Rostron sees a green flare
+  narration: 2:40 a.m. Rostron sees a green flare.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s7
+- kind: date
+  value: 2:45 a.m.
+  label: first iceberg seen; course changes follow
+  narration: 2:45. The first iceberg comes into view. From here, he keeps altering course to get between the bergs.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s7
+- kind: compare
+  title: Doubled lookouts
+  items:
+  - value: 1 man
+    label: in the crow's nest
+  - value: 2 men
+    label: in the eyes of the ship, right up front
+  narration: He has doubled his lookouts. One man is in the crow's nest. Two are in the eyes of the ship, right
+    up at the front.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: text
+  text: Rostron agreed that going through the ice was a real risk
+  narration: Going through the ice carries a considerable risk. Rostron later agrees that it did.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: list
+  title: Signals that help is coming
+  items:
+  - Rockets
+  - Company signals
+  narration: Also from 2:45, he has rockets and company signals fired. They are meant to show that help is coming.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: chapter
+  label: '6'
+  title: The First Boat and the Verdict
+  narration: The First Boat and the Verdict.
+- kind: text
+  text: Boxhall's green lights lead Carpathia to the boat
+  narration: In one of Titanic's boats, Fourth Officer Joseph Boxhall has been showing green lights. Carpathia sees
+    them and steams down to the boat.
+  fact: true
+  sources:
+  - s13
+  - s7
+- kind: date
+  value: 4:00–4:05 a.m.
+  label: Carpathia comes to a stop, at about this time
+  narration: Between about 4:00 and 4:05 a.m., Carpathia stops.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s7
+  - s11
+- kind: date
+  value: 4:10 a.m.
+  label: the first lifeboat is alongside
+  narration: 4:10. The first lifeboat is alongside.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s7
+  - s11
+- kind: stat
+  value: 711–712
+  label: saved, of 2,201 aboard Titanic (British inquiry)
+  narration: Rostron's decision was to turn at once and go. Of 2,201 people on board Titanic, 711 to 712 were saved.
+    The British inquiry concluded that he did the very best that could be done.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s8
+  - s7
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: stat
+  value: 58 miles
+  label: from Carpathia to Titanic's reported position
+  narration: A distress call. A captain with 58 miles to cover.
+  fact: true
+  sources:
+  - s1
+  - s3
+  short_only: true
+- kind: text
+  text: Turn around first, then confirm the call is from Titanic
+  narration: Arthur Rostron orders Carpathia turned around immediately, then checks that the call really is from
+    Titanic.
+  fact: true
+  sources:
+  - s1
+  - s3
+  short_only: true
+- kind: list
+  title: Rostron's orders for speed
+  items:
+  - Another watch of stokers
+  - All possible speed
+  narration: He calls out another watch of stokers and asks for all possible speed.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s11
+  short_only: true
+- kind: compare
+  title: Carpathia's speed
+  items:
+  - value: 14 knots
+    label: about its ordinary speed
+  - value: 17–17.5 knots
+    label: about what it reached that night
+  narration: A ship that ordinarily makes about 14 knots works up to about 17 or 17.5.
+  fact: true
+  sources:
+  - s3
+  - s7
+  - s1
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

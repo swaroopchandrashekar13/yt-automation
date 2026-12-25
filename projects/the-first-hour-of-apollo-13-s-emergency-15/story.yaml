@@ -1,0 +1,318 @@
+# Exported from Creator OS run run_e30d2c7ef2b14883 on 2026-12-20.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-first-hour-of-apollo-13-s-emergency-15
+channel: hard-light
+title: 'Apollo 13: The First Hour of the Emergency'
+short_title: What happened in the second Apollo 13 went silent?
+summary: From the bang to the choice to shut down the command module
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Detailed Chronology of Events Surrounding the Apollo 13 Accident, NASA / NSSDC
+  url: https://nssdc.gsfc.nasa.gov/planetary/lunar/ap13chrono.html
+  accessed: '2026-12-20'
+- id: s2
+  title: Report of the Apollo 13 Review Board (Cortright Report), full text, NASA / NSSDC
+  url: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_13_review_board.txt
+  accessed: '2026-12-20'
+- id: s5
+  title: Apollo Expeditions to the Moon, Chapter 13 (Lovell's account of the accident), NASA SP-350
+  url: https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-1.html
+  accessed: '2026-12-20'
+- id: s3
+  title: '50 Years Ago: Apollo 13 Review Board Report, NASA History'
+  url: https://www.nasa.gov/history/50-years-ago-apollo-13-review-board-report
+  accessed: '2026-12-20'
+- id: s6
+  title: Detailed Chronology of Events Surrounding the Apollo 13 Accident, NASA History
+  url: https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/
+  accessed: '2026-12-20'
+- id: s4
+  title: Houston, We've Had a Problem (Apollo 13 timeline), NASA History
+  url: https://www.nasa.gov/history/houston-weve-had-a-problem/
+  accessed: '2026-12-20'
+scenes:
+- kind: stat
+  value: 1.17 g
+  label: shock felt in the command module at 55:54:53
+  narration: 55:54:53. A shock runs through the command module. The accelerometers read 1.17 g on one axis and 0.65
+    g on each of the other two. A fraction of a second later, a master alarm sounds. DC main bus B is undervoltage.
+    Telemetry drops out for about 1.8 seconds.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '1'
+  title: Back to 55:46
+  narration: Back to 55:46.
+- kind: stat
+  value: 49 minutes
+  label: Lovell's TV broadcast, signed off at 55:46
+  narration: Go back to 55:46. Jim Lovell signs off a 49-minute TV broadcast. By his account, the crew is about
+    to close out the lunar module inspection. The mood is mellow.
+  fact: true
+  sources:
+  - s5
+- kind: stat
+  value: 55 h 55 min
+  label: into the mission when the accident came
+  narration: The ship is about 55 hours 55 minutes into the mission. It is between 200,000 and 205,000 miles from
+    Earth.
+  fact: true
+  sources:
+  - s3
+  - s5
+- kind: chapter
+  label: '2'
+  title: '55:52:31'
+  narration: '55:52:31.'
+- kind: milestones
+  title: Before the accident
+  items:
+  - value: '55:52:31'
+    label: Low tank 1 hydrogen pressure warning
+  - value: '55:52:58'
+    label: Lousma asks crew to stir the tanks
+  - value: '55:53:12'
+    label: 'Swigert: "Okay. Stand by."'
+  narration: 'At 55:52:31, a master caution and warning sounds. Hydrogen pressure in tank 1 is low. At 55:52:58,
+    CapCom Jack Lousma asks the crew to stir the cryogenic tanks. At 55:53:12, Jack Swigert answers: "Okay. Stand
+    by."'
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: date
+  value: '55:53:22.757'
+  label: Board's time for the likely electrical short
+  narration: At 55:53:20, the oxygen tank 2 fans come on. The Review Board later concluded that an electrical short
+    probably happened within about 2.7 seconds of that. It put the moment at 55:53:22.757.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '3'
+  title: The last seconds
+  narration: The last seconds.
+- kind: compare
+  title: Oxygen tank 2 pressure
+  items:
+  - value: 1008.3 psia
+    label: peak at 55:54:45
+  - value: 995.7 psia
+    label: last reading at 55:54:52.763
+  narration: At 55:54:45, oxygen tank 2 pressure peaks at 1008.3 psia. The last reading before telemetry is lost
+    comes at 55:54:52.763. It is 995.7.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: The tank loses integrity
+  items:
+  - Oxygen tank 2 loses integrity
+  - Bay 4 panel separates
+  - Panel strikes the high-gain antenna
+  narration: Then the tank loses integrity. The bay 4 panel of the service module separates. The Board said the
+    panel struck the high-gain antenna.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: stat
+  value: 130 minutes
+  label: steady fall in oxygen tank 1 pressure
+  narration: At 55:54:53.323, oxygen tank 1 drops about 4 psi. By 55:54:56 it reads 781.9 psia and begins a steady
+    fall. That fall runs about 130 minutes, until the tank can no longer support fuel cell 2.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '4'
+  title: '55:55:20'
+  narration: '55:55:20.'
+- kind: quote
+  text: Okay, Houston, we've had a problem here.
+  attribution: Jack Swigert, 55:55:20
+  narration: 'At 55:55:20, Swigert says: "Okay, Houston, we''ve had a problem here." At 55:55:28, Lousma asks him
+    to repeat it. At 55:55:35, Lovell reports a main B bus undervolt.'
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: text
+  text: Haise describes a large bang with the warning
+  narration: At 55:56:10, Fred Haise reports the voltage looks good again. He describes a large bang that came with
+    the caution and warning. He recalls an earlier amp spike on main B. At 55:56:54, he says the crew is starting
+    to button up the tunnel again.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: text
+  text: 'Two of three fuel cells seem lost: no landing'
+  narration: By Lovell's account, the first reaction is disappointment. Two of the three fuel cells seem lost. Mission
+    rules bar a lunar landing on one fuel cell. He also wonders whether the gauges are faulty, one showing an oxygen
+    tank empty and the other falling.
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: '5'
+  title: '55:57:39'
+  narration: '55:57:39.'
+- kind: milestones
+  title: Power failing
+  items:
+  - value: '55:57:39'
+    label: Main bus B falls below 26.25 V
+  - value: '55:57:44'
+    label: AC bus 2 fails
+  - value: '55:57:45'
+    label: Fuel cell 3 fails
+  narration: At 55:57:39, main bus B falls below 26.25 volts and keeps dropping. At 55:57:44, Lovell reports service
+    module RCS helium and propellant indications as barber-poled. AC bus 2 fails. At 55:57:45, fuel cell 3 fails.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: At 55:58:25, Haise reports bus A at about 25.5 volts.
+  narration: At 55:58:25, Haise reports bus A at about 25.5 volts. Bus B is at zero.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: What the service module supplied
+  items:
+  - Electricity
+  - Light
+  - Water
+  narration: The service module carries two oxygen tanks and three fuel cells. They make the spacecraft's electricity,
+    light and water. With them failing, the crew has no power to gimbal the engine. They cannot begin an immediate
+    return.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s5
+- kind: chapter
+  label: '6'
+  title: What the Board found
+  narration: What the Board found.
+- kind: text
+  text: Arcing in a tank 2 fan motor damaged Teflon
+  narration: Months later, the Review Board named the most probable initiator. It was an electrical short with arcing
+    in an oxygen tank 2 fan motor or its leads. The arcing damaged Teflon insulation. The earlier damage came from
+    heater operation and pressure cycling during ground detanking at KSC.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: compare
+  title: Tank 2 heater ground test
+  items:
+  - value: 28 V
+    label: thermostat switch rating
+  - value: 65 V
+    label: ground power actually used
+  narration: In ground testing, the tank 2 heater thermostat switches were rated for 28 volts. They were run on
+    65 volts of ground power. The Board said tank temperatures may have reached about 1,000 degrees Fahrenheit.
+    The temperature gauge read only up to 85.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: date
+  value: 15 June 1970
+  label: Review Board report is released
+  narration: Board chairman Edgar Cortright called it "an unusual combination of mistakes coupled with a somewhat
+    deficient and unforgiving design." Not a chance malfunction. The report came out June 15, 1970.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: chapter
+  label: '7'
+  title: '58:40'
+  narration: '58:40.'
+- kind: quote
+  text: Jack, I got LM power on.
+  attribution: Fred Haise, Black Team takes over
+  narration: 'Back to the clock. Gene Lunney''s Black Team takes over in Houston. It begins activating the lunar
+    module, so its systems will work before the command module shuts down. Haise reports: "Jack, I got LM power
+    on."'
+  fact: true
+  sources:
+  - s4
+- kind: date
+  value: '58:40'
+  label: lunar module activated, CSM systems turned off
+  narration: At 58:40, the lunar module is activated. Guidance is transferred from the command and service module
+    to the LM. The CSM systems are turned off.
+  fact: true
+  sources:
+  - s2
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: date
+  value: '55:54:53'
+  label: Apollo 13 feels a sudden shock
+  narration: At 55:54:53, Apollo 13 felt a shock.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: compare
+  title: Command module acceleration
+  items:
+  - value: 1.17 g
+    label: on one axis
+  - value: 0.65 g
+    label: on each of the other two
+  narration: The command module felt 1.17 g on one axis and 0.65 g on the other two.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: text
+  text: 'Master alarm: main bus B undervoltage'
+  narration: A master alarm sounded for main bus B undervoltage.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: stat
+  value: 1.8 seconds
+  label: telemetry lost
+  narration: Telemetry was lost for about 1.8 seconds.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: text
+  text: A separated panel struck the high-gain antenna
+  narration: The Board said a service module panel separated and struck the high-gain antenna.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

@@ -1,0 +1,35 @@
+# Runs the backend tests on every pull request and on pushes to main.
+# It reads the code only: no secrets, no YouTube or Claude sign-in, nothing uploaded or spent.
+name: Creator OS tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: creator-os/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: creator-os/backend/requirements.txt
+      - name: FFmpeg and eSpeak NG (the narration fallback the end-to-end tests use)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+      - name: Python packages
+        run: pip install -r requirements.txt
+      - name: Filmkit renderer
+        run: python creator_os/filmkit/tests/test_studio.py
+      - name: Tests
+        run: python -m pytest -q

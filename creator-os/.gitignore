@@ -1,0 +1,14 @@
+.env
+backend/.env
+secrets/
+data/
+models/
+dashboard/node_modules/
+dashboard/dist/
+__pycache__/
+*.pyc
+.venv/
+
+# sample videos are shared separately, never committed
+samples/
+*.egg-info/

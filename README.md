@@ -1,9 +1,13 @@
 # yt-automation
 
-An approval-gated studio for three documentary storytelling channels:
+This repository runs Studio and Creator OS together. Start both on Windows with `start.cmd`.
+See [Production architecture and rollout](PRODUCTION-PLAN.md) for the migration, tests and Quick Explainer workflow.
+The independent TraceForge Portal stays in its own repository.
+
+Creator OS in `creator-os/` owns Fatal Flaws. Studio handles three documentary channels,
 The Unseen Years, Fortune and Folly and Hard Light.
 
-- `WINDOWS.md`: setting up this repo and ai-creator-os as one VS Code workspace on Windows, and connecting your channels.
+- `WINDOWS.md`: setting up both services as one VS Code workspace on Windows, and connecting your channels.
 - `PRODUCTION.md`: continuous production: the queue, what each channel's profile sets, uploads and what happens when something fails.
 - `STUDIO.md`: how to use the video pipeline, its dashboard and the Private upload stage.
 - `studio/`: the pipeline (checks, scenes, narration, captions, assembly, dashboard).
@@ -12,5 +16,5 @@ The Unseen Years, Fortune and Folly and Hard Light.
 - `brand/`: logos, profile pictures, banners and the free fonts they use.
 - `research/phase-16-validation-report.md`: market research, positioning, risks and plans (16 Dec 2026).
 
-Nothing is published automatically. Uploads to YouTube are always Private,
+Studio uploads for those three channels are always Private,
 and you publish each video yourself in YouTube Studio.

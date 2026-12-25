@@ -1,27 +1,13 @@
 # Windows setup: one workspace for the studio and Creator OS
 
-This sets up both repos on one Windows laptop: one VS Code window, one Python
+This sets up both services on one Windows laptop: one VS Code window, one Python
 environment, the free Kokoro voice, a one-command dashboard, and the YouTube
 upload stage. Everything here is free.
 
-## 1. Put the two repos side by side
+## 1. Open the production checkout
 
-The workspace expects both folders in the same parent folder, for example:
-
-```
-C:\Users\you\code\yt-automation      (this repo)
-C:\Users\you\code\ai-creator-os      (already cloned)
-```
-
-```
-cd C:\Users\you\code
-git clone https://github.com/swaroopchandrashekar13/yt-automation.git
-cd yt-automation
-git checkout feature/workspace-and-uploads
-```
-
-If ai-creator-os lives somewhere else, pass `-CreatorOsPath` in step 2 and change
-the second folder's path in `creator-studio.code-workspace`.
+Open creator-studio.code-workspace from yt-automation. Creator OS lives in creator-os/.
+The optional Portal is a separate checkout at ../agent-platform.
 
 ## 2. Run the setup script
 
@@ -36,13 +22,13 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 The script:
 
 - finds Python 3.11 or newer (3.13 preferred; Creator OS is tested on it),
-- makes one `.venv` in yt-automation and installs both repos' packages into it,
-  with Creator OS installed in editable mode, so changes in either repo apply at once,
+- makes one `.venv` in yt-automation and installs both services' packages into it,
+  with Creator OS installed in editable mode, so changes in either service apply at once,
 - checks FFmpeg (required) and eSpeak NG (optional draft voice),
 - downloads the Kokoro voice model (about 350 MB, checked against its SHA-256),
-- writes `ai-creator-os\backend\.env` if there isn't one yet: a new owner token
+- writes `creator-os\backend\.env` if there isn't one yet: a new owner token
   and encryption key, uploads defaulting to private, and the studio's Kokoro model,
-  so both repos share one copy,
+  so both services share one copy,
 - ends with `python -m studio doctor`, which lists anything still missing.
 
 It installs nothing outside these two folders unless you add `-InstallTools`, which
@@ -81,7 +67,7 @@ your phone. [PRODUCTION.md](PRODUCTION.md) explains the production queue.
 
 `scripts\start.ps1` still starts the studio alone; its `-WithCreatorOs` starts Creator OS on
 http://127.0.0.1:8000 in a second window. Creator OS has its own web pages, which need a one-time build with
-Node.js (free): `cd ..\ai-creator-os\dashboard; npm ci; npm run build`.
+Node.js (free): `cd creator-os\dashboard; npm ci; npm run build`.
 
 ## 5. Connect your channels (needed only to upload)
 

@@ -1,0 +1,411 @@
+# Exported from Creator OS run run_4e9699be914d4d95 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: soichiro-honda-before-the-motorcycle-22
+channel: the-unseen-years
+title: 'Soichiro Honda before the motorcycle: rings, school and ruin'
+short_title: How many of Honda's first piston rings passed?
+summary: The piston rings Toyota turned down, going back to school, and a factory lost to war and an earthquake
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'Honda Global Heritage: Joy of Manufacturing (1936), Honda Motor Co., Ltd.'
+  url: https://global.honda/en/heritage/episodes/1936joyofmanufacturing.html
+  accessed: '2026-12-18'
+- id: s2
+  title: Soichiro Honda, ASME
+  url: https://www.asme.org/topics-resources/content/soichiro-honda
+  accessed: '2026-12-18'
+- id: s3
+  title: Soichiro Honda, Wikipedia
+  url: https://en.wikipedia.org/wiki/Soichiro_Honda
+  accessed: '2026-12-18'
+- id: s6
+  title: Honda Soichiro Craftsmanship Center, Hamamatsu tourism site (inhamamatsu.com)
+  url: https://www.inhamamatsu.com/art/soichiro-honda-craftsmanship-center.php
+  accessed: '2026-12-18'
+- id: s4
+  title: 'Honda Global Heritage: Do You Remember? (1948), Honda Motor Co., Ltd.'
+  url: https://global.honda/en/heritage/episodes/1948doyouremember.html
+  accessed: '2026-12-18'
+- id: s5
+  title: 'Honda Global Heritage: Encounter with a Cast-off Military Surplus Engine (1946), Honda Motor Co., Ltd.'
+  url: https://global.honda/en/heritage/episodes/1946encounter.html
+  accessed: '2026-12-18'
+scenes:
+- kind: date
+  value: 7 June 1936
+  label: Honda crashes the Hamamatsu at Tamagawa
+  narration: On 7 June 1936, Soichiro Honda was 29 years old. He crashed the racing car Hamamatsu at the Tamagawa
+    Speedway, and his brother Benjiro was badly injured. Today his name is on motorcycles. This story is about the
+    years before that.
+  fact: true
+  sources:
+  - s1
+- kind: compare
+  title: Quality control test
+  items:
+  - value: '3'
+    label: rings met the standard
+  - value: '50'
+    label: rings submitted to Toyota
+  narration: Around that time he was also making piston rings, through a company called Tokai Seiki. Toyota had
+    a contract with Tokai Seiki. Honda submitted fifty piston rings for quality control. Only three met the required
+    standard.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: stat
+  value: 47 of 50
+  label: piston rings fell short of the standard
+  narration: His first piston ring order, made for Toyota, was rejected. Forty-seven rings out of fifty had fallen
+    short. To see what he did about it, we have to go back to the beginning.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Part 1
+  title: A blacksmith's son in Tokyo
+  narration: A blacksmith's son in Tokyo.
+- kind: date
+  value: 17 Nov 1906
+  label: Soichiro Honda is born in Komyo Village
+  narration: Soichiro Honda was born on 17 November 1906 in Komyo Village, in Shizuoka Prefecture, near Hamamatsu.
+    His father was a blacksmith. His father also ran a bicycle repair shop.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: stat
+  value: Age 15
+  label: leaves home to apprentice at Art Shokai, 1922
+  narration: In 1922, at the age of fifteen, Honda finished elementary school and left home. He went to Tokyo to
+    apprentice at Art Shokai, an automobile repair shop.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Formal schooling ended at elementary level
+  narration: His formal schooling ended at the elementary level. By one account, it was a higher elementary school.
+    From there he worked as a mechanic for about six years before opening a shop of his own.
+  fact: true
+  sources:
+  - s2
+  - s6
+- kind: milestones
+  title: Art Shokai, Hamamatsu branch
+  items:
+  - value: April 1928
+    label: Honda opens the branch at 21
+  - value: 1 person
+    label: how the branch began
+  - value: 30+ staff
+    label: how large it later grew
+  narration: In April 1928, at twenty-one, Honda finished his apprenticeship. He opened a Hamamatsu branch of Art
+    Shokai. It began with one person. In time it grew to more than thirty staff.
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: Part 2
+  title: Hamamatsu and the shareholders
+  narration: Hamamatsu and the shareholders.
+- kind: text
+  text: Investors opposed his piston ring plan
+  narration: In 1936, Honda had a plan to make piston rings. The investors opposed it.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: list
+  title: Tokai Seiki Heavy Industry
+  items:
+  - Founded 1936 (some say 1937)
+  - Honda as founder
+  - Shichiro Kato as president
+  narration: Honda went ahead anyway. He set up Tokai Seiki Heavy Industry, with Shichiro Kato as its president.
+    Some sources give 1937 as the founding year.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: compare
+  title: Two working lives
+  items:
+  - value: By day
+    label: works at Art Shokai
+  - value: At night
+    label: develops piston rings
+  narration: For a time he lived two working lives. By day he worked at Art Shokai. At night he developed piston
+    rings.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: chapter
+  label: Part 3
+  title: Going back to school
+  narration: Going back to school.
+- kind: list
+  title: Hamamatsu Industrial Institute
+  items:
+  - Part-time student, around 1936
+  - Now part of Shizuoka University
+  - 'Subject: metallurgy'
+  narration: Around 1936, Honda enrolled as a part-time student at the Hamamatsu Industrial Institute. It is now
+    part of the Faculty of Engineering at Shizuoka University. He went there to study metallurgy.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: compare
+  title: Honda's schooling
+  items:
+  - value: Elementary
+    label: where formal education ended
+  - value: Part-time
+    label: student again, around 1936
+  narration: His formal education had ended at elementary level. Now, with a shop and a company behind him, he was
+    a student again.
+  fact: true
+  sources:
+  - s2
+  - s6
+  - s1
+- kind: text
+  text: Early trials failed, so he toured Japan to learn
+  narration: The early trials of his rings had failed. So Honda visited universities and steel companies across
+    Japan. He wanted to learn how piston rings were made.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: He refined his process and became a Toyota supplier
+  narration: It worked in the end. Honda refined his process, and he later became a Toyota supplier.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Part 4
+  title: '1942: Toyota, bombs and an earthquake'
+  narration: '1942: Toyota, bombs and an earthquake.'
+- kind: stat
+  value: 40%
+  label: of Tokai Seiki's equity taken by Toyota in 1942
+  narration: In 1942, Toyota took over 40 percent of Tokai Seiki's equity. Honda was demoted from president to senior
+    managing director.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: stat
+  value: 2,000+
+  label: people employed at Tokai Seiki at its peak
+  narration: The war shaped the company's work. Tokai Seiki was placed under the Ministry of Munitions. It supplied
+    parts to Toyota and to Nakajima Aircraft. At its peak it employed more than 2,000 people.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Making one wooden propeller
+  items:
+  - value: 1 week
+    label: carved by hand
+  - value: 30 minutes
+    label: for two, with his machine
+  narration: Honda also developed an automatic milling machine for wooden propellers. Carving one propeller by hand
+    had taken a week. With the machine, two could be made every thirty minutes.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Then the buildings were lost.
+  narration: Then the buildings were lost. Air raids on Hamamatsu destroyed the Yamashita plant of Tokai Seiki,
+    in 1944 by one account. On 13 January 1945, an earthquake in the Mikawa district collapsed the Iwata plant.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: chapter
+  label: Part 5
+  title: Selling out and the human holiday
+  narration: Selling out and the human holiday.
+- kind: text
+  text: After the war, demand for piston rings shrank
+  narration: After the war, demand for Tokai Seiki's piston rings shrank drastically.
+  fact: true
+  sources:
+  - s4
+  - s6
+- kind: quote
+  text: human holiday
+  attribution: Honda to his family, after selling his Tokai Seiki stock
+  narration: Honda sold all of his Tokai Seiki stock to Toyota. He was now unemployed. He told his family he was
+    taking a 'human holiday.'
+  fact: true
+  sources:
+  - s4
+  - s6
+- kind: stat
+  value: ¥450,000
+  label: one account's price for the company's remains
+  narration: One account says he sold the salvageable remains of the company to Toyota for 450,000 yen. Honda's
+    own company history gives no figure.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: quote
+  text: Please just take care of me for the time being.
+  attribution: Honda to his wife Sachi, as she recalled
+  narration: His wife Sachi later recalled that he asked her, 'Please just take care of me for the time being.'
+    Neighbors said he didn't pull a single weed in the garden.
+  fact: true
+  sources:
+  - s4
+- kind: milestones
+  title: Honda's changing roles
+  items:
+  - value: '1936'
+    label: part-time student
+  - value: '1942'
+    label: demoted to senior managing director
+  - value: After war
+    label: unemployed
+  narration: He had been a company president, a part-time student and a Toyota supplier. Now he was a man at home,
+    with no job.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s6
+  - s4
+- kind: chapter
+  label: Part 6
+  title: A barrack on the burned-out plot
+  narration: A barrack on the burned-out plot.
+- kind: date
+  value: 1 Sep 1946
+  label: Honda Technical Research Institute founded
+  narration: The Honda Technical Research Institute was founded on 1 September 1946, at No. 30 Yamashita-cho, Hamamatsu.
+    Other Honda pages and encyclopedias give October 1946.
+  fact: true
+  sources:
+  - s5
+  - s3
+- kind: text
+  text: A small barrack on a burned-out plot
+  narration: It was a small, barrack-like building on a burned-out plot.
+  fact: true
+  sources:
+  - s5
+- kind: stat
+  value: About 500
+  label: surplus army generator engines bought by Honda
+  narration: Honda had bought about 500 surplus Imperial Army No. 6 radio generator engines, made by Mikuni Shoko.
+    He planned to modify them into 50 cc two-stroke auxiliary engines for bicycles.
+  fact: true
+  sources:
+  - s5
+  - s2
+- kind: compare
+  title: Inside the Institute
+  items:
+  - value: 1 lathe
+    label: old, belt-driven, inside
+  - value: About 10
+    label: machine tools sitting outside
+  narration: Inside stood an old belt-driven lathe. About ten machine tools sat outside. Honda and twelve or thirteen
+    employees worked there.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: A rejected batch can be refined; a lost plant isn't the end
+  narration: By then he had already learned that a rejected batch could be refined, and that a lost factory did
+    not have to end the work.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s6
+  - s5
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: compare
+  title: Rings sent to Toyota
+  items:
+  - value: '3'
+    label: passed
+  - value: '50'
+    label: submitted
+  narration: Fifty rings went to Toyota. Only three passed.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: text
+  text: Toyota had a contract with Tokai Seiki
+  narration: Toyota had a contract with Honda's company, Tokai Seiki.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: stat
+  value: 50 rings
+  label: submitted for quality control
+  narration: Honda submitted fifty piston rings for quality control.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: stat
+  value: 3 of 50
+  label: rings met the required standard
+  narration: Only three met the required standard.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: milestones
+  title: Honda and Toyota
+  items:
+  - value: First order
+    label: rejected
+  - value: Refined
+    label: he improved his process
+  - value: Later
+    label: became a Toyota supplier
+  narration: His first order for Toyota was rejected. He refined his process and later became a Toyota supplier.
+  fact: true
+  sources:
+  - s2
+  - s1
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

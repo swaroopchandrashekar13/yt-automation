@@ -1,0 +1,47 @@
+{
+  "title": "What closes the circuit?",
+  "series": "Hidden Mechanics",
+  "format": "short",
+  "sources": {
+    "demo": {
+      "label": "Newton I • NASA Glenn",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "credit": "Original teaching diagram. Simplified sliding mass, no friction or spin. No NASA artwork."
+    }
+  },
+  "episode": 2,
+  "sound": {
+    "bed": "pulse",
+    "bed_db": -22
+  },
+  "scenes": [
+    {
+      "kind": "switch",
+      "label": "What closes the circuit?",
+      "line": "Imagine a button that nobody has to press. How does it know when to switch on?",
+      "audio": "audio/2-1.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "switch",
+      "label": "The weight keeps moving",
+      "line": "As the case slows down, a weight inside keeps moving. It squeezes a spring and touches the contact.",
+      "audio": "audio/2-2.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "switch",
+      "label": "Touch completes the path",
+      "line": "That touch completes an electrical path. When the spring pushes back, the contact opens again.",
+      "audio": "audio/2-3.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "reverse",
+      "label": "What if we turn it around?",
+      "line": "But what if the switch is fitted backwards? Watch which way the weight tries to go.",
+      "audio": "audio/2-4.wav",
+      "source": "demo"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+# Exported from Creator OS run run_4b2dbd6c11d74dfe on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: walt-disney-before-mickey-mouse-23
+channel: the-unseen-years
+title: 'Walt Disney before Mickey: Laugh-O-Gram and the Rabbit He Lost'
+short_title: How much money did Walt Disney leave Kansas City with?
+summary: Laugh-O-Gram's bankruptcy in Kansas City and the rabbit he did not own
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s3
+  title: Oswald the Lucky Rabbit, 1927–1928, San Francisco Silent Film Festival
+  url: https://silentfilm.org/oswald-the-lucky-rabbit-1927-1928/
+  accessed: '2026-12-18'
+- id: s8
+  title: The Hungarian Immigrant Who Funded Walt Disney, Newsweek
+  url: https://www.newsweek.com/disney-origins-walt-margaret-winkler-hungarian-immigrant-1478670
+  accessed: '2026-12-18'
+- id: s9
+  title: Chronology of the Walt Disney Company, Kurt Polsson
+  url: http://kpolsson.com/disnehis/index.htm
+  accessed: '2026-12-18'
+- id: s4
+  title: Happy 85th Anniversary, Oswald the Lucky Rabbit!, The Walt Disney Company
+  url: https://thewaltdisneycompany.com/news/happy-85th-anniversary-oswald-the-lucky-rabbit/
+  accessed: '2026-12-18'
+- id: s5
+  title: Take One, Kansas City Public Library (Missouri Valley Special Collections)
+  url: https://kchistory.org/week-kansas-city-history/take-one
+  accessed: '2026-12-18'
+- id: s1
+  title: Disney's First Studio (Pendergast Era timeline), Kansas City Public Library
+  url: https://pendergastkc.org/timeline/disneys-first-studio
+  accessed: '2026-12-18'
+- id: s2
+  title: 'Walt Disney''s first studio: Laugh-O-Gram Films, FindingWalt.com'
+  url: https://www.findingwalt.com/walt-disneys-first-studio-laugh-o-gram-films/
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: $40
+  label: cash Disney carried to Los Angeles in 1923
+  narration: In 1923, Walt Disney left Kansas City for Los Angeles with about forty dollars in cash and an unfinished
+    reel of Alice's Wonderland.
+  fact: true
+  sources:
+  - s3
+  - s8
+  - s9
+- kind: compare
+  title: Where the accounts agree
+  items:
+  - value: About $40
+    label: cash in hand
+  - value: 1 reel
+    label: Alice's Wonderland, unfinished
+  narration: Accounts differ on whether he left in the summer or in August. They agree on the small amount of cash
+    and the film that was not yet finished.
+  fact: true
+  sources:
+  - s3
+  - s8
+  - s9
+- kind: text
+  text: Mickey Mouse was still years away
+  narration: He would later be credited by his own company with coming up with Mickey Mouse. But that is still years
+    away, and a lot had to go wrong first.
+  fact: true
+  sources:
+  - s4
+- kind: text
+  text: So how does a studio that opened with money from local investors end…
+  narration: So how does a studio that opened with money from local investors end with a man leaving town on forty
+    dollars? The answer starts with some very short cartoons.
+  fact: true
+  sources:
+  - s5
+  - s1
+  - s3
+  - s2
+- kind: chapter
+  label: Part 1
+  title: Newman Laugh-O-Grams
+  narration: Newman Laugh-O-Grams.
+- kind: stat
+  value: 12 cartoons
+  label: very short silent films for Milton Feld
+  narration: The work in Kansas City began with a contract from a man named Milton Feld. He hired Disney to animate
+    twelve very short silent cartoons.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: Shown before features at the Newman Theater
+  narration: They were called Newman Laugh-O-Grams. Each one ran with the feature films at Kansas City's Newman
+    Theater, so audiences saw them before the main picture.
+  fact: true
+  sources:
+  - s5
+- kind: list
+  title: A modest job
+  items:
+  - Very brief cartoons
+  - No sound
+  - One theater in one city
+  narration: It was a modest job. The cartoons were brief, they had no sound, and they were made for a single theater
+    in one city.
+  fact: true
+  sources:
+  - s5
+- kind: chapter
+  label: Part 2
+  title: '1922: A Studio on 31st Street'
+  narration: '1922: A Studio on 31st Street.'
+- kind: date
+  value: 23 May 1922
+  label: Laugh-O-gram Films, Inc. is established
+  narration: In 1922, Disney started a company of his own. Laugh-O-gram Films, Incorporated, was legally established
+    on May 23, though some accounts say May 22.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: $15,000
+  label: raised from Kansas City investors
+  narration: It was paid for with about fifteen thousand dollars raised from Kansas City investors. That money was
+    the whole foundation of the business.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: 5 rooms
+  label: second floor, 1127 East 31st Street
+  narration: The studio opened at 1127 East 31st Street, in the newly completed McConahay Building. It occupied
+    five rooms on the second floor.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s5
+- kind: list
+  title: On paper, a beginning
+  items:
+  - A new building
+  - A new company
+  - Local backers
+  narration: A new building, a new company and local backers. On paper, it looked like a beginning.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s5
+- kind: chapter
+  label: Part 3
+  title: '1923: Pictorial Clubs and Bankruptcy'
+  narration: '1923: Pictorial Clubs and Bankruptcy.'
+- kind: stat
+  value: $11,000
+  label: Pictorial Clubs contract for six cartoons
+  narration: Then came a larger contract. Pictorial Clubs, Incorporated, agreed to pay about eleven thousand dollars
+    for six cartoons, and one account puts the figure at $11,100.
+  fact: true
+  sources:
+  - s3
+  - s5
+- kind: compare
+  title: Pictorial Clubs contract
+  items:
+  - value: $11,000
+    label: agreed for six cartoons
+  - value: $100
+    label: paid down
+  narration: But Pictorial Clubs paid only a hundred dollars down.
+  fact: true
+  sources:
+  - s3
+  - s5
+- kind: text
+  text: Pictorial Clubs failed before paying in full
+  narration: Then Pictorial Clubs failed before it had paid in full. That ended the studio's main hope of income.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s2
+- kind: date
+  value: July 1923
+  label: Laugh-O-gram Films goes bankrupt
+  narration: Laugh-O-gram Films went bankrupt in July 1923, a little over a year after it had opened.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s2
+- kind: stat
+  value: $40
+  label: and an unfinished reel, bound for Los Angeles
+  narration: Disney left Kansas City that same year, bound for Los Angeles, carrying the forty dollars and the unfinished
+    reel.
+  fact: true
+  sources:
+  - s3
+  - s8
+  - s9
+- kind: chapter
+  label: Part 4
+  title: 'Late 1923: The Alice Comedies'
+  narration: 'Late 1923: The Alice Comedies.'
+- kind: date
+  value: 15 Oct 1923
+  label: Margaret Winkler's telegram reaches Disney
+  narration: On October 15, 1923, in Los Angeles, Disney received a telegram. It came from the distributor Margaret
+    Winkler.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: stat
+  value: $1,500
+  label: per film for the first six Alice comedies
+  narration: She offered fifteen hundred dollars per film for the first six Alice comedies.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: date
+  value: 16 Oct 1923
+  label: Disney signs; Disney Brothers Cartoon Studio begins
+  narration: Disney signed on October 16. That date is often given as the start of the Disney Brothers Cartoon Studio.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: milestones
+  title: Within months
+  items:
+  - value: Jul 1923
+    label: Laugh-O-gram goes bankrupt
+  - value: 15 Oct 1923
+    label: Winkler's telegram arrives
+  - value: 16 Oct 1923
+    label: Disney signs the contract
+  narration: So within months of a bankruptcy, he had a paid contract and a studio under a new name.
+  fact: true
+  sources:
+  - s8
+  - s9
+- kind: chapter
+  label: Part 5
+  title: '1927: Oswald the Lucky Rabbit'
+  narration: '1927: Oswald the Lucky Rabbit.'
+- kind: text
+  text: Oswald was adapted from Julius the Cat
+  narration: Four years later came a new character. Oswald was adapted from Julius the Cat, who had appeared in
+    the Alice series.
+  fact: true
+  sources:
+  - s3
+- kind: compare
+  title: Oswald's design
+  items:
+  - value: First design
+    label: Universal thought it looked too old
+  - value: Redrawn
+    label: Ub Iwerks made him younger
+  narration: Universal executives thought the first design looked too old. Ub Iwerks redrew him younger for the
+    short Trolley Troubles.
+  fact: true
+  sources:
+  - s3
+- kind: date
+  value: 5 Sep 1927
+  label: Oswald debuts in Trolley Troubles
+  narration: Oswald debuted in Trolley Troubles on September 5, 1927. The distributor was Charles Mintz, working
+    with Universal.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: stat
+  value: Every 2 weeks
+  label: a new Oswald film required by Universal
+  narration: The Universal arrangement required a new Oswald film about every two weeks. That meant a steady and
+    demanding schedule.
+  fact: true
+  sources:
+  - s3
+- kind: stat
+  value: 26 shorts
+  label: Oswald films made in about a year
+  narration: Disney's team met it. They made twenty-six Oswald shorts within about a year.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: chapter
+  label: Part 6
+  title: The Meeting in New York
+  narration: The Meeting in New York.
+- kind: text
+  text: Disney goes to New York to meet Mintz
+  narration: Then Disney went to New York for a meeting with Mintz. There he learned two things.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: text
+  text: Mintz had signed many of Disney's animators
+  narration: First, Mintz had signed many of his animators to work for Mintz's own operation.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: text
+  text: Universal, not Disney, controlled Oswald
+  narration: Second, Universal, not Disney, controlled Oswald's copyright. The rabbit his studio had made, and made
+    on schedule, was not his.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: compare
+  title: The animators
+  items:
+  - value: Many signed
+    label: went to Mintz's operation
+  - value: Ub Iwerks
+    label: refused; Roy secured his contract
+  narration: Ub Iwerks refused to sign with Mintz. Disney wired his brother Roy to secure Iwerks under an exclusive
+    contract.
+  fact: true
+  sources:
+  - s3
+- kind: date
+  value: '2006'
+  label: Disney regains the rights to Oswald
+  narration: Disney did eventually get Oswald back. He regained the rights from Universal in 2006.
+  fact: true
+  sources:
+  - s4
+  - s3
+- kind: chapter
+  label: Part 7
+  title: The Trip Back to Los Angeles
+  narration: The Trip Back to Los Angeles.
+- kind: text
+  text: On the trip home, Walt came up with Mickey Mouse
+  narration: After the meeting, Disney made the trip back to Los Angeles, having lost Oswald. The Walt Disney Company
+    says that on this trip Walt came up with Mickey Mouse.
+  fact: true
+  sources:
+  - s4
+- kind: milestones
+  title: What the years taught him
+  items:
+  - value: July 1923
+    label: Laugh-O-gram goes bankrupt
+  - value: New York
+    label: Universal controls Oswald's copyright
+  - value: Lesson
+    label: Whoever holds the papers holds it all
+  narration: Those years had taught him that a studio could be lost, along with the character it made, if someone
+    else held the papers.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s8
+  - s9
+  - s1
+  - s2
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: text
+  text: Disney's first studio ended in bankruptcy
+  narration: Walt Disney's first studio ended in bankruptcy.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s2
+  - s8
+  - s9
+  short_only: true
+- kind: stat
+  value: $15,000
+  label: from local investors for the 1922 studio
+  narration: His Laugh-O-gram studio opened in 1922 with about fifteen thousand dollars from local investors.
+  fact: true
+  sources:
+  - s5
+  - s1
+  - s3
+  - s2
+  short_only: true
+- kind: date
+  value: July 1923
+  label: Laugh-O-gram goes bankrupt
+  narration: It went bankrupt in July 1923, a little over a year later.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s2
+  - s8
+  - s9
+  short_only: true
+- kind: stat
+  value: $40
+  label: and an unfinished reel, bound for Los Angeles
+  narration: He left for Los Angeles with about forty dollars and an unfinished reel.
+  fact: true
+  sources:
+  - s3
+  - s8
+  - s9
+  - s5
+  - s1
+  short_only: true
+- kind: compare
+  title: Start and end
+  items:
+  - value: $15,000
+    label: raised in 1922
+  - value: $40
+    label: left in 1923
+  narration: That was the cash he had when the first studio was gone.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s2
+  - s8
+  - s9
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

@@ -1,0 +1,295 @@
+# Exported from Creator OS run run_c9f446ecb2254950 on 2026-12-22.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: shackleton-leaves-elephant-island-18
+channel: hard-light
+title: 'Shackleton leaves Elephant Island: 22 men and six in a boat'
+short_title: Who was left on the beach when Shackleton sailed?
+summary: Twenty-two men left behind and six in an open boat
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'South: The Story of Shackleton''s Last Expedition, 1914-1917 (Ernest Shackleton, 1919), Chapter IX ''The
+    Boat Journey'', Project Gutenberg (text of Shackleton''s own memoir)'
+  url: https://gutenberg.org/files/5199/5199-h/5199-h.htm
+  accessed: '2026-12-22'
+- id: s2
+  title: Shackleton's Imperial Trans-Antarctic Expedition timeline, Royal Geographical Society
+  url: https://www.rgs.org/media/ev4lehtv/wseshackletonexpeditiontimeline.pdf
+  accessed: '2026-12-22'
+- id: s4
+  title: Sir Ernest Shackleton arriving at Elephant Island 30 August 1916 (Frank Hurley photograph, catalogue note),
+    Royal Collection Trust
+  url: https://www.rct.uk/collection/2580123/sir-ernest-shackleton-arriving-at-elephant-island
+  accessed: '2026-12-22'
+- id: s3
+  title: Marooned on Elephant Island, State Library of New South Wales
+  url: https://www2.sl.nsw.gov.au/archive/discover_collections/natural_world/antarctica/hurley/shackleton/elephant_island.html
+  accessed: '2026-12-22'
+scenes:
+- kind: date
+  value: 24 April 1916
+  label: the James Caird leaves Elephant Island
+  narration: It is four o'clock in the afternoon on 24 April 1916. The James Caird has found the channel through
+    the ice. Six men are aboard, bound for South Georgia. On Elephant Island, twenty-two men are waiting for them.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s3
+- kind: compare
+  title: Men left on the island
+  items:
+  - value: '22'
+    label: Shackleton's own count
+  - value: '21'
+    label: one museum page, under Wild
+  narration: Twenty-two is Shackleton's own count. One museum page says twenty-one men were left under Frank Wild.
+    So the figure runs from twenty-one to twenty-two, depending on whether Wild is counted.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: chapter
+  label: '1'
+  title: Why it had to be a boat
+  narration: Why it had to be a boat.
+- kind: quote
+  text: was necessary and must not be delayed
+  attribution: Shackleton, on the boat journey
+  narration: Go back. Before the boat, there is a decision. Shackleton judged that a boat journey in search of relief
+    'was necessary and must not be delayed.'
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: 'Port Stanley: help certain, but against the wind'
+  narration: He looked first at Port Stanley. It was the nearest port where help was certain. But reaching it meant
+    beating against the prevailing wind. That made the voyage doubtful.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: Why South Georgia
+  items:
+  - In the area of the west winds
+  - Whaling stations there
+  narration: So he chose South Georgia. It lay in the area of the west winds. It had whaling stations.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: Worsley, Crean, McNish, McCarthy, Vincent
+  narration: He chose five companions. Frank Worsley. Tom Crean. Harry McNish, spelled McNeish in some records.
+    Tim McCarthy. John Vincent.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '2'
+  title: The James Caird
+  narration: The James Caird.
+- kind: stat
+  value: 20 ft
+  label: the James Caird, an ordinary ship's whaler
+  narration: The boat was the James Caird. In Shackleton's account it is the twenty-foot boat, an ordinary ship's
+    whaler.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: The partial deck
+  items:
+  - Sledge-runners and box-lids
+  - Canvas covering
+  narration: The carpenter built a framework of sledge-runners and box-lids. It ran from the forecastle aft to a
+    well. He covered it with canvas. The open boat now had a partial deck.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: 1,000 lb
+  label: of sand in blanket bags, plus boulders and ice
+  narration: For ballast, there were blanket bags filled with sand, about a thousand pounds in all. There were boulders.
+    There were about two hundred and fifty pounds of ice.
+  fact: true
+  sources:
+  - s1
+- kind: list
+  title: Stores for six men, one month
+  items:
+  - Sledging rations
+  - Nut food and biscuits
+  - Paraffin and matches
+  - Water
+  narration: The stores were meant to last six men one month. Sledging rations. Nut food. Biscuits. Paraffin. Matches.
+    Water.
+  fact: true
+  sources:
+  - s1
+- kind: chapter
+  label: '3'
+  title: The men left behind
+  narration: The men left behind.
+- kind: text
+  text: Wild left in full command of the party
+  narration: Shackleton left Frank Wild in full command of the party on the beach. By his own account, he trusted
+    the party to Wild. He relied on him to hold it together while he was away.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: 'Fallback: Wild to Deception Island in spring'
+  narration: There was a fallback. If the boat failed, Wild was to make his way to Deception Island with the men
+    in the spring.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: 6 men
+  label: sail; the rest stay with Wild
+  narration: That was the arrangement. Six men would sail. The rest would stay with Wild.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s1
+- kind: chapter
+  label: '4'
+  title: Midday to half past five
+  narration: Midday to half past five.
+- kind: text
+  text: The sea is rising; boats dragged up the beach
+  narration: Now the time shrinks. It is 24 April. The sea is rising. The boats have to be dragged farther up the
+    beach.
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: Midday
+  label: James Caird ready; Stancomb Wills crew say goodbye
+  narration: Midday. The James Caird is ready. The crew of the Stancomb Wills shake hands with the departing men.
+  fact: true
+  sources:
+  - s1
+- kind: quote
+  text: made a pathetic little group on the beach
+  attribution: Shackleton, on the men left behind
+  narration: The boat departs. Shackleton wrote that the men left behind 'made a pathetic little group on the beach.'
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: 4 p.m.
+  label: the James Caird finds the channel through the ice
+  narration: Four o'clock. The James Caird finds the channel through the ice.
+  fact: true
+  sources:
+  - s1
+- kind: milestones
+  title: Ninety minutes
+  items:
+  - value: 4.00 p.m.
+    label: channel through the ice
+  - value: 5.30 p.m.
+    label: clear of the pack, open water ahead
+  narration: Half past five. The boat is clear of the pack. Open water lies ahead. That is ninety minutes from the
+    channel to open water.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: A boat journey was necessary and must not be delayed
+  narration: Everything narrowed to one judgement. A boat journey in search of relief was necessary. It must not
+    be delayed. Shackleton went.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: chapter
+  label: '5'
+  title: What the decision cost and won
+  narration: What the decision cost and won.
+- kind: milestones
+  items:
+  - value: 24 Apr 1916
+    label: James Caird leaves Elephant Island
+  - value: 10 May 1916
+    label: lands at King Haakon Bay
+  - value: 30 Aug 1916
+    label: Yelcho rescues the men
+  narration: Shackleton had decided to sail, and to leave twenty-two men on Elephant Island under Wild. The coast
+    of South Georgia was sighted just fourteen days after the boat left, and the James Caird landed at King Haakon
+    Bay on 10 May 1916. On 30 August 1916 the Chilean vessel Yelcho rescued the men on Elephant Island after more
+    than four months, with Shackleton aboard.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s1
+  - s3
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: stat
+  value: 22 men
+  label: Shackleton's count of men left on the beach
+  narration: Twenty-two men were left on a beach.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s2
+  short_only: true
+- kind: date
+  value: 24 April 1916
+  label: Shackleton sails with five companions
+  narration: Shackleton sailed on 24 April 1916 with five companions.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s1
+  - s3
+  short_only: true
+- kind: text
+  text: Frank Wild left in full command
+  narration: He left Frank Wild in full command of the party.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  short_only: true
+- kind: list
+  title: If the boat failed
+  items:
+  - Wild to lead the men
+  - To Deception Island
+  - In the spring
+  narration: If the boat failed, Wild was to take the men to Deception Island in the spring.
+  fact: true
+  sources:
+  - s1
+  - s3
+  short_only: true
+- kind: date
+  value: 30 August 1916
+  label: the Yelcho rescues the men
+  narration: The boat did not fail to bring help. The Yelcho rescued the men on 30 August 1916.
+  fact: true
+  sources:
+  - s2
+  - s4
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

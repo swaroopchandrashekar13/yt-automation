@@ -1,0 +1,507 @@
+# Exported from Creator OS run run_ae49e8d3f90f4ab9 on 2026-12-20.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-darien-scheme-5
+channel: fortune-and-folly
+title: 'The Darien Scheme: Scotland''s £400,000 Bet on Panama'
+short_title: How much of Scotland's wealth went to Darien?
+summary: Scotland's colony in Panama, a large part of a nation's savings, and the union that followed
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'Cape of Mad Hope (review of Douglas Watt, The Price of Scotland: Darien, Union and the Wealth of Nations),
+    London Review of Books'
+  url: https://www.lrb.co.uk/v30/n01/neal-ascherson/cape-of-mad-hope
+  accessed: '2026-12-20'
+- id: s3
+  title: Darien scheme, Wikipedia
+  url: https://en.wikipedia.org/wiki/Darien_scheme
+  accessed: '2026-12-20'
+- id: s5
+  title: The Equivalent, Wikipedia
+  url: https://en.wikipedia.org/wiki/The_Equivalent
+  accessed: '2026-12-20'
+- id: s4
+  title: The Darien Scheme, National Museums Scotland
+  url: https://www.nms.ac.uk/discover-catalogue/the-darien-scheme
+  accessed: '2026-12-20'
+- id: s2
+  title: 'Research update: How much money did Scotland squander on the Darien scheme in 1698?, EAHO (economic history
+    blog)'
+  url: https://eaho.substack.com/p/whats-the-equivalent-today-of-400000
+  accessed: '2026-12-20'
+- id: s7
+  title: Company of Scotland Act (1695), Scottish Archives for Schools (National Records of Scotland)
+  url: https://scottisharchivesforschools.org/union1707/documentDownloads/Company of Scotland Act.pdf
+  accessed: '2026-12-20'
+- id: s8
+  title: Act of Parliament (Scotland and Darien exhibition), National Library of Scotland
+  url: https://nls.uk/exhibitions/scotland-and-darien/act-of-parliament
+  accessed: '2026-12-20'
+- id: s9
+  title: The Company of Scotland Trading to Africa and the Indies, NatWest Group Heritage Hub
+  url: https://www.natwestgroup.com/heritage/companies/company-of-scotland-trading-to-africa-and-the-indies.html
+  accessed: '2026-12-20'
+- id: s6
+  title: Equivalent Company, NatWest Group Heritage Hub
+  url: https://www.natwestgroup.com/heritage/companies/equivalent-company.html
+  accessed: '2026-12-20'
+scenes:
+- kind: stat
+  value: £400,000
+  label: subscribed to the Company of Scotland
+  narration: About £400,000 sterling. That is what Scots subscribed to the Company of Scotland, and for a country
+    of its size it was a huge sum.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: stat
+  value: £398,085 10s
+  label: the Equivalent, Article 15 of the 1707 Treaty
+  narration: 'Now the second figure. Article 15 of the Treaty of Union in 1707 provided Scotland with the Equivalent:
+    £398,085 and ten shillings sterling. Almost exactly the same amount.'
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: compare
+  title: The Equivalent in modern money
+  items:
+  - value: £55 million
+    label: one account, today
+  - value: £82.6 million
+    label: another, in 2025 money
+  narration: One account puts that sum at about £55 million today. Another puts it at £82.6 million in 2025 money.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: text
+  text: Between those two payments sits a colony in Panama, thousands of…
+  narration: 'Between those two payments sits a colony in Panama, thousands of people, and a question: how does
+    a poor country lose a large share of its savings on one venture?'
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+  - s2
+- kind: chapter
+  label: Entry 1
+  title: How big was the bet
+  narration: How big was the bet.
+- kind: list
+  title: Scotland compared with England
+  items:
+  - About a fifth of the population
+  - About a thirty-sixth of the tax yield
+  - About a fortieth of the money supply
+  narration: Start with the size of Scotland against England. It had about a fifth of England's population. It had
+    about a thirty-sixth of its tax yield. And it had about a fortieth of its money supply.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: stat
+  value: £400,000
+  label: subscribed from a country of that size
+  narration: Out of that country came about £400,000 in subscriptions.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: list
+  title: Share of Scotland's wealth, by measure
+  items:
+  - About a quarter of liquid capital
+  - 15–40% of its capital
+  - A quarter to a half of circulating coin
+  narration: How much of Scotland's wealth that really was depends on how you measure it. National Museums Scotland
+    says about a quarter of its liquid capital. Other estimates run from 15 to 40 percent of its capital, or between
+    a quarter and a half of its circulating coinage.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s1
+- kind: text
+  text: Not a spare corner of the purse, but a large part
+  narration: Every one of those measures says the same thing. This was not a spare corner of the national purse.
+    It was a large part of it.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s1
+- kind: chapter
+  label: Entry 2
+  title: The Company and its Act
+  narration: The Company and its Act.
+- kind: date
+  value: 26 June 1695
+  label: Scottish Parliament passes the Company's Act
+  narration: The Scottish Parliament passed the Act creating the Company of Scotland Trading to Africa and the Indies
+    on 26 June 1695. Some catalogue records date a draft to May of that year.
+  fact: true
+  sources:
+  - s7
+  - s8
+  - s9
+- kind: list
+  title: What the Act offered
+  items:
+  - Monopoly on Scottish trade overseas
+  - Tax exemptions for 21 years
+  narration: On paper, the Act offered a great deal. The company received a monopoly on Scottish trade with Asia,
+    Africa and the Americas. It also received tax exemptions for 21 years.
+  fact: true
+  sources:
+  - s7
+  - s3
+- kind: compare
+  title: The promise of the Act
+  items:
+  - value: 3 continents
+    label: under a Scottish monopoly
+  - value: 21 years
+    label: without tax
+  narration: A monopoly over three continents, with no tax for two decades. That is the reasoning that made the
+    subscription look sensible.
+  fact: true
+  sources:
+  - s7
+  - s3
+- kind: stat
+  value: 11 of 14
+  label: ships lost, with nothing insured
+  narration: What the account did not include was protection. When the losses came, nothing had been insured.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: chapter
+  label: Entry 3
+  title: Ships, settlers and fever
+  narration: Ships, settlers and fever.
+- kind: date
+  value: July 1698
+  label: first expedition sails from Leith
+  narration: The first expedition sailed from Leith in July 1698. Accounts give dates between 8 and 26 July, with
+    14 July in Watt's account.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: The first expedition
+  items:
+  - value: 5 ships
+    label: about 1,200–1,300 settlers
+  - value: £19,000
+    label: equipment and trade goods
+  narration: It had five ships and about 1,200 to 1,300 settlers. They carried about £19,000 of equipment and trade
+    goods.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: date
+  value: 2 Nov 1698
+  label: ships make landfall on the Darien coast
+  narration: The ships were the Saint Andrew, the Caledonia, the Unicorn, the Dolphin and the Endeavour. They made
+    landfall on the Darien coast on 2 November 1698.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: list
+  title: Names the settlers gave
+  items:
+  - 'Land: Caledonia'
+  - 'Settlement: New Edinburgh'
+  - 'Fort: Fort St Andrew'
+  narration: The settlers named the land Caledonia and the settlement New Edinburgh. They built a fort, Fort St
+    Andrew.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: date
+  value: Mid-1699
+  label: the first colony is abandoned
+  narration: Within about eight months, the colony was finished. It was abandoned in mid-1699, in June or July.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: compare
+  title: Survivors of about 1,200 settlers
+  items:
+  - value: About 300
+    label: by one account
+  - value: About 900
+    label: by another account
+  narration: The sources conflict on how many survived. One account says only about 300 of the roughly 1,200 settlers.
+    Another says about 900.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: Entry 4
+  title: A second try, then a siege
+  narration: A second try, then a siege.
+- kind: date
+  value: 30 Nov 1699
+  label: second expedition arrives on the Rising Sun
+  narration: The second expedition was already under way. More than 1,000 people, led by the 38-gun Rising Sun,
+    arrived on 30 November 1699.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: text
+  text: Spanish forces besiege Fort St Andrew for a month
+  narration: They found a Spanish response waiting. Forces under Juan Pimienta besieged Fort St Andrew for about
+    a month.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: milestones
+  title: The end at Darien
+  items:
+  - value: About a month
+    label: Spanish siege of the fort
+  - value: Early 1700
+    label: Scots negotiate departure
+  - value: With guns
+    label: they leave with their guns
+  narration: The Scots negotiated their departure, and left with their guns, in early 1700. February or March, depending
+    on the source.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: compare
+  title: Ships that left for Darien
+  items:
+  - value: '14'
+    label: ships left Scotland
+  - value: '11'
+    label: ships lost
+  narration: Now the losses, figure by figure. Fourteen ships left Scotland for Darien. Eleven were lost.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: compare
+  title: The human cost
+  items:
+  - value: About 71%
+    label: of those on two main expeditions (Watt)
+  - value: About 2,000
+    label: deaths (National Museums Scotland)
+  narration: Watt estimates that about 71 percent of those who sailed on the two main expeditions died. National
+    Museums Scotland puts the deaths at about 2,000.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: chapter
+  label: Entry 5
+  title: The Equivalent and the Union
+  narration: The Equivalent and the Union.
+- kind: stat
+  value: £398,085 10s
+  label: the Equivalent, paid for part of England's debt
+  narration: Then came 1707, and the Treaty of Union. Article 15 provided the Equivalent of £398,085 and ten shillings.
+    It compensated Scotland for taking on part of England's national debt.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: 58.6%
+  label: of the Equivalent set aside for company investors
+  narration: About 58.6 percent of the Equivalent was set aside for shareholders in, and creditors of, the Company
+    of Scotland.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: 142 pence
+  label: 'returned per pound: capital plus 42% interest'
+  narration: Darien shareholders were repaid their capital plus 42 percent interest. The directors received 142
+    pence in the pound.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: date
+  value: '1707'
+  label: the Company of Scotland is wound up
+  narration: The Company of Scotland was wound up in 1707 as part of the Union settlement.
+  fact: true
+  sources:
+  - s1
+  - s9
+- kind: date
+  value: 5 August 1707
+  label: crowds stone the wagons carrying the money
+  narration: The Equivalent was entrusted to commissioners and paid in notes, coin and exchequer bills. On 5 August
+    1707, crowds stoned the wagons carrying the money in Edinburgh.
+  fact: true
+  sources:
+  - s6
+  - s1
+  - s5
+- kind: milestones
+  title: Paterson after the Union
+  items:
+  - value: '1707'
+    label: moves to London
+  - value: Lobbying
+    label: presses for compensation
+  - value: '1714'
+    label: receives over £2 million today
+  narration: Paterson moved to London after the Union and lobbied for compensation. In 1714 he received a sum that
+    one review puts at well over £2 million in modern terms.
+  fact: true
+  sources:
+  - s1
+  - s9
+- kind: chapter
+  label: Entry 6
+  title: What historians argue about
+  narration: What historians argue about.
+- kind: text
+  text: Historians call the Equivalent a bribe; the treaty doesn't
+  narration: Many historians read the Equivalent as a bribe to win Scottish support for union. The text of the treaty
+    does not say so outright.
+  fact: true
+  sources:
+  - s6
+  - s1
+  - s5
+- kind: compare
+  title: Loss against repayment
+  items:
+  - value: ¼ to ½
+    label: of Scotland's capital or coin lost
+  - value: 142 pence
+    label: in the pound repaid to shareholders
+  narration: Historians also differ on the scale of the loss. Estimates run from a quarter of Scotland's liquid
+    capital to half its circulating coin. Yet shareholders, on paper, were paid back with interest.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s1
+  - s5
+- kind: chapter
+  label: Entry 7
+  title: Closing the account
+  narration: Closing the account.
+- kind: list
+  title: The account closed
+  items:
+  - About £400,000 subscribed
+  - 11 of 14 ships lost
+  - About 2,000 dead, or about 71%
+  narration: Close the account. About £400,000 subscribed. Eleven of fourteen ships lost. About 2,000 dead by one
+    count, and about 71 percent of the people on the two main expeditions by another.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+- kind: compare
+  title: Who was repaid
+  items:
+  - value: 142 pence
+    label: in the pound to shareholders
+  - value: Not repaid
+    label: the dead
+  narration: The money came back, at 142 pence in the pound, from an Equivalent that compensated Scotland for part
+    of England's debt. The shareholders were repaid. The dead were not.
+  fact: true
+  sources:
+  - s5
+  - s1
+- kind: stat
+  value: About 8 months
+  label: before the first colony was abandoned
+  narration: 'The assumption that failed was the one the whole plan rested on: that a Scottish colony on the Darien
+    coast would hold, and that the monopoly would then pay. The colony was abandoned within about eight months.'
+  fact: true
+  sources:
+  - s7
+  - s3
+  - s1
+  - s2
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: text
+  text: A huge share of Scotland's savings, in one colony
+  narration: Scotland put a huge share of its savings into one colony.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+  - s2
+  short_only: true
+- kind: stat
+  value: £400,000
+  label: raised by the Company of Scotland
+  narration: The Company of Scotland raised about £400,000 sterling.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+  - s2
+  short_only: true
+- kind: stat
+  value: 1/40
+  label: Scotland's money supply compared with England's
+  narration: Scotland had about a fortieth of England's money supply.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s4
+  - s2
+  short_only: true
+- kind: stat
+  value: ¼ to ½
+  label: of Scotland's circulating coin, by estimates
+  narration: Estimates say a quarter to a half of its circulating coin.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s1
+  - s3
+  short_only: true
+- kind: text
+  text: Not a spare corner of the purse, but a large part
+  narration: It was not a spare corner of the national purse. It was a large part of it.
+  fact: true
+  sources:
+  - s4
+  - s2
+  - s1
+  - s3
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

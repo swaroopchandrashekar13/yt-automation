@@ -1,0 +1,267 @@
+# Exported from Creator OS run run_4a36beb6a4784841 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: stanislav-petrov-and-the-false-alarm-of-1983-11
+channel: hard-light
+title: Stanislav Petrov and the Five Missiles That Were Not There
+short_title: What made a satellite report missiles that weren't there?
+summary: The minutes in which one duty officer had to decide whether five missiles were real
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s3
+  title: History and the Current Status of the Russian Early-Warning System (Pavel Podvig, Science and Global Security,
+    2002), Russian Strategic Nuclear Forces / Science and Global Security
+  url: https://russianforces.org/podvig/2002/03/history_and_the_current_status.html
+  accessed: '2026-12-18'
+- id: s11
+  title: 'Reducing a Common Danger: Improving Russia''s Early-Warning System (Geoffrey Forden, Policy Analysis No.
+    399, 2001; checked via search excerpts only), Cato Institute'
+  url: https://www.cato.org/sites/cato.org/files/pubs/pdf/pa399.pdf
+  accessed: '2026-12-18'
+- id: s1
+  title: В ночь на 26 сентября 1983 года Станислав Петров спас мир от ядерной войны (with Petrov's and Gen. Votintsev's
+    accounts and the cipher telegram), Rodina / Rossiyskaya Gazeta
+  url: https://rodina-history.ru/2017/09/19/rodina-stanislav-petrov.html
+  accessed: '2026-12-18'
+- id: s4
+  title: US-K (73D6), Gunter's Space Page
+  url: https://space.skyrocket.de/doc_sdat/us-k.htm
+  accessed: '2026-12-18'
+- id: s13
+  title: 'A Cold War Conundrum: The 1983 Soviet War Scare (Benjamin B. Fischer, 1997; checked via search excerpts
+    only), CIA Center for the Study of Intelligence'
+  url: https://www.cia.gov/resources/csi/static/Cold-War-Conundrum.pdf
+  accessed: '2026-12-18'
+- id: s7
+  title: 'Interview: Stanislav Petrov, Russian Who Averted Nuclear War, Time'
+  url: https://time.com/4947879/stanislav-petrov-russia-nuclear-war-obituary/
+  accessed: '2026-12-18'
+- id: s12
+  title: 'Press release: On presentation of the world citizens award to Stanislav Petrov, 19 January 2006 (archived
+    PDF not opened; wording checked via published excerpts), Permanent Mission of the Russian Federation to the
+    United Nations'
+  url: https://web.archive.org/web/20060228123249/http://www.un.int/russia/other/060119eprel.pdf
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: 5 missiles
+  label: on screen, and minutes to decide if they are real
+  narration: 00:15. The screen says launch. One missile, then more. The count reaches five. The duty officer is
+    Stanislav Petrov. He has minutes to decide whether they are real.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: chapter
+  label: '1'
+  title: More Than Fourteen Months Earlier
+  narration: More Than Fourteen Months Earlier.
+- kind: date
+  value: 25 June 1982
+  label: Kosmos-1382 is launched from Plesetsk
+  narration: Go back to 25 June 1982. A satellite launches from Plesetsk. Its name is Kosmos-1382. On the night
+    of the alarm, this is the satellite linked to the warning.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: list
+  title: A satellite of this type
+  items:
+  - 'Frame: about 2 m long, 1.7 m across'
+  - 'Launch weight: an estimated 2,400 kg'
+  - 'Infrared telescope mirror: about 50 cm'
+  narration: Satellites of this type are built on a cylindrical frame, about two metres long and 1.7 metres across.
+    At launch, each weighs an estimated 2,400 kilograms. Each one carries an infrared telescope, with a mirror about
+    fifty centimetres wide.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: text
+  text: An infrared watch for the heat of a US missile launch
+  narration: 'That telescope has one thing to find: the hot exhaust of a rocket rising from the missile fields of
+    the United States.'
+  fact: true
+  sources:
+  - s3
+- kind: chapter
+  label: '2'
+  title: Less Than Four Weeks Earlier
+  narration: Less Than Four Weeks Earlier.
+- kind: stat
+  value: 269 killed
+  label: everyone aboard the Korean airliner, 1 September 1983
+  narration: 1 September 1983. A Soviet fighter shoots down a Korean airliner. There are 269 people aboard. All
+    of them are killed.
+  fact: true
+  sources:
+  - s13
+  - s7
+- kind: milestones
+  title: From airliner to alarm
+  items:
+  - value: 1 Sept 1983
+    label: a Korean airliner is shot down
+  - value: Under 4 weeks
+    label: later, the missile alarm sounds
+  narration: The missile alarm is now less than four weeks away.
+  fact: true
+  sources:
+  - s13
+  - s7
+- kind: chapter
+  label: '3'
+  title: The Last Six Hours
+  narration: The Last Six Hours.
+- kind: stat
+  value: About 6 hours
+  label: one satellite's daily watch over the US missile fields
+  narration: The steps get shorter now. From weeks, to hours. Each satellite can watch the American missile fields
+    for only about six hours a day.
+  fact: true
+  sources:
+  - s3
+- kind: text
+  text: A shallow angle puts space behind the rocket's exhaust
+  narration: During those hours, it looks across at a shallow angle. The angle is deliberate. Seen this way, a rocket's
+    exhaust should stand out against space.
+  fact: true
+  sources:
+  - s3
+- kind: stat
+  value: ~38,000 km
+  label: height of Kosmos-1382 on the night of the alarm
+  narration: Tonight, Kosmos-1382 is about 38,000 kilometres up.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: list
+  title: How sunlight became an alarm
+  items:
+  - Sun, satellite and missile fields align
+  - High clouds reflect the sunlight
+  - The system reports false launches
+  narration: 'Then three things fall into line: the sun, the satellite, and the missile fields below. Sunlight strikes
+    high clouds and reflects. The system''s software cannot handle it properly.'
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: chapter
+  label: '4'
+  title: 00:15 Again
+  narration: 00:15 Again.
+- kind: compare
+  title: What was known, and when
+  items:
+  - value: 00:15
+    label: launches reported, no explanation yet
+  - value: Later
+    label: analysis points to sunlight on high clouds
+  narration: The clock is back at 00:15. The system is reporting launches. The explanation involving sunlight and
+    cloud will come only later, from technical analysis. The decision has to be made now.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: chapter
+  label: '5'
+  title: The Argument Since
+  narration: The Argument Since.
+- kind: quote
+  text: a single source or a system
+  attribution: 'Never enough for nuclear use: Russia''s UN mission, 2006'
+  narration: Move ahead to 2006. Russia's mission to the United Nations disputes the idea that one officer averted
+    a war. A decision to use nuclear weapons, it says, would never rest on data from "a single source or a system".
+  fact: true
+  sources:
+  - s12
+- kind: compare
+  title: The alarm and the analysis
+  items:
+  - value: Launches
+    label: what the warning system reported
+  - value: Sunlight
+    label: what later technical analysis found
+  narration: What the alarm showed is a separate question, and the later analysis has an answer. It attributes the
+    launches to reflected sunlight.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: chapter
+  label: '6'
+  title: The Decision
+  narration: The Decision.
+- kind: stat
+  value: 5 missiles
+  label: reported by the warning system, none of them real
+  narration: One duty officer had to decide whether five missiles were real. They were not. The launches were false.
+  fact: true
+  sources:
+  - s3
+  - s11
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: date
+  value: '1983'
+  label: Soviet system warns of launches that never happened
+  narration: In 1983, a Soviet warning system reported missile launches. They were false.
+  fact: true
+  sources:
+  - s3
+  - s11
+  short_only: true
+- kind: stat
+  value: About 6 hours
+  label: how long each satellite could watch per day
+  narration: Its satellites watched the US missile fields at a shallow angle, looking for hot rocket exhaust against
+    space.
+  fact: true
+  sources:
+  - s3
+  - s11
+  short_only: true
+- kind: list
+  title: The line-up behind the false alarm
+  items:
+  - The sun
+  - The satellite
+  - The US missile fields
+  narration: That night, the sun, the satellite and the missile fields lined up.
+  fact: true
+  sources:
+  - s3
+  - s11
+  short_only: true
+- kind: text
+  text: Reflected sunlight set off a missile warning
+  narration: Sunlight reflected from high clouds, and the software could not handle it properly.
+  fact: true
+  sources:
+  - s3
+  - s11
+  short_only: true
+- kind: compare
+  title: The screen and the cause
+  items:
+  - value: Missile launches
+    label: what the screen reported
+  - value: Sunlit cloud
+    label: what later technical analysis found
+  narration: Later technical analysis gave that as the cause. The launches on the screen were sunlight on cloud.
+  fact: true
+  sources:
+  - s3
+  - s11
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

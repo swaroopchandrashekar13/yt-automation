@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Flaws · Seven-day scorecard</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#132439;font:16px/1.54 system-ui,sans-serif;margin:0}header{background:#101f31;color:white;border-bottom:5px solid #fdb950}main,.wrap{max-width:1160px;margin:auto;padding:30px}h1{font-size:clamp(30px,5vw,55px);letter-spacing:-.045em;line-height:1.1;margin:8px 0 16px}h2{letter-spacing:-.03em;margin:26px 0 8px}p{margin:6px 0 14px;max-width:86ch}.slug,th,small{font-size:12px;letter-spacing:.05em;font-weight:700;text-transform:uppercase}.slug{color:#ffbd58}a{color:#00675d}header a{color:#ffcb75}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:12px}.card,section{padding:18px;background:white;border:1px solid #d5dcd9;border-radius:9px}b.big{display:block;font-size:30px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}small{color:#465d67}section{padding:0;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #e3e7e7}th{background:#e7eceb}tr:nth-child(3n+1) td{border-top:2px solid #c6d1d1}input{color:#0b3150;width:80px;font:inherit;background:#f3f8fb;border:1px solid #b8ccd8;border-radius:5px;padding:6px}input:invalid{border-color:#b42d12;background:#ffebe7}button{font:inherit;font-weight:600;color:white;background:#00665d;border:none;border-radius:6px;padding:10px 16px;cursor:pointer}.badge{font-weight:800;border-left:4px solid #db9825;padding-left:8px}.B{border-color:#378196}.C{border-color:#858994}#decision{padding:14px;background:#ffedc7;border-radius:8px;font-weight:600}.foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0}#status{font-size:14px}label{display:inline-block;margin:6px 14px 6px 0}input[type=checkbox]{width:19px;height:19px;accent-color:#00665d}details{margin-top:20px}summary{cursor:pointer;font-weight:700}@media(max-width:615px){main,.wrap{padding:18px}}@media print{header{color:black;background:white}.slug,header a{color:#654000}button{display:none}section{overflow:visible}input{width:54px;padding:1px}td,th{padding:3px;font-size:10px}tr{break-inside:avoid}.grid{display:flex}.card{flex:1;padding:8px}main,.wrap{padding:0}}
+</style>
+<header><div class="wrap"><div class="slug">Fatal Flaws &nbsp; / &nbsp; 28 Dec 2026 – 24 Jan 2027</div>
+<h1>Which Shorts earn subscribers?</h1>
+<p>Compare every new puzzle at seven days old. A asks for a subscription. B closes on a discovery. C poses a decision and points to the documentary.</p>
+<a href="https://studio.youtube.com/channel/UCdamncuWUXoPdnPfo6QncqQ/analytics/hub_content">Open Studio</a> &nbsp; · &nbsp; <a href="FATAL_FLAWS_28_DAYS.md">Read the production plan</a></div></header>
+<main>
+<div class="grid">
+<div class="card"><small>Shorts views · 28 days</small><b class="big">9.7K → 12K</b>Baseline → target</div>
+<div class="card"><small>Engaged views</small><b class="big">3.5K → 5K</b>Baseline → target</div>
+<div class="card"><small>Stayed to watch</small><b class="big">35.8% → 50%</b>Baseline → target</div>
+<div class="card"><small>Net Shorts subscribers</small><b class="big">+2 → +5</b>Baseline → target</div>
+</div>
+<p>Baseline from Studio, Nov 23–Dec 20. Targets cover all organic channel Shorts. The table below measures new releases only. It uses video-attributed gains, which differ from channel net subscriber change.</p>
+<h2>First seven public days</h2>
+<p>Enter Studio totals after reporting catches up. Enter 0 for a measured zero and leave missing data blank. Percentages use whole units such as 48.2. Check the link after verifying it opens the full episode. Scroll across for all fields.</p>
+<section><table><thead><tr><th>Date · IST</th><th>Story</th><th>Link</th><th>Views</th><th>Engaged</th><th>Stayed %</th><th>Avg % viewed</th><th>Sub gains</th><th>Per 1K</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="foot"><button id="download">Export CSV</button><button id="print">Print report</button><span id="status" role="status"></span></div>
+<div class="grid" id="totals"></div>
+<p id="decision" aria-live="polite"></p>
+<details><summary>How the score works</summary><p>Only complete rows with a verified link and positive engaged views enter the comparison. A and B require both members of a pair. Rates use total subscriber gains divided by total engaged views, multiplied by 1,000. Wait for four pairs, at least 1,000 engaged views per arm and six gains combined. A must win at least three pairs and the pooled rate, with median average percentage viewed no more than five points below B. These are editorial screens. C is exploratory. Blank or invalid fields never count as zero.</p></details>
+<h2>Optional paid pilot</h2>
+<p>Keep this separate from organic results. Only consider a pilot after two different organic Shorts each reach 500 engaged views, 50% stayed, 70% average viewed and one subscriber gain. This calculator places no ads.</p>
+<label>Spend ₹ <input type="number" min="0" step="any" id="cost"></label><label>Follow-on views <input type="number" min="0" id="follow"></label>
+<p id="paid"></p>
+<small>Offline worksheet · No account connection · Export a copy before moving this file</small>
+</main>
+<script>
+const lineup=[
+['Dec 29','Oroville · cracks','A'],['Dec 31','Oroville · buried wall','B'],['Jan 03','Oroville · gates','C'],
+['Jan 05','Hyatt · two floors','B'],['Jan 07','Hyatt · rods','A'],['Jan 10','Hyatt · original design','C'],
+['Jan 12','St. Francis · seepage','B'],['Jan 14','St. Francis · slope','A'],['Jan 17','St. Francis · inspection','C'],
+['Jan 19','I-35W · plate','A'],['Jan 21','I-35W · weight','B'],['Jan 24','I-35W · materials','C']];
+const fields=['Link','Views','Engaged','Stayed','Average viewed','Gains'];
+const $=id=>document.getElementById(id);
+const key='fatal-flaws-20261228-v1';
+function rate(r){return r.g*1000/r.e}
+function group(rs){
+ const sorted=rs.map(r=>r.p).sort((a,b)=>a-b),i=Math.floor(rs.length/2);
+ const p=rs.length?(sorted[i]+sorted[Math.floor((rs.length-1)/2)])/2:null;
+ return {n:rs.length,p,e:rs.reduce((n,r)=>n+r.e,0),g:rs.reduce((n,r)=>n+r.g,0)}
+}
+function analyze(rs){
+ let a=[],b=[],c=[],wins=0;
+ for(let k=0;k<rs.length;k+=3){
+  let set=rs.slice(k,k+3).filter(Boolean),x=set.find(r=>r.arm==='A'),y=set.find(r=>r.arm==='B');
+  if(x&&y){a.push(x);b.push(y);wins+=Number(rate(x)>rate(y))}
+  c.push(...set.filter(r=>r.arm==='C'))
+ }
+ let A=group(a),B=group(b),C=group(c);
+ let ready=A.n===4&&A.e>=1000&&B.e>=1000&&A.g+B.g>=6;
+ return {A,B,C,wins,ready,win:ready&&wins>=3&&rate(A)>rate(B)&&A.p>=B.p-5};
+}
+const header=['Date IST','Story','Ending',...fields,'Gains per 1000 engaged'];
+$('rows').innerHTML=lineup.map(([d,s,t],i)=>'<tr><td>'+d+'</td><td><span class="badge '+t+'">'+t+'</span> '+s+'</td>'+fields.map((f,j)=>'<td><input aria-label="'+d+' '+f+'" id="r'+i+'f'+j+'" type="'+(j?'number':'checkbox')+'" min="0" step="'+([3,4].includes(j)?'any':'1')+'" '+(j===3?'max="100"':'')+'></td>').join('')+'<td id="v'+i+'">—</td></tr>').join('');
+const inputs=[...document.querySelectorAll('input')];
+const value=x=>x.type==='checkbox'?x.checked:x.value;
+try{let old=JSON.parse(localStorage.getItem(key)||'{}');for(let x of inputs)if(x.id in old)x[x.type==='checkbox'?'checked':'value']=old[x.id]}catch{}
+function update(){
+ let rs=lineup.map(([d,s,arm],i)=>{
+ let xs=fields.map((_,j)=>$('r'+i+'f'+j)),[link,v,e,h,p,g]=xs.map(x=>Number(value(x)));
+ let ok=xs.slice(1).every(x=>x.value!==''&&x.validity.valid);
+ let r={arm,v,e,h,p,g},valid=ok&&e>0&&e<=v;
+ $('v'+i).textContent=ok&&e>v?'Check views':valid?rate(r).toFixed(2):'—';
+ return link&&valid?r:null;
+ });
+ let out=analyze(rs);
+ $('totals').innerHTML=['A','B','C'].map((t,i)=>{let r=out[t];return '<div class="card"><small>'+t+' · '+['Subscribe','Discovery','Decision'][i]+'</small><b class="big">'+(r.n?rate(r).toFixed(2):'—')+' / 1K</b>'+r.n+' entries · '+r.g+' gains · '+r.e+' engaged<br>Median viewed '+(r.n?r.p.toFixed(1)+'%':'—')+'</div>'}).join('');
+ $('decision').textContent=out.A.n+' of 4 complete pairs. A leads in '+out.wins+'. '+(!out.ready?'Insufficient evidence. Keep testing.':out.win?'Repeat A in a fresh cohort to confirm.':'No clear case for A. Keep testing the promise.');
+ const q=rs.filter(r=>r&&r.e>=500&&r.h>=50&&r.p>=70&&r.g>=1).length, cost=$('cost'),follow=$('follow');
+ let calc='Proposed limit ₹2,000 total and ₹50 per follow-on view.';
+ if(cost.value&&follow.value&&cost.validity.valid&&follow.validity.valid){
+ let n=Number(follow.value), spend=Number(cost.value);
+ calc=(n?'₹'+(spend/n).toFixed(2)+' per follow-on view. ':'No follow-on views. ')+(spend>2000||!n||spend/n>50?'Stop after attribution settles.':'Within the proposed cap. Review organic behavior separately.');
+ }
+ $('paid').textContent=q+' qualifying Shorts. '+(q<2?'Defer paid testing. ':'Eligible for review only. ')+calc;
+ try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(inputs.map(x=>[x.id,value(x)]))));$('status').textContent='Saved in this browser only.'}catch{$('status').textContent='Storage unavailable. Export CSV to keep results.'}
+}
+document.addEventListener('input',update);
+$('print').onclick=()=>window.print();
+$('download').onclick=()=>{
+ if(inputs.some(x=>!x.validity.valid))return alert('Correct invalid values first.');
+ let data=[header,...lineup.map((row,i)=>[...row,...fields.map((_,j)=>value($('r'+i+'f'+j))),$('v'+i).textContent]),[],['Paid spend INR','Follow-on views'],[$('cost').value,$('follow').value]];
+ let csv=data.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='fatal-flaws-seven-day-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+update();
+</script></html>

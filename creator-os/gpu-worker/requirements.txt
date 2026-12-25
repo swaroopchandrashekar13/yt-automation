@@ -1,0 +1,12 @@
+# GPU worker only (installed inside the GPU container, never in the app). Versions are a starting point.
+torch>=2.4
+diffusers>=0.35
+transformers>=4.46
+accelerate>=1.0
+sentencepiece
+ftfy
+imageio[ffmpeg]
+pillow
+runpod>=1.7          # serverless mode (handler.py)
+fastapi>=0.115       # hourly-machine mode (server.py)
+uvicorn>=0.30

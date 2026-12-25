@@ -1,0 +1,360 @@
+# Exported from Creator OS run run_67507407e9514c7f on 2026-12-23.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-tylenol-recall-of-1982-19
+channel: hard-light
+title: 'The Tylenol Recall of 1982: Pulling 31 Million Bottles'
+short_title: Why did Tylenol pull 31 million bottles?
+summary: The days in which a company had to decide whether to pull 31 million bottles
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s2
+  title: The fight to save Tylenol (Fortune, 1982)
+  url: https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/
+  accessed: '2026-12-23'
+- id: s4
+  title: Tylenol Murders 1982 (PBS NewsHour)
+  url: https://www.pbs.org/newshour/health/tylenol-murders-1982
+  accessed: '2026-12-23'
+- id: s5
+  title: Chicago Tylenol murders, Wikipedia
+  url: https://en.wikipedia.org/wiki/Chicago_Tylenol_murders
+  accessed: '2026-12-23'
+- id: s1
+  title: '''Somewhere out there we have a madman'' (UPI, Oct 9, 1982)'
+  url: https://www.upi.com/Archives/1982/10/09/Somewhere-out-there-we-have-a-madman/8111402984000/
+  accessed: '2026-12-23'
+- id: s3
+  title: Tylenol's Miracle Comeback (Time)
+  url: https://time.com/archive/6697900/tylenols-miracle-comeback/
+  accessed: '2026-12-23'
+- id: s7
+  title: Tylenol and the Legacy of J&J's James Burke, Knowledge at Wharton
+  url: https://knowledge.wharton.upenn.edu/article/tylenol-and-the-legacy-of-jjs-james-burke/
+  accessed: '2026-12-23'
+scenes:
+- kind: stat
+  value: 31 million
+  label: Tylenol bottles in circulation
+  narration: October 5, 1982. Thirty-one million bottles of Tylenol are in circulation. James Burke, the chairman,
+    has to decide whether to pull every capsule.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s5
+- kind: stat
+  value: $100 million+
+  label: retail value of the bottles a recall would reach
+  narration: Seven people in the Chicago area are dead. A nationwide recall would reach bottles with a retail value
+    of more than $100 million.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s2
+- kind: date
+  value: Oct. 5, 1982
+  label: recall day; the story starts six days earlier
+  narration: The clock is running. To understand the choice, go back six days.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: chapter
+  label: '1'
+  title: 'September 29: The First Deaths'
+  narration: 'September 29: The First Deaths.'
+- kind: date
+  value: Sept. 29, 1982
+  label: Mary Kellerman, 12, dies after one capsule
+  narration: September 29. Mary Kellerman, twelve, of Elk Grove Village, dies after taking one Extra-Strength Tylenol
+    capsule.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: text
+  text: Accounts differ on when Mary Kellerman died
+  narration: By some accounts she was hospitalized the day before. Accounts also differ on whether she was dead
+    by seven that morning.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: stat
+  value: '27'
+  label: Adam Janus's age; first thought a heart attack
+  narration: The same day, Adam Janus, twenty-seven, of Arlington Heights, dies. At first, it is thought to be a
+    heart attack.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: list
+  title: Same bottle, same home
+  items:
+  - Adam Janus, 27
+  - Stanley Janus, 25
+  - Stanley's wife Theresa, 19
+  narration: His brother Stanley, twenty-five, and Stanley's wife Theresa, nineteen, come to Adam's home. They take
+    capsules from the same bottle. They die too. Sources differ on whether Theresa died that day or two to three
+    days later.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: chapter
+  label: '2'
+  title: 'September 30: The Pattern'
+  narration: 'September 30: The Pattern.'
+- kind: list
+  title: More dead by September 30
+  items:
+  - Mary Reiner, Winfield
+  - Mary McFarland, Elmhurst
+  narration: September 30. The count rises. Mary Reiner of Winfield and Mary McFarland of Elmhurst are dead.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: stat
+  value: 7 deaths
+  label: in about three days in the Chicago area
+  narration: So is Paula Prince, a flight attendant, found dead in her Chicago apartment. Seven deaths in about
+    three days.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: stat
+  value: MC2880
+  label: lot linking the Kellerman and Janus bottles
+  narration: 'The cause is potassium cyanide, in Extra-Strength Tylenol capsules. Investigators trace the Kellerman
+    and Janus bottles to one lot: MC2880.'
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: chapter
+  label: '3'
+  title: 'October 1 to 4: The Widening Recall'
+  narration: 'October 1 to 4: The Widening Recall.'
+- kind: text
+  text: October 1 through 4.
+  narration: October 1 through 4. The recall grows. First lot MC2880, then lot 1910MD as well. About 264,400 bottles.
+  fact: true
+  sources:
+  - s1
+  - s5
+- kind: compare
+  title: Then capsules from two plants
+  items:
+  - value: Round Rock
+    label: Texas plant
+  - value: Fort Washington
+    label: Pennsylvania plant
+  narration: 'Then it grows again, to capsules made at two plants: Round Rock, Texas, and Fort Washington, Pennsylvania.'
+  fact: true
+  sources:
+  - s1
+  - s5
+- kind: text
+  text: Tainted capsules came from different lots and plants
+  narration: Tainted capsules turn up in different lots from different plants. The sixth victim's capsules came
+    from a Round Rock lot.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: text
+  text: Tampering pointed to the Chicago area, not the factory
+  narration: That points to tampering in the Chicago area, not at the factory. The company says the poisoning did
+    not happen at either plant.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: list
+  title: Public warnings
+  items:
+  - 'Chicago: avoid Tylenol'
+  - 'FDA: don''t use the capsules'
+  narration: Authorities in Chicago hold a press conference and advise the public to avoid Tylenol. The FDA warns
+    Americans not to use the capsules until the situation is clarified.
+  fact: true
+  sources:
+  - s1
+  - s5
+- kind: chapter
+  label: '4'
+  title: 'October 5: The Decision'
+  narration: 'October 5: The Decision.'
+- kind: date
+  value: Oct. 5, 1982
+  label: FDA agrees with Burke after California poisoning
+  narration: October 5. A copycat strychnine poisoning in California, as Fortune reports it. After that, the FDA
+    agrees with Burke that all capsules should be recalled.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: compare
+  title: Advice split
+  items:
+  - value: FBI
+    label: recall signals the poisoner's success
+  - value: FDA
+    label: recall brings more anxiety than relief
+  narration: Before that, the advice had split. The FBI argued a recall would signal to the poisoner that he was
+    bringing a major corporation down.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: text
+  text: FDA feared more public anxiety than relief
+  narration: The FDA feared a recall would cause more public anxiety than it relieved.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: stat
+  value: $100 million
+  label: Burke says the credo helped win this spending
+  narration: Burke says the company's credo gave him the ammunition he needed to persuade shareholders and others
+    to spend $100 million on the recall.
+  fact: true
+  sources:
+  - s7
+- kind: text
+  text: Nationwide recall of all Tylenol capsules issued
+  narration: The decision is made. A nationwide recall of all Tylenol capsules is issued.
+  fact: true
+  sources:
+  - s2
+  - s5
+- kind: stat
+  value: 3-4 months
+  label: needed to develop new packaging, per Schweiker
+  narration: Until a new package exists, Johnson and Johnson urges customers to switch to tablets. Health Secretary
+    Richard Schweiker says manufacturers will need three to four months to develop new packaging.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '5'
+  title: The Cost and the Comeback
+  narration: The Cost and the Comeback.
+- kind: compare
+  title: Cost of the recall
+  items:
+  - value: $100 million
+    label: before taxes, company estimate
+  - value: $50 million
+    label: after taxes, another account
+  narration: The company estimates the recall at about $100 million before taxes, mostly for buying bottles back
+    and shipping them for disposal. Another contemporary account says $50 million after taxes.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: compare
+  title: Share of analgesic market
+  items:
+  - value: 35%
+    label: before the poisonings
+  - value: 7-8%
+    label: after the poisonings
+  narration: Tylenol held about 35 percent of the analgesic market before the poisonings. Sales initially fell about
+    80 percent, and the share dropped to about 7 to 8 percent.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s7
+- kind: milestones
+  title: Market share recovers
+  items:
+  - value: 7-8%
+    label: after the poisonings
+  - value: 30%
+    label: by mid-1983
+  - value: 35%
+    label: by end of 1983
+  narration: It recovered to about 30 percent by mid-1983, and 35 percent by the end of 1983.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s7
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: stat
+  value: 7 dead
+  label: Chicago-area deaths from poisoned capsules
+  narration: Seven people died. Then the chairman had to choose.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s2
+  - s5
+  short_only: true
+- kind: text
+  text: Cyanide in Extra-Strength Tylenol capsules
+  narration: Seven people in the Chicago area died after taking poisoned Tylenol capsules.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s2
+  - s5
+  short_only: true
+- kind: date
+  value: Oct. 5, 1982
+  label: Burke orders every capsule recalled
+  narration: On October 5, 1982, chairman James Burke ordered every capsule recalled.
+  fact: true
+  sources:
+  - s2
+  - s5
+  - s1
+  - s4
+  short_only: true
+- kind: stat
+  value: $100 million
+  label: recall spending Burke persuaded shareholders to back
+  narration: Burke said the company's credo gave him the ammunition to persuade shareholders to spend $100 million.
+  fact: true
+  sources:
+  - s7
+  - s2
+  - s4
+  short_only: true
+- kind: stat
+  value: 31 million
+  label: bottles pulled
+  narration: About 31 million bottles were pulled.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s7
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

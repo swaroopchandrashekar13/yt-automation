@@ -1,0 +1,361 @@
+# Exported from Creator OS run run_bc5adc5e72bb4742 on 2026-12-19.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: the-gimli-glider-14
+channel: hard-light
+title: 'The Gimli Glider: Seventeen Minutes Without Fuel'
+short_title: How did a new jet run out of fuel?
+summary: An airliner out of fuel at 41,000 feet and the 17 minutes that followed
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s2
+  title: Gimli Glider (encyclopedia entry, used for its summary of the Lockwood report and related references),
+    Wikipedia
+  url: https://en.wikipedia.org/wiki/Gimli_Glider
+  accessed: '2026-12-19'
+- id: s4
+  title: 'Air Traffic Control – Gimli, Manitoba: Flight 143 account with quotes from Pearson and Quintal, Canadian
+    Forces ATC / Canadian Air Defence Museum archive'
+  url: https://www.candemuseum.org/sites/default/files/archives/rcaf-atc/other/other/other-59.html
+  accessed: '2026-12-19'
+- id: s3
+  title: Wade Nelson, The Gimli Glider (pilot's account drawing on the crew's statements and quotes)
+  url: http://www.wadenelson.com/gimli.html
+  accessed: '2026-12-19'
+- id: s5
+  title: The Gimli Glider (feature with cockpit-voice quotes and timeline), Damn Interesting
+  url: https://www.damninteresting.com/the-gimli-glider/
+  accessed: '2026-12-19'
+- id: s1
+  title: Final Report of the Board of Inquiry Investigating the circumstances of an accident to Air Canada Boeing
+    767 C-GAUN at Gimli, Manitoba on July 23, 1983 (Lockwood, 1985), FAA-hosted copy, Board of Inquiry (Canada),
+    hosted by the US FAA
+  url: https://www.faa.gov/sites/faa.gov/files/2023-10/Final%20Report%20of%20the%20Board%20of%20Inquiry.pdf
+  accessed: '2026-12-19'
+scenes:
+- kind: stat
+  value: 17 minutes
+  label: how long the jet glided with both engines dead
+  narration: Seventeen minutes. That is how long this airliner will stay in the air. Both engines are dead. A tone
+    sounds in the cockpit that neither pilot has ever heard.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s3
+  - s5
+- kind: date
+  value: 23 July 1983
+  label: Air Canada Flight 143 flies Montreal to Edmonton
+  narration: It is Air Canada Flight 143, a Boeing 767 built that year, 1983. The date is 23 July. It is flying
+    from Montreal, by way of Ottawa, to Edmonton. It carries 69 people, by one count.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: chapter
+  label: '1'
+  title: The fuel that was never there
+  narration: The fuel that was never there.
+- kind: date
+  value: 22 July
+  label: Edmonton technician disables a faulty fuel channel
+  narration: Go back one day. On 22 July, in Edmonton, a technician finds a fault in one channel of the fuel-quantity
+    indication system. The technician pulls a circuit breaker to disable it, and logs it.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: text
+  text: Channel switched back on in Montreal; gauges blank
+  narration: In Montreal, that channel is switched back on and left on. The cockpit fuel gauges are blank.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: compare
+  title: Fuel density used
+  items:
+  - value: '1.77'
+    label: 'used: pounds per litre'
+  - value: 0.803 kg/L
+    label: correct for this metric 767
+  narration: With blank gauges, fuel must be measured by dripstick, in litres, and converted to mass. The correct
+    figure for this metric 767 is about 0.803 kilograms per litre. The crew and ground staff use 1.77. That is pounds
+    per litre.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+- kind: compare
+  title: Fuel loaded
+  items:
+  - value: 4,917 litres
+    label: actually loaded
+  - value: 20,088 litres
+    label: actually needed
+  narration: The tanks already hold about 7,682 litres. The trip needs 22,300 kilograms. Because of the wrong factor,
+    about 4,917 litres goes aboard. About 20,088 litres was needed.
+  fact: true
+  sources:
+  - s2
+  - s1
+- kind: list
+  title: What the inquiry cited
+  items:
+  - No one assigned to compute fuel load
+  - Faulty fuel-quantity gauge system
+  - Unclear manual fuelling procedures
+  - Weak training in metric units
+  narration: An inquiry would later find that Air Canada had not clearly assigned who computed the fuel load. That
+    gap was left after the flight engineer role was removed. It also cited the faulty gauge system, unclear manual
+    fuelling procedures, spare-parts shortages and weak training in metric units. It recommended converting the
+    whole fleet to metric.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: chapter
+  label: '2'
+  title: A warning, then silence
+  narration: A warning, then silence.
+- kind: text
+  text: Pearson suspects a failed left-wing fuel pump
+  narration: Now the jet is in the air. By his own account, Captain Pearson first believes a left-wing fuel pump
+    has failed. He switches it off.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s4
+- kind: milestones
+  title: The diversion
+  items:
+  - value: Warning
+    label: second fuel-pressure alert sounds
+  - value: 120 miles
+    label: distance to Winnipeg
+  - value: 41,000 ft
+    label: start of descent
+  - value: 28,000 ft
+    label: descent target
+  narration: A second fuel-pressure warning follows. He judges the coincidence too great. He decides to divert to
+    Winnipeg, about 120 miles away. The crew begins to descend from 41,000 feet toward 28,000.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s4
+- kind: milestones
+  title: Both engines fail
+  items:
+  - value: First
+    label: left engine flames out
+  - value: Next
+    label: crossfeed attempted
+  - value: Then
+    label: right engine flames out
+  narration: The left engine flames out first. The crew tries crossfeeding fuel. Soon after, the right engine flames
+    out too, and the all-engines-out tone sounds.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s5
+- kind: list
+  title: What was left in the cockpit
+  items:
+  - A radio
+  - Standby instruments
+  - Ram air turbine hydraulic power
+  narration: Accounts put the double flameout between 28,000 and 35,000 feet. The glass cockpit goes dark. A radio
+    and standby instruments remain. There is no vertical speed indicator. The ram air turbine drops out and gives
+    just enough hydraulic power to move the controls.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: text
+  text: No manual had a procedure for losing both engines
+  narration: There is no checklist for this. First Officer Quintal searches the manuals and finds nothing, because
+    the emergency guide has no section on landing with both engines out.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: chapter
+  label: '3'
+  title: Winnipeg is out of reach
+  narration: Winnipeg is out of reach.
+- kind: stat
+  value: 11 to 12 ft
+  label: forward travel for every foot of height lost
+  narration: Pearson is an experienced glider pilot. He flies at about 220 knots, his best estimate of the best
+    glide speed. The jet sinks 2,000 to 2,500 feet every minute. It travels about eleven or twelve feet forward
+    for each foot it falls.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: text
+  text: Winnipeg is out of reach; Quintal proposes Gimli
+  narration: Winnipeg controllers give distance information. Quintal works the numbers with them. The jet cannot
+    reach Winnipeg.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: list
+  title: Handicaps
+  items:
+  - Transponder failed
+  - Tracked on primary radar
+  - No control tower at Gimli
+  - No fire trucks at Gimli
+  narration: The transponder has failed, so controllers follow the jet on primary radar. And the place Quintal has
+    in mind has no control tower and no fire trucks.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: chapter
+  label: '4'
+  title: Six miles out
+  narration: Six miles out.
+- kind: compare
+  title: Landing gear
+  items:
+  - value: Main gear
+    label: locked after gravity drop
+  - value: Nose gear
+    label: not fully locked
+  narration: Six miles from the runway, the crew finds that the ram air turbine will not power the landing gear.
+    Pearson orders a gravity drop. The main gear locks. The nose gear does not fully lock. Two green lights show,
+    not three.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: quote
+  text: Christ, I can almost see what clubs they are using.
+  attribution: a passenger, during the forward slip
+  narration: The jet is too high and too fast. Pearson slows to about 180 knots and uses a steep forward slip, a
+    technique from glider flying, to lose height. The slip drains more hydraulic pressure. A passenger remarks,
+    "Christ, I can almost see what clubs they are using."
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: text
+  text: A race-day crowd and a guardrail lined the runway
+  narration: Ahead is a runway in use for a race event. A guardrail runs down the middle. Crowds and cars line the
+    sides. The crew did not know the old airfield held a Family Day crowd. Quintal suspects Pearson has not seen
+    the hazards. It is too late to change course.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s5
+- kind: chapter
+  label: '5'
+  title: The turn toward Gimli
+  narration: The turn toward Gimli.
+- kind: text
+  text: Quintal knew Gimli from service there
+  narration: The decision had been Gimli, the former RCAF base Quintal knew from service there. Pearson turned the
+    jet toward it.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: stat
+  value: 69 of 69
+  label: people aboard survived the landing
+  narration: It landed at about 8:38 pm Central time. All 69 aboard survived, with about 10 minor injuries, mostly
+    on the steep rear slides.
+  fact: true
+  sources:
+  - s5
+  - s3
+  - s4
+  - s2
+- kind: stat
+  value: '1985'
+  label: both pilots receive the FAI Diploma
+  narration: Air Canada first disciplined both pilots, then reversed it on appeal. In 1985 both received the FAI
+    Diploma for Outstanding Airmanship.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s4
+- kind: end
+  narration: One decision, made in hard light. The sources are in the description.
+- kind: compare
+  items:
+  - value: Blank
+    label: cockpit fuel gauges
+  - value: Wrong
+    label: pounds-per-litre factor used
+  narration: The gauges were blank, and the arithmetic was wrong.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s3
+  short_only: true
+- kind: milestones
+  title: The gauge fault
+  items:
+  - value: Edmonton
+    label: fault channel disabled
+  - value: Montreal
+    label: channel re-enabled
+  - value: In flight
+    label: gauges still blank
+  narration: A fuel gauge fault was disabled in Edmonton, then switched back on in Montreal. The gauges stayed blank.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s3
+  short_only: true
+- kind: compare
+  title: Fuel density
+  items:
+  - value: '1.77'
+    label: 'used: pounds per litre'
+  - value: 0.803 kg/L
+    label: the right figure
+  narration: Fuel had to be measured by dripstick and converted. The crew used 1.77, pounds per litre. The right
+    figure was about 0.803 kilograms.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  short_only: true
+- kind: stat
+  value: 4,917 litres
+  label: loaded, when about 20,088 were needed
+  narration: About 4,917 litres went aboard. About 20,088 were needed.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s3
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Hard Light.

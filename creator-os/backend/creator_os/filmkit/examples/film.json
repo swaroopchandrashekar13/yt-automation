@@ -1,0 +1,77 @@
+{
+  "title": "The mistake a backup can copy",
+  "series": "Hidden Mechanics",
+  "format": "film",
+  "sources": {
+    "demo": {
+      "label": "Newton I • NASA Glenn",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "credit": "Original teaching diagram. Simplified sliding mass, no friction or spin. No NASA artwork."
+    }
+  },
+  "sound": {
+    "bed": "drone",
+    "bed_db": -22
+  },
+  "scenes": [
+    {
+      "kind": "brake",
+      "label": "Where does the ball go?",
+      "line": "When this cart stops, does the ball move forward, or roll back?",
+      "audio": "audio/1-1.wav",
+      "source": "demo",
+      "stage": "ask"
+    },
+    {
+      "kind": "brake",
+      "label": "Watch the wheels",
+      "line": "Keep your eye on the wheels. The brake slows the cart, but nothing has slowed the ball yet.",
+      "audio": "audio/1-2.wav",
+      "source": "demo",
+      "stage": "show"
+    },
+    {
+      "kind": "brake",
+      "label": "The floor moves under it",
+      "line": "From the floor, the ball keeps its speed. From the cart, it shoots forward. That difference is inertia.",
+      "audio": "audio/1-3.wav",
+      "source": "demo",
+      "stage": "explain"
+    },
+    {
+      "kind": "switch",
+      "label": "The weight keeps moving",
+      "line": "As the case slows down, a weight inside keeps moving. It squeezes a spring and touches the contact.",
+      "audio": "audio/2-2.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "switch",
+      "label": "Touch completes the path",
+      "line": "That touch completes an electrical path. When the spring pushes back, the contact opens again.",
+      "audio": "audio/2-3.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "switch",
+      "label": "First, the right way",
+      "line": "In this model the case slows down. The weight moves right and closes the gap.",
+      "audio": "audio/3-2.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "reverse",
+      "label": "Same stop. Wrong end.",
+      "line": "Turn the case around. The weight still wants to go right. This time the contact is on the left.",
+      "audio": "audio/3-3.wav",
+      "source": "demo"
+    },
+    {
+      "kind": "compare",
+      "label": "One shared mistake",
+      "line": "Copy the reversed design and you copy the problem. When you add a backup, ask what could still take both out.",
+      "audio": "audio/3-4.wav",
+      "source": "demo"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ It costs nothing to run. No paid service is called.
 
 ## Set up (once)
 
-On Windows, follow [WINDOWS.md](WINDOWS.md): one script sets up both repos.
+On Windows, follow [WINDOWS.md](WINDOWS.md): one script sets up both services.
 Elsewhere you need Python 3.11 or newer and FFmpeg (ffmpeg.org lists builds for
 Windows, Mac and Linux).
 
@@ -170,9 +170,9 @@ portal are applied here, exactly like ticks on the studio's own page, the next
 time the studio is running; Fatal Flaws ticks stay in the studio only. Remove
 the two lines to stop. Details are in `studio/portal_sync.py`.
 
-## One story format for both repos
+## One story format for both services
 
-Creator OS (ai-creator-os) researches and fact-checks; the studio renders. Its
+Creator OS (creator-os/) researches and fact-checks; the studio renders. Its
 `creator-os export-story` command, or `python -m studio make --from-creator-os`,
 turns a Creator OS run or research pack into a studio `story.yaml`. Only verified
 facts with a source come across; anything else is dropped and listed at the top

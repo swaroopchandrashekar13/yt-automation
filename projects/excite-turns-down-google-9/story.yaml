@@ -1,0 +1,475 @@
+# Exported from Creator OS run run_98f148db92224315 on 2026-12-23.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: excite-turns-down-google-9
+channel: fortune-and-folly
+title: Excite and the Search Engine It Turned Down in 1999
+short_title: What did Excite turn down in 1999?
+summary: The 1999 offer, the price, and the argument over search results
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: Excite passed up buying Google for $750,000 in 1999, Fortune
+  url: https://fortune.com/2010/09/29/excite-passed-up-buying-google-for-750000-in-1999/
+  accessed: '2026-12-23'
+- id: s2
+  title: When Google Wanted To Sell To Excite For Under $1 Million — And They Passed, TechCrunch
+  url: https://techcrunch.com/2010/09/29/google-excite/
+  accessed: '2026-12-23'
+- id: s7
+  title: Excite (web portal), Wikipedia
+  url: https://en.wikipedia.org/wiki/Excite_(web_portal)
+  accessed: '2026-12-23'
+- id: s5
+  title: Excite Inc / @Home registration statement and merger proxy (SEC filing), U.S. Securities and Exchange Commission
+    (EDGAR)
+  url: https://www.sec.gov/Archives/edgar/data/1020620/000089161899001816/0000891618-99-001816.txt
+  accessed: '2026-12-23'
+- id: s9
+  title: '@Home Network, Wikipedia'
+  url: https://en.wikipedia.org/wiki/@Home_Network
+  accessed: '2026-12-23'
+- id: s4
+  title: 'Internet History Podcast: George Bell interview'
+  url: https://www.internethistorypodcast.com/?p=947
+  accessed: '2026-12-23'
+- id: s3
+  title: 'Dotcom Bubble CEO: Why I passed on buying Google, CNBC'
+  url: https://www.cnbc.com/2015/03/02/dotcom-bubble-ceo-why-i-passed-on-buying-google.html
+  accessed: '2026-12-23'
+scenes:
+- kind: stat
+  value: $1 million
+  label: reported price for Google's search engine, 1999
+  narration: One million dollars. That was the reported price in 1999, when Larry Page and Sergey Brin offered to
+    sell their search engine to Excite. Nobody signed for it, because Excite declined.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: date
+  value: '2010'
+  label: Vinod Khosla describes the offer at a conference
+  narration: Vinod Khosla, who was then a partner at Kleiner Perkins, described it at a 2010 conference. He said
+    Google was willing to sell for under a million dollars, but Excite did not want to buy it.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s7
+- kind: compare
+  items:
+  - value: $6.7 billion
+    label: merger announced
+  - value: Under $1 million
+    label: search engine offer refused
+  narration: 'In the same year, Excite was part of a merger announced at about $6.7 billion. This account sets two
+    numbers side by side: a price under a million dollars that was refused, and a price in the billions that was
+    announced.'
+  fact: true
+  sources:
+  - s5
+  - s7
+  - s1
+  - s2
+- kind: text
+  text: Every claim marked where the record ends
+  narration: The record is thinner than the legend, so we will mark carefully where it stops.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 1
+  title: Excite in 1999
+  narration: Excite in 1999.
+- kind: date
+  value: January 1999
+  label: Excite and @Home announce an all-stock merger
+  narration: Start with the company doing the refusing. In January 1999, Excite and @Home announced an all-stock
+    merger, valued at about $6.7 billion.
+  fact: true
+  sources:
+  - s5
+  - s7
+- kind: stat
+  value: $6,698,653,753
+  label: aggregate offering value in the merger registration
+  narration: The registration for the deal put the aggregate offering value at $6,698,653,753. That figure rested
+    on an Excite share price of $117.6875 on April 20, 1999.
+  fact: true
+  sources:
+  - s5
+  - s7
+- kind: compare
+  title: '@Home shares per Excite share'
+  items:
+  - value: '1.041902'
+    label: before @Home's two-for-one split
+  - value: '2.083804'
+    label: after @Home's two-for-one split
+  narration: Each Excite share was to convert into 1.041902 shares of @Home Series A stock before @Home's two-for-one
+    split, or 2.083804 shares after it.
+  fact: true
+  sources:
+  - s5
+- kind: compare
+  title: Former Excite holders in @Home
+  items:
+  - value: 31.4%
+    label: of the common stock
+  - value: 17.8%
+    label: of the voting power
+  narration: Former Excite holders would own about 31.4% of @Home's common stock. They would hold only 17.8% of
+    its voting power. Nearly a third of the shares carried under a fifth of the votes.
+  fact: true
+  sources:
+  - s5
+- kind: stat
+  value: 15 million
+  label: unique consumers a month across Excite's two sites
+  narration: Excite described itself as attracting over 15 million unique consumers a month through its two sites.
+    It claimed brand recognition among more than 50 million Americans, and it had been founded in 1994.
+  fact: true
+  sources:
+  - s5
+- kind: date
+  value: 19 Dec 1998
+  label: Jermoluk and Bell meet; merger talks begin
+  narration: Both Excite and @Home were backed by Kleiner Perkins. Merger talks began after a December 19, 1998
+    meeting between Thomas Jermoluk of @Home and George Bell of Excite.
+  fact: true
+  sources:
+  - s7
+  - s9
+- kind: stat
+  value: $5.5–6 billion
+  label: reported earlier Excite talks with Yahoo
+  narration: Excite had reportedly also held earlier talks with Yahoo, at roughly $5.5 to $6 billion. This was a
+    company negotiating in billions.
+  fact: true
+  sources:
+  - s7
+  - s9
+- kind: compare
+  items:
+  - value: $6.7 billion
+    label: merger value
+  - value: About $1 million
+    label: search engine offer
+  narration: Hold those numbers in mind. They show how small a sum under a million dollars looked beside the rest
+    of the table.
+  fact: true
+  sources:
+  - s5
+  - s7
+  - s1
+  - s2
+- kind: chapter
+  label: Entry 2
+  title: The offer
+  narration: The offer.
+- kind: stat
+  value: $1 million
+  label: reported price Page and Brin offered to Excite
+  narration: Now the small deal. Page and Brin reportedly offered the search engine to Excite for about $1 million,
+    and the offer was declined.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: milestones
+  title: The asking price
+  items:
+  - value: $1 million
+    label: first ask
+  - value: $750,000
+    label: after Khosla negotiates it down
+  - value: Declined
+    label: Bell still says no
+  narration: Khosla, then a Kleiner Perkins partner, negotiated their asking price down from $1 million to $750,000.
+    Excite CEO George Bell still turned it down.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s7
+- kind: stat
+  value: $750,000
+  label: cash Page wanted, plus about 1% of Excite
+  narration: Bell has given his own account of the terms. He said Page wanted about $750,000 in cash plus something
+    like 1% of Excite.
+  fact: true
+  sources:
+  - s4
+- kind: quote
+  text: really ok
+  attribution: George Bell, on the economics of Page's terms
+  narration: 'Remember the shape of the offer: cash, plus a stake of about 1% of Excite. Bell felt those terms were
+    ''really ok'' economically. So the person who refused described the economics as acceptable.'
+  fact: true
+  sources:
+  - s4
+- kind: compare
+  items:
+  - value: $6.7 billion
+    label: deal announced
+  - value: $750,000
+    label: offer turned down
+  narration: Put the two figures together. A deal of about $6.7 billion was announced, while an offer of $750,000
+    was turned down.
+  fact: true
+  sources:
+  - s5
+  - s7
+  - s1
+  - s2
+- kind: chapter
+  label: Entry 3
+  title: Why Excite said no
+  narration: Why Excite said no.
+- kind: text
+  text: 'Khosla: Excite did not want to buy it'
+  narration: Why did Excite say no? The documented answer is short. Khosla said Excite did not want to buy it.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: Bell's account gives no price objection
+  narration: Bell's account does not supply a price objection. He described the money as acceptable, and the record
+    here gives no further reason.
+  fact: true
+  sources:
+  - s4
+- kind: list
+  title: Terms as Bell remembered them
+  items:
+  - About $750,000 in cash
+  - Something like 1% of Excite
+  narration: The terms, as Bell remembered them, were cash of about $750,000 and something like 1% of Excite. Khosla
+    had already pushed the price down once.
+  fact: true
+  sources:
+  - s4
+  - s1
+  - s2
+  - s7
+- kind: text
+  text: The outcome is shared; the reasoning is unproven
+  narration: None of this proves what Excite's reasoning was. It shows only the outcome, which every account shares.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: compare
+  title: Bell's 2015 recollection, plus 1%
+  items:
+  - value: $250,000
+    label: Bell's low figure
+  - value: $500,000
+    label: Bell's high figure
+  narration: Memory complicates the figures. In a 2015 TV interview, Bell recalled the asking price as $250,000
+    to $500,000 plus 1% of Excite.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: milestones
+  title: Recollections of the asking price
+  items:
+  - value: $250,000
+    label: low end, Bell in 2015
+  - value: $750,000
+    label: reported elsewhere
+  - value: $1 million
+    label: high end reported
+  narration: Other reports give $750,000 to $1 million. So the sum is disputed, with recollections ranging from
+    $250,000 to $1 million.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+  - s1
+  - s7
+- kind: compare
+  items:
+  - value: $250,000
+    label: low end of the range
+  - value: $1 million
+    label: high end of the range
+  narration: 'The low end of that range is a quarter of the high end. Each version has the same result: a small
+    price, and a refusal.'
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: chapter
+  label: Entry 4
+  title: What we can't know
+  narration: What we can't know.
+- kind: text
+  text: No single agreed price
+  narration: Here is what cannot be established. The record gives no single agreed price, and no account of the
+    conversation itself.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: milestones
+  title: Memories, years afterward
+  items:
+  - value: '1999'
+    label: the events
+  - value: '2010'
+    label: Khosla's account
+  - value: '2015'
+    label: Bell's interview
+  narration: Khosla's account was given at a 2010 conference. Bell's came in a 2015 interview. Both were memories
+    of events from 1999, years afterward.
+  fact: true
+  sources:
+  - s2
+  - s3
+  - s4
+  - s1
+- kind: text
+  text: No signed price to check memories against
+  narration: Because the deal was never made, there is no signed price to check either memory against.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s2
+- kind: stat
+  value: $117.6875
+  label: Excite share price on April 20, 1999
+  narration: 'The figures we can fix are the merger''s: $6,698,653,753, on a share price of $117.6875.'
+  fact: true
+  sources:
+  - s5
+  - s7
+- kind: text
+  text: No value for what the search engine became
+  narration: The figure we cannot fix is the one that matters for this account. The record here gives no value for
+    what the search engine later became, and no loss figure for Excite.
+  fact: true
+  sources:
+  - s2
+- kind: chapter
+  label: Entry 5
+  title: Closing the account
+  narration: Closing the account.
+- kind: date
+  value: '1999'
+  label: the offer is made and declined
+  narration: Close the account, then, with what is documented.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: list
+  title: Price asked
+  items:
+  - About $1 million
+  - $750,000 after negotiation
+  - $250,000–$500,000 plus 1% (Bell)
+  narration: 'Price asked: about $1 million, negotiated down to $750,000, or remembered by Bell as $250,000 to $500,000
+    plus 1% of Excite.'
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s7
+  - s4
+  - s3
+- kind: text
+  text: 'Price paid: nothing.'
+  narration: 'Price paid: nothing. Excite did not buy, and Bell turned it down even after Khosla lowered the ask.'
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s7
+- kind: stat
+  value: 31.4%
+  label: of @Home common stock for former Excite holders
+  narration: Alongside it stood a merger announced at about $6.7 billion, in which former Excite holders would own
+    31.4% of @Home's common stock.
+  fact: true
+  sources:
+  - s5
+  - s7
+- kind: text
+  text: No final figure can be stated from the record
+  narration: 'Final figure lost: it cannot be stated from the record. We have only the price that was refused, under
+    a million dollars.'
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: The record names no one who lost money
+  narration: Who paid? The record here names no one who lost money, and we will not invent one.
+  fact: true
+  sources:
+  - s2
+- kind: list
+  title: What Excite could have had
+  items:
+  - A search engine
+  - For about $750,000 in cash
+  - Plus something like 1% of Excite
+  narration: 'The one assumption that failed sat in the refusal itself: that Excite was better off without a search
+    engine it could have had for about $750,000 in cash and something like 1% of the company.'
+  fact: true
+  sources:
+  - s4
+  - s2
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: text
+  text: A search engine, for under a million dollars
+  narration: A search engine, for under a million dollars.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: stat
+  value: $1 million
+  label: reported ask for the search engine, 1999
+  narration: In 1999, Larry Page and Sergey Brin reportedly offered their search engine to Excite for about $1 million.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: date
+  value: '2010'
+  label: Khosla says Excite did not want to buy it
+  narration: Vinod Khosla later said Google was willing to sell for under a million dollars, but Excite did not
+    want to buy it.
+  fact: true
+  sources:
+  - s2
+  - s1
+  short_only: true
+- kind: date
+  value: '1999'
+  label: the offer is declined and nothing is signed
+  narration: Nobody signed. The offer was declined.
+  fact: true
+  sources:
+  - s1
+  - s2
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

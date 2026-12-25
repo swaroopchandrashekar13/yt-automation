@@ -1,0 +1,50 @@
+{
+  "title": "Where does the ball go?",
+  "series": "Hidden Mechanics",
+  "format": "short",
+  "sources": {
+    "demo": {
+      "label": "Newton I • NASA Glenn",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/",
+      "credit": "Original teaching diagram. Simplified sliding mass, no friction or spin. No NASA artwork."
+    }
+  },
+  "episode": 1,
+  "sound": {
+    "bed": "pulse",
+    "bed_db": -22
+  },
+  "scenes": [
+    {
+      "kind": "brake",
+      "label": "Where does the ball go?",
+      "line": "When this cart stops, does the ball move forward, or roll back?",
+      "audio": "audio/1-1.wav",
+      "source": "demo",
+      "stage": "ask"
+    },
+    {
+      "kind": "brake",
+      "label": "Watch the wheels",
+      "line": "Keep your eye on the wheels. The brake slows the cart, but nothing has slowed the ball yet.",
+      "audio": "audio/1-2.wav",
+      "source": "demo",
+      "stage": "show"
+    },
+    {
+      "kind": "brake",
+      "label": "The floor moves under it",
+      "line": "From the floor, the ball keeps its speed. From the cart, it shoots forward. That difference is inertia.",
+      "audio": "audio/1-3.wav",
+      "source": "demo",
+      "stage": "explain"
+    },
+    {
+      "kind": "switch",
+      "label": "Can motion start a timer?",
+      "line": "Now put that idea inside a tiny switch. Could it start a timer on a spacecraft?",
+      "audio": "audio/1-4.wav",
+      "source": "demo"
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+# Exported from Creator OS run run_f21cf3bcd20d4dad on 2026-12-19.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: john-law-s-mississippi-company-4
+channel: fortune-and-folly
+title: 'John Law''s Mississippi Company: Paper, Shares and Coin'
+short_title: What did a Mississippi Company share cost?
+summary: How one man came to run France's money and what happened when people asked for coins
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: John Law of Lauriston (A. W. Wiston-Glynn, 1907), Project Gutenberg text
+  url: https://gutenberg.org/cache/epub/63453/pg63453-images.html
+  accessed: '2026-12-19'
+- id: s2
+  title: The Rise and Fall of John Law, The Historic New Orleans Collection
+  url: https://hnoc.org/publishing/first-draft/the-rise-and-fall-of-john-law
+  accessed: '2026-12-19'
+- id: s4
+  title: 'John Law and the Mississippi Bubble: 1718-1720, Mississippi Department of Archives and History'
+  url: https://mshistory.mdah.ms.gov/issue/john-law-and-the-mississippi-bubble-1718-1720
+  accessed: '2026-12-19'
+- id: s5
+  title: John Law's System (AEA Papers and Proceedings, 2007), American Economic Association (F. Velde)
+  url: https://www.aeaweb.org/annual_mtg_papers/2007/0106_1015_1204.pdf
+  accessed: '2026-12-19'
+- id: s3
+  title: Financial Collapse of the John Law System, EBSCO Research Starters
+  url: https://www.ebsco.com/research-starters/history/financial-collapse-john-law-system
+  accessed: '2026-12-19'
+scenes:
+- kind: stat
+  value: +1,900%
+  label: rise in a share's price in under a year
+  narration: In January 1719, one share in John Law's company cost about 500 livres. By December 1719, the same
+    share cost about 10,000 livres. That is a rise of roughly 1,900 percent in under a year. The peak is dated to
+    early 1720, and some accounts give higher figures still.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: compare
+  title: One share, 1719
+  items:
+  - value: 500 livres
+    label: price in January 1719
+  - value: 10,000 livres
+    label: price in December 1719
+  narration: Put plainly, a buyer who paid 500 livres in January held something priced at twenty times that sum
+    eleven months later. On paper, that is a fortune made while doing nothing.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: milestones
+  title: Velde's dating of the System
+  items:
+  - value: May 1716
+    label: Law founds his first company
+  - value: Dec 1720
+    label: Law leaves France
+  narration: The economic historian Velde describes Law's System as running from the founding of his first company
+    in May 1716 to his departure from France in December 1720. He describes it as private-company shares whose price
+    Law first boosted, and then pegged above market in bank notes.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: What happens when paper holders ask for coin?
+  narration: This account follows that period in order. It asks how one man came to run the money of France, and
+    what happened when people holding his paper wanted coin instead.
+  fact: true
+  sources:
+  - s5
+  - s1
+  - s4
+- kind: chapter
+  label: Entry 1
+  title: A bank that promised coin
+  narration: A bank that promised coin.
+- kind: date
+  value: 2 May 1716
+  label: letters patent set up the Banque Générale
+  narration: The story starts with a bank, not a share. Law's Banque Générale was set up by letters patent dated
+    2 May 1716. A royal edict of the same year gave it the privilege of issuing banknotes.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: text
+  text: Notes promised coin of the day's weight and standard
+  narration: Those notes were promises to pay in coin of the weight and standard of the day of issue. That promise
+    was the guarantee. It is the reason people were willing to hold paper at all.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: The promise of coin is what made paper trusted
+  narration: Keep that promise in mind. Everything that follows tests it.
+  fact: true
+  sources:
+  - s1
+- kind: date
+  value: 4 Dec 1718
+  label: the bank is proclaimed a Royal Bank
+  narration: On 4 December 1718, the bank was proclaimed a Royal Bank, effective 1 January 1719. Shareholders were
+    reimbursed in specie. Notes in circulation then totalled about 59 million livres.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: stat
+  value: 59 million
+  label: livres of notes in circulation at the Royal Bank
+  narration: So the private owners were paid back in coin, and what remained was a Royal Bank with about 59 million
+    livres of paper outstanding. That is the first figure in the account.
+  fact: true
+  sources:
+  - s1
+  - s3
+- kind: chapter
+  label: Entry 2
+  title: Louisiana and the share mania
+  narration: Louisiana and the share mania.
+- kind: list
+  title: The 1717 share offering
+  items:
+  - Company of the West, August 1717
+  - Took over Crozat's Louisiana charter
+  - Bought only with billets d'état
+  narration: In August 1717, Law's Company of the West took over Crozat's Louisiana charter. Shares in the 1717
+    offering could only be bought with state notes, called billets d'état. The company charged 4 percent interest
+    on those notes.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: text
+  text: So the first buyers did not pay in coin.
+  narration: So the first buyers did not pay in coin. They paid in government paper, and the company took that paper
+    in exchange for a stake in Louisiana.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: list
+  title: Absorbed in 1719
+  items:
+  - East Indies company
+  - China company
+  - Africa company
+  - Senegal company
+  narration: In 1719, the company absorbed the East Indies, China, Africa and Senegal companies, and became the
+    Company of the Indies. In October 1719, it also bought the right to collect most French taxes.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: milestones
+  title: The company in 1719
+  items:
+  - value: 500 livres
+    label: share price, January
+  - value: Oct 1719
+    label: right to collect most French taxes
+  - value: 10,000 livres
+    label: share price, December
+  narration: By then, one company held a Louisiana charter, four absorbed companies and the right to collect most
+    of the country's taxes. In that same year, its share price went from about 500 livres to about 10,000.
+  fact: true
+  sources:
+  - s2
+  - s4
+  - s1
+- kind: chapter
+  label: Entry 3
+  title: Controller-General and the coin limits
+  narration: Controller-General and the coin limits.
+- kind: date
+  value: 5 Jan 1720
+  label: Law becomes Controller-General of Finance
+  narration: On 17 September 1719, at Melun, Law abjured Protestantism. On 5 January 1720, he became Controller-General
+    of Finance, replacing D'Argenson. The record gives the dates, not his reasons, so we will not guess at them.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: text
+  text: Bank, company and finance office in one man's hands
+  narration: From that day, the man behind the bank and the company held the office that ran the finances of France.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: compare
+  title: Edict limits on coin
+  items:
+  - value: 300 livres
+    label: gold cap per payment
+  - value: 10 livres
+    label: silver cap per payment
+  narration: An edict then changed how people could pay. Payments above 100 livres had to be made in paper. Specie
+    payments were capped at 300 livres in gold and 10 livres in silver, though one other account puts the gold figure
+    at 100.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: compare
+  title: Paper versus coin
+  items:
+  - value: Payable in coin
+    label: the promise of 1716
+  - value: Paper required
+    label: for payments above 100 livres
+  narration: Set that beside the promise of 1716. The notes were meant to be payable in coin. Now the law required
+    paper for larger payments and limited how much coin could change hands.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: chapter
+  label: Entry 4
+  title: What the peg demanded
+  narration: What the peg demanded.
+- kind: text
+  text: Share price pegged above market, in bank notes
+  narration: Velde's description explains the pressure. The share price was first boosted, then pegged above market
+    in bank notes. A price held up that way depends on the notes being accepted.
+  fact: true
+  sources:
+  - s5
+- kind: text
+  text: Notes promised coin, but the rules limited coin
+  narration: The notes still carried the promise of coin, and the shares were priced in those notes. Meanwhile the
+    rules limited coin. The title of this account asks what happens when people ask for coins, and that gap is where
+    the answer sits.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s5
+- kind: compare
+  title: The holder at the peak
+  items:
+  - value: 10,000 livres
+    label: value of one share
+  - value: 300 livres
+    label: gold allowed in one specie payment
+  narration: Consider the holder at the peak. A share worth about 10,000 livres was a claim far larger than the
+    300 livres in gold the edict allowed in a single payment in specie. The paper was big. The coin allowed was
+    small.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: chapter
+  label: Entry 5
+  title: Flight, ruin and the closing account
+  narration: Flight, ruin and the closing account.
+- kind: date
+  value: December 1720
+  label: Law leaves France
+  narration: In December 1720, Law left France. On Velde's dating, that ends the System that began in May 1716 with
+    his first company.
+  fact: true
+  sources:
+  - s5
+- kind: date
+  value: 21 March 1729
+  label: Law dies in Venice
+  narration: Law died in Venice on 21 March 1729, of pneumonia in one account. The same account says the Louisiana
+    colony continued under the company, which kept its Louisiana monopoly until 1731.
+  fact: true
+  sources:
+  - s1
+  - s2
+- kind: text
+  text: Now close the account.
+  narration: Now close the account. The bank began with about 59 million livres of notes in circulation. The share
+    rose from about 500 livres to about 10,000. And coin payments were capped at 300 livres in gold, or 100 on one
+    reckoning.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s2
+  - s4
+- kind: text
+  text: By 1720 an edict had to require paper be accepted
+  narration: 'No total loss is given in the material here, so we will not invent one. What the figures do show is
+    the assumption that failed: that paper would be held as good as coin. By 1720 an edict was needed to require
+    it.'
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: end
+  narration: The account is closed. That was Fortune and Folly. You can check every figure in the description.
+- kind: compare
+  title: One share
+  items:
+  - value: 500 livres
+    label: January 1719
+  - value: 10,000 livres
+    label: December 1719
+  narration: Five hundred livres in January. Ten thousand by December.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  short_only: true
+- kind: stat
+  value: 500 livres
+  label: price of a share in January 1719
+  narration: In January 1719, a share in John Law's company sold for about 500 livres.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  short_only: true
+- kind: stat
+  value: 10,000 livres
+  label: price of a share by December 1719
+  narration: By December 1719 it sold for about 10,000. That is a rise of roughly 1,900 percent in under a year.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  short_only: true
+- kind: date
+  value: Early 1720
+  label: the dated peak of the share price
+  narration: The peak is dated to early 1720, and some accounts give higher figures still.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on Fortune and Folly.

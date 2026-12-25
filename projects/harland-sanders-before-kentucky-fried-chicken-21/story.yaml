@@ -1,0 +1,656 @@
+# Exported from Creator OS run run_a4126571245b4ae5 on 2026-12-18.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: harland-sanders-before-kentucky-fried-chicken-21
+channel: the-unseen-years
+title: Harland Sanders Before Kentucky Fried Chicken, 1890 to 1956
+short_title: Why Was There a Motel Room Inside This Cafe?
+summary: Four decades of jobs, a service station in Corbin, and starting again in his sixties when the road moved
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s1
+  title: 'Guideposts Classics: Colonel Harland Sanders on Life After 65 (first-person article, originally published
+    August 1969)'
+  url: https://guideposts.org/articles/positive-living/health-and-wellness/living-longer-living-better/guideposts-classics-colonel-harland-sanders-on-life-after-65/
+  accessed: '2026-12-18'
+- id: s2
+  title: Colonel Sanders (history and biography entry), Encyclopedia.com
+  url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/colonel-sanders
+  accessed: '2026-12-18'
+- id: s6
+  title: Barely a nugget of truth in Colonel Sanders rags-to-riches meme (quotes the autobiography with page numbers),
+    AAP FactCheck
+  url: https://aap.com.au/factcheck/barely-a-nugget-of-truth-in-colonel-sanders-rags-to-riches-meme/
+  accessed: '2026-12-18'
+- id: s3
+  title: Sanders, Harland David ("Colonel"), Encyclopedia.com
+  url: https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/sanders-harland-david-colonel
+  accessed: '2026-12-18'
+- id: s4
+  title: Sanders, Colonel (business biography entry), Encyclopedia.com
+  url: https://www.encyclopedia.com/education/economics-magazines/sanders-colonel
+  accessed: '2026-12-18'
+- id: s14
+  title: The Colonel, by John Ed Pearce, 1982, p. 51 (located through the Mental Floss article's citation; page
+    not opened), Doubleday, via Internet Archive
+  url: https://archive.org/details/colonelcaptiva00pear/page/51/mode/2up?q=%22matt+stewart%22
+  accessed: '2026-12-18'
+- id: s12
+  title: 'Fast Feud: When Colonel Sanders Shot a Rival Gas Station Owner, Mental Floss'
+  url: https://www.mentalfloss.com/food/kfc-colonel-sanders-shoot-out
+  accessed: '2026-12-18'
+- id: s5
+  title: Col. Harland Sanders Autobiography (online copy; consulted through search excerpts, full text not opened),
+    vdocument.in (document host)
+  url: https://vdocument.in/col-harland-sanders-autobiography.html
+  accessed: '2026-12-18'
+- id: s8
+  title: Harland Sanders Cafe and Museum (site timeline), Corbin Tourism
+  url: https://corbinkytourism.com/activities/harland-sanders-cafe-and-museum/
+  accessed: '2026-12-18'
+- id: s11
+  title: Colonel Sanders and the American Dream, by Josh Ozersky (online copy; consulted through search excerpts,
+    full text not opened), University of Texas Press
+  url: https://dokumen.pub/colonel-sanders-and-the-american-dream-9780292737204.html
+  accessed: '2026-12-18'
+- id: s13
+  title: Newspaper page on the sentencing of Stewart for the killing of Robert Gibson (located through the Mental
+    Floss article's citation; page image not opened), Newspapers.com
+  url: https://www.newspapers.com/image/683157300/?terms=%22stewart%22%20%22trial%22%20%22robert%20gibson%22&match=1
+  accessed: '2026-12-18'
+- id: s16
+  title: 'IHB: "Colonel" Harland Sanders (marker page with annotations; consulted through search excerpts), Indiana
+    Historical Bureau'
+  url: https://secure.in.gov/history/state-historical-markers/find-a-marker/find-historical-markers-by-county/indiana-historical-markers-by-county/colonel-harland-sanders/
+  accessed: '2026-12-18'
+- id: s17
+  title: 'Cooked Books: Adventures in Good Eating (quotes the 1939 edition)'
+  url: http://cookedbooks.blogspot.com/2009/08/adventures-in-good-eating.html
+  accessed: '2026-12-18'
+- id: s18
+  title: Hungry Flames Consume Sanders Cafe, November 24, 1939, Part 2, History with a Bottom Line
+  url: https://historywithabottomline.substack.com/p/harland-sanders-tourist-palace-of
+  accessed: '2026-12-18'
+- id: s10
+  title: Birthplace of Kentucky Fried Chicken, Corbin, Kentucky, Roadside America
+  url: https://www.roadsideamerica.com/story/11449
+  accessed: '2026-12-18'
+- id: s9
+  title: Sanders Court and Cafe, linen postcard, item 2007214_023 (consulted through search excerpts of the catalogue
+    record), Hagley Museum and Library
+  url: https://digital.hagley.org/2007214_023
+  accessed: '2026-12-18'
+scenes:
+- kind: stat
+  value: $105
+  label: his first Social Security check, by his own account
+  narration: It is 1956, and a man of sixty-five has received his first Social Security check. By his own account,
+    it is for $105.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s6
+  - s3
+  - s4
+- kind: quote
+  text: That won't go very far.
+  attribution: Harland Sanders, on his first check, 1956
+  narration: His reaction, as he told it, was five words long. "That won't go very far."
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s6
+- kind: stat
+  value: $75,000
+  label: auction price of his Corbin property, 1956
+  narration: This was also the year his property in Corbin, Kentucky, went to auction.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s6
+- kind: list
+  title: Before the fried chicken
+  items:
+  - Farmhand
+  - Streetcar conductor
+  - Gas-lamp company backer
+  - Service station operator
+  narration: His name was Harland Sanders, and it would come to be known for Kentucky Fried Chicken. Before that
+    came farm work, streetcars, gas lamps, and a service station on Route 25.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s3
+  - s14
+  - s12
+- kind: chapter
+  label: Part 1
+  title: 'Two Dollars a Month: The First Jobs'
+  narration: 'Two Dollars a Month: The First Jobs.'
+- kind: date
+  value: Sept 9, 1890
+  label: Sanders is born at or near Henryville, Indiana
+  narration: Go back to September 9, 1890. Harland Sanders was born that day, at or near Henryville, Indiana.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+- kind: stat
+  value: Age 5 or 6
+  label: when Harland lost his father
+  narration: He was five or six years old when his father died, which places the loss somewhere between 1895 and
+    1897.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+- kind: stat
+  value: $2 a month
+  label: his pay for clearing woods at age ten
+  narration: Paid work came early. Around 1901, at the age of ten, he was clearing woods for $2 a month.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: By his own account, out of his first job at age ten
+  narration: By his own account, he lost that position. It was his first job, and so also the first one to end badly.
+  fact: true
+  sources:
+  - s1
+- kind: stat
+  value: Sixth grade
+  label: the last school year he completed
+  narration: School finished early too. He left after the sixth grade, or partway through the seventh, and worked
+    as a farmhand.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: compare
+  title: His monthly pay
+  items:
+  - value: $2
+    label: a month for clearing woods
+  - value: About $15
+    label: a month as a farmhand
+  narration: The farm paid about $15 a month, more than seven times what the woods had paid. One account adds that
+    room and board were included.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: chapter
+  label: Part 2
+  title: Streetcars, a Ferry and Lamps
+  narration: Streetcars, a Ferry and Lamps.
+- kind: text
+  text: Streetcar conductor first, soldier by 1906
+  narration: The next job was in a town, and it moved. In New Albany, Indiana, Sanders worked as a streetcar conductor.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: date
+  value: '1906'
+  label: Sanders joins the U.S. Army while underage
+  narration: Then, in 1906, he joined the U.S. Army. He was fifteen or sixteen, and officially too young to be there.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+- kind: compare
+  title: Sanders's Army service, from 1906
+  items:
+  - value: Four months
+    label: the shortest length given
+  - value: A year
+    label: the longest length given
+  narration: His time in uniform was short, lasting somewhere between four months and a year.
+  fact: true
+  sources:
+  - s2
+  - s3
+- kind: list
+  title: Sanders tries business
+  items:
+  - Selling insurance in Jeffersonville
+  - Helping start an Ohio River ferry company
+  narration: Later came Jeffersonville, Indiana, where he sold insurance. He also helped start a ferry company on
+    the Ohio River.
+  fact: true
+  sources:
+  - s2
+- kind: text
+  text: He backed gas lamps as electricity was spreading
+  narration: After the ferry, he backed a company that manufactured gas lamps. As a business, it had one serious
+    difficulty, which was electricity.
+  fact: true
+  sources:
+  - s2
+- kind: compare
+  title: Old light, new light
+  items:
+  - value: Gas lamps
+    label: made by the company Sanders backed
+  - value: Electricity
+    label: the power that made them obsolete
+  narration: Electric power spread, and the lamp company was obsolete.
+  fact: true
+  sources:
+  - s2
+- kind: stat
+  value: '7'
+  label: lines of work before his first restaurant
+  narration: Count them up. Woods, farm, streetcar, army, insurance, ferry, lamps. That is seven lines of work,
+    and not one of them involved a restaurant.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s3
+- kind: chapter
+  label: Part 3
+  title: The Station on Route 25
+  narration: The Station on Route 25.
+- kind: text
+  text: The Depression cost him an earlier station job
+  narration: There had been a service station job as well, until the Depression ended it.
+  fact: true
+  sources:
+  - s1
+  - s3
+  - s5
+  - s8
+- kind: date
+  value: 1929 or 1930
+  label: Sanders arrives in Corbin, Kentucky, aged about 39
+  narration: So in 1929 or 1930, at about thirty-nine, Sanders arrived in Corbin, Kentucky, where there was another
+    station to run.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s8
+- kind: compare
+  title: The deal on the Corbin station
+  items:
+  - value: No rent
+    label: for the station or the family's quarters
+  - value: One cent
+    label: Shell's surcharge per gallon, by one account
+  narration: The terms were unusual. He paid no rent on the station, or on the living quarters behind it that housed
+    his family. By one account, Shell added a one-cent surcharge to each gallon instead.
+  fact: true
+  sources:
+  - s5
+  - s11
+- kind: stat
+  value: 6 chairs
+  label: 'at one table: his entire first restaurant in Corbin'
+  narration: His first restaurant in Corbin was at that station, and it was not hard to describe. It was one dining
+    table with six chairs.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s8
+- kind: list
+  title: The Route 25 sign feud
+  items:
+  - Harland Sanders put the sign up
+  - Matt Stewart painted over it
+  narration: Drivers still had to find the place. Sanders put up a roadside sign to steer Route 25 traffic his way,
+    and a rival station operator named Matt Stewart painted over it.
+  fact: true
+  sources:
+  - s14
+  - s12
+- kind: date
+  value: May 7, 1931
+  label: a shootout kills Shell manager Robert Gibson
+  narration: The two men were feuding. Then, on May 7, 1931, came something far more serious than paint. A shootout
+    killed Robert Gibson, a district manager for Shell.
+  fact: true
+  sources:
+  - s14
+  - s12
+  - s13
+- kind: stat
+  value: 18 years
+  label: Matt Stewart's sentence for murder
+  narration: Stewart was later convicted of murder and sentenced to eighteen years.
+  fact: true
+  sources:
+  - s13
+  - s12
+- kind: compare
+  title: The Corbin restaurant grows
+  items:
+  - value: 6 chairs
+    label: around one table at the start
+  - value: 142 seats
+    label: after the restaurant expanded
+  narration: The restaurant went on. The six chairs would eventually become 142 seats.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s8
+- kind: chapter
+  label: Part 4
+  title: Fire, Rebuilding and the Model Room
+  narration: Fire, Rebuilding and the Model Room.
+- kind: quote
+  text: a very good place to stop en route to Cumberland Falls and the Great Smokies
+  attribution: A national restaurant guide, 1939 edition
+  narration: By 1939, the Corbin business had been noticed. That year's edition of a national restaurant guide called
+    it "a very good place to stop en route to Cumberland Falls and the Great Smokies."
+  fact: true
+  sources:
+  - s16
+  - s17
+- kind: stat
+  value: 8 to 9 minutes
+  label: approximate frying time in his pressure cooker
+  narration: In the same year, Sanders began frying chicken in a pressure cooker. It cut the cooking time to about
+    eight or nine minutes.
+  fact: true
+  sources:
+  - s2
+  - s4
+- kind: date
+  value: Nov 24, 1939
+  label: fire destroys the cafe, by one local history's date
+  narration: And in the same year, the cafe burned down. One account gives the date as November 24.
+  fact: true
+  sources:
+  - s8
+  - s18
+- kind: compare
+  title: Sanders's year, 1939
+  items:
+  - value: Gained
+    label: a listing in a national restaurant guide
+  - value: Lost
+    label: the Corbin cafe, destroyed by fire
+  narration: So 1939 gave him a national recommendation, and then took away the cafe.
+  fact: true
+  sources:
+  - s16
+  - s17
+  - s8
+  - s18
+- kind: date
+  value: '1940'
+  label: the new cafe includes a full-size model motel room
+  narration: In 1940 there was a new one, with a feature few diners would have expected. Between the dining room
+    and the ladies' room stood a full-size model of a motel room.
+  fact: true
+  sources:
+  - s8
+  - s10
+- kind: text
+  text: A showroom to turn diners into overnight guests
+  narration: Its purpose was to persuade people who had stopped for a meal to stay the night. The placement did
+    a good deal of the talking.
+  fact: true
+  sources:
+  - s8
+  - s10
+- kind: stat
+  value: 32 rooms
+  label: and 32 baths, on a Sanders Court postcard
+  narration: The motel was called Sanders Court. A postcard from somewhere between 1935 and 1950 advertised 32 rooms
+    and, with some precision, 32 baths.
+  fact: true
+  sources:
+  - s9
+- kind: list
+  title: Promised at Sanders Court
+  items:
+  - Tile baths
+  - Steam heat
+  - A radio in every room
+  narration: The baths were tiled, the heat was steam, and every room was promised a radio.
+  fact: true
+  sources:
+  - s9
+- kind: chapter
+  label: Part 5
+  title: The Road Moves
+  narration: The Road Moves.
+- kind: stat
+  value: About $165,000
+  label: possible sale price around 1954, by his own accounts
+  narration: Around 1954, with Sanders in his early sixties, there was a chance to sell. By his own accounts, the
+    Corbin business could have brought $164,000 or $165,000.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+- kind: text
+  text: Sanders and his wife keep the Corbin business
+  narration: He and his wife turned the offer down.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: date
+  value: 1955 or 1956
+  label: the highway in front of his business is rerouted
+  narration: This was a man who had once put up a sign to bring drivers in from the road. In 1955 or 1956, the road
+    itself was moved.
+  fact: true
+  sources:
+  - s14
+  - s12
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: stat
+  value: 7 miles
+  label: how far west of town the new road ran, by his account
+  narration: The highway that had passed his front door was rerouted. By his account, the new one ran seven miles
+    west of town, which is a long way to read a sign.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+- kind: compare
+  title: The price of waiting
+  items:
+  - value: About $165,000
+    label: the offer he recalled refusing, around 1954
+  - value: $75,000
+    label: the auction price in 1956
+  narration: The auction came in 1956, and the property sold for $75,000. That was less than half the figure he
+    remembered refusing about two years earlier.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s2
+  - s4
+- kind: text
+  text: By his account, the sale barely covered his bills
+  narration: He said he was lucky to get out with enough to pay the bills.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+  - s6
+- kind: chapter
+  label: Part 6
+  title: Starting Again From a 1946 Ford
+  narration: Starting Again From a 1946 Ford.
+- kind: milestones
+  title: What he lost and what he kept
+  items:
+  - value: '1939'
+    label: he begins frying chicken under pressure
+  - value: '1956'
+    label: his Corbin property is sold at auction
+  narration: That brings us back to 1956, and the check for $105. The Corbin property was gone, but he had been
+    frying chicken under pressure since 1939.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s6
+  - s4
+- kind: list
+  title: Packed in the 1946 Ford
+  items:
+  - A pressure cooker
+  - A 50-pound tin of seasoned flour
+  - A blanket
+  narration: By his own account, he set out in a 1946 Ford. In it were a pressure cooker, a 50-pound tin of seasoned
+    flour and a blanket.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: stat
+  value: 4 or 5 cents
+  label: his fee for each chicken a restaurant sold
+  narration: He was going to see restaurant owners, and what he asked of them was small. For every chicken they
+    sold, he wanted a fee of four or five cents.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s4
+- kind: stat
+  value: 2,100 chickens
+  label: sales needed at 5 cents each to match one $105 check
+  narration: The arithmetic was not encouraging. At five cents each, it would take 2,100 chickens to equal that
+    one Social Security check.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s6
+  - s4
+- kind: list
+  title: Before he drove off
+  items:
+  - 'Highway: rerouted'
+  - 'Corbin property: sold'
+  - 'Bills: paid'
+  narration: There is no date to give for the last quiet day before he drove off. What can be said is plain enough.
+    The highway had moved, the bills were paid, and the Ford had not yet left.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s6
+  - s4
+- kind: milestones
+  title: How the work ended
+  items:
+  - value: Age ten
+    label: he loses his job clearing woods
+  - value: Gas lamps
+    label: electricity makes the company obsolete
+  - value: The Depression
+    label: a service station job comes to an end
+  narration: By then, the woods, the lamp company and the service stations had already taught him how work ends,
+    and how to go and find some more.
+  fact: true
+  sources:
+  - s1
+  - s2
+  - s3
+  - s5
+  - s8
+  - s4
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: text
+  text: The cafe with a model motel room inside, 1940
+  narration: Harland Sanders's 1940 cafe had a full-size motel room inside it.
+  fact: true
+  sources:
+  - s8
+  - s10
+  - s18
+  short_only: true
+- kind: date
+  value: '1939'
+  label: fire destroys Sanders's earlier Corbin cafe
+  narration: His previous cafe in Corbin, Kentucky, had been destroyed by fire in 1939.
+  fact: true
+  sources:
+  - s8
+  - s18
+  - s10
+  short_only: true
+- kind: list
+  title: The layout of the 1940 cafe
+  items:
+  - Dining room
+  - Full-size model motel room
+  - Ladies' room
+  narration: In the new one, the model room stood between the dining room and the ladies' room.
+  fact: true
+  sources:
+  - s8
+  - s10
+  - s9
+  short_only: true
+- kind: stat
+  value: 32 rooms
+  label: each promised a radio, on the Sanders Court postcard
+  narration: A postcard for the real motel, Sanders Court, advertised 32 rooms, 32 baths, and a radio in every room.
+  fact: true
+  sources:
+  - s9
+  - s8
+  - s10
+  short_only: true
+- kind: text
+  text: Stop for a meal, see the room, stay the night
+  narration: The model was there to persuade diners to stay the night, and it was placed where they could hardly
+    miss it.
+  fact: true
+  sources:
+  - s8
+  - s10
+  - s18
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

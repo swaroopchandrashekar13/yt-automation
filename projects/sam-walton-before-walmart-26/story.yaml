@@ -1,0 +1,424 @@
+# Exported from Creator OS run run_e5eed86e2b084d88 on 2026-12-21.
+# Fact-check: llm_grounded.
+# Read it before rendering: every factual scene must be supported by the sources it lists.
+# youtube: made_for_kids and altered_content are your answers, per video. Left blank, uploads leave them unset.
+id: sam-walton-before-walmart-26
+channel: the-unseen-years
+title: 'Sam Walton Before Walmart: The Store He Lost in Newport'
+short_title: Why did Sam Walton lose his first store?
+summary: The store in Newport, Arkansas that he built up and lost because of one line in a lease
+ai_disclosure: true
+tags: []
+youtube:
+  made_for_kids: null
+  altered_content: null
+sources:
+- id: s3
+  title: Sam Walton (1918–1992), Encyclopedia of Arkansas
+  url: https://encyclopediaofarkansas.net/entries/samuel-moore-walton-1792/
+  accessed: '2026-12-21'
+- id: s4
+  title: 'How Curiosity and Humility Built the World''s Largest Company: the Sam Walton Story, American Business
+    History Center'
+  url: https://americanbusinesshistory.org/how-curiosity-and-humility-built-the-worlds-largest-company-the-sam-walton-story/
+  accessed: '2026-12-21'
+- id: s1
+  title: 'Sam Walton: Great From the Start, Harvard Business School Working Knowledge'
+  url: https://www.library.hbs.edu/working-knowledge/sam-walton-great-from-the-start
+  accessed: '2026-12-21'
+- id: s5
+  title: Sam and Bud Walton, Historic Missourians, State Historical Society of Missouri
+  url: https://historicmissourians.shsmo.org/historicmissourians/name/w/waltons/
+  accessed: '2026-12-21'
+- id: s2
+  title: 'Excerpts from Sam Walton: Made in America, My Story, Sam Walton''s memoir, excerpted on Substack'
+  url: https://nerookwa.substack.com/p/sam-walton-made-in-america-my-story
+  accessed: '2026-12-21'
+- id: s6
+  title: Sam Walton, Research Starters, EBSCO
+  url: https://www.ebsco.com/research-starters/history/sam-walton/
+  accessed: '2026-12-21'
+- id: s10
+  title: '1945: Sam Walton Buys His First Store, The Walmart Museum'
+  url: https://walmartmuseum.auth.cap-hosting.com/blog/1945__sam_walton_buys_his_first_store
+  accessed: '2026-12-21'
+- id: s7
+  title: Walmart Inc., Encyclopedia of Arkansas
+  url: https://encyclopediaofarkansas.net/entries/walmart-inc-2135/
+  accessed: '2026-12-21'
+- id: s8
+  title: Historic Walking Tour of Downtown Newport, Jackson County history site
+  url: https://jacksonhistory.net/wp-content/uploads/2018/03/Historic-Walking-Tour-of-Newport.pdf
+  accessed: '2026-12-21'
+- id: s9
+  title: 'Tourism: Sam Walton''s First Store Memorial, City of Newport, Arkansas'
+  url: https://www.newportarcity.org/tourism
+  accessed: '2026-12-21'
+scenes:
+- kind: stat
+  value: 5 years
+  label: Sam Walton's first lease term, with no option to renew
+  narration: In 1950, when the first five years of his lease ran out, Sam Walton was thirty-two. He had no option
+    to renew it.
+  fact: true
+  sources:
+  - s3
+  - s4
+  - s1
+  - s5
+  - s2
+- kind: text
+  text: 'Walton''s own verdict: the low point of his business life'
+  narration: He had built a small-town variety store into a leader, and now he had to give it up. Years later, the
+    man who became famous for Walmart called this the low point of his business life.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s6
+  - s10
+- kind: chapter
+  label: Part 1
+  title: '1918 to 1940: Routes and a Degree'
+  narration: '1918 to 1940: Routes and a Degree.'
+- kind: date
+  value: March 29, 1918
+  label: Sam Walton is born in Kingfisher, Oklahoma
+  narration: Walton's story starts in Kingfisher, Oklahoma, where he was born on March 29, 1918. By about the age
+    of seven or eight, he was selling magazine subscriptions.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: list
+  title: Sam Walton's early selling work
+  items:
+  - Magazine subscriptions as a child
+  - Newspaper routes to help pay for college
+  narration: Selling didn't stop with childhood. Later came newspaper routes, and the money from them helped pay
+    his way through college.
+  fact: true
+  sources:
+  - s3
+  - s4
+- kind: date
+  value: '1940'
+  label: a management trainee at J.C. Penney
+  narration: In 1940 he graduated from the University of Missouri and went to Des Moines. There he became a management
+    trainee at a J.C. Penney store.
+  fact: true
+  sources:
+  - s5
+  - s6
+  - s4
+- kind: stat
+  value: $75 or $85
+  label: reported monthly salary as a J.C. Penney trainee
+  narration: The pay was modest, reported as somewhere between seventy-five and eighty-five dollars a month. It
+    was, however, a place to learn how a store was run.
+  fact: true
+  sources:
+  - s5
+  - s6
+  - s4
+- kind: chapter
+  label: Part 2
+  title: '1945: A $25,000 Bet on Front Street'
+  narration: '1945: A $25,000 Bet on Front Street.'
+- kind: date
+  value: '1945'
+  label: Walton, 27, buys a Ben Franklin store franchise
+  narration: By 1945 Walton was twenty-seven and ready for a store of his own. He bought a Ben Franklin variety
+    store franchise in Newport, Arkansas, from a company called Butler Brothers.
+  fact: true
+  sources:
+  - s1
+  - s5
+- kind: compare
+  title: Financing the store
+  items:
+  - value: $25,000
+    label: price of the franchise
+  - value: $20,000
+    label: put up by father-in-law L.S. Robson
+  narration: The price was twenty-five thousand dollars. Twenty thousand of it came from his father-in-law, L.S.
+    Robson. Walton paid that back within about thirty months.
+  fact: true
+  sources:
+  - s1
+  - s5
+  - s7
+- kind: date
+  value: Sept. 1, 1945
+  label: the store opens under Walton on Front Street
+  narration: On September 1, 1945, the store opened under its new owner. It offered about five thousand square feet
+    at 320 to 322 Front Street, in downtown Newport.
+  fact: true
+  sources:
+  - s3
+  - s1
+  - s4
+  - s8
+- kind: text
+  text: 'After the deal closed: the store was a poor performer'
+  narration: Then came the awkward discovery. By Walton's own account, he learned only after closing the deal that
+    he had bought a poor performer.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: compare
+  title: Annual sales across Front Street
+  items:
+  - value: About $72,000
+    label: Walton's Ben Franklin store
+  - value: About $150,000
+    label: the rival Sterling store
+  narration: His store sold about seventy-two thousand dollars' worth of goods a year. The Sterling store, directly
+    across the street, sold about a hundred and fifty thousand.
+  fact: true
+  sources:
+  - s1
+  - s4
+- kind: stat
+  value: 5% of sales
+  label: rent under the lease, very high for a variety store
+  narration: There was also the rent. The lease charged five percent of sales, which was considered very high for
+    a variety store. The more the store sold, the more the rent came to.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: chapter
+  label: Part 3
+  title: '1945 to 1950: The Store Across the Way'
+  narration: '1945 to 1950: The Store Across the Way.'
+- kind: text
+  text: '5-year goal: best, most profitable variety store in Arkansas'
+  narration: Walton's answer to all this was a deadline. Within five years, he meant to make his Newport store the
+    best and most profitable variety store in Arkansas.
+  fact: true
+  sources:
+  - s2
+- kind: list
+  title: The rivalry, side by side
+  items:
+  - Walton's Ben Franklin store
+  - John Dunham's Sterling store
+  narration: That meant paying attention to the neighbors. The Sterling store was run by John Dunham, and Helen
+    Walton recalled that Walton kept a close watch on this competitor.
+  fact: true
+  sources:
+  - s1
+- kind: text
+  text: A departing Kroger left Dunham room to expand
+  narration: Watching was only part of it. When a Kroger store prepared to leave its space, there was a chance Dunham
+    might expand into it.
+  fact: true
+  sources:
+  - s1
+- kind: milestones
+  title: Blocking a rival's expansion
+  items:
+  - value: The lease
+    label: Walton takes over the Kroger space
+  - value: Eagle Store
+    label: his small department store opens there
+  narration: Walton took over that lease himself. In the space he opened a small department store, called the Eagle
+    Store, and Dunham's expansion was blocked.
+  fact: true
+  sources:
+  - s1
+- kind: compare
+  title: Ben Franklin annual sales
+  items:
+  - value: About $72,000
+    label: the poor performer Walton bought
+  - value: About $250,000
+    label: by its fifth year under Walton
+  narration: Meanwhile the Ben Franklin grew. A store that had been selling about seventy-two thousand dollars a
+    year was selling about two hundred and fifty thousand by its fifth year.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s2
+- kind: stat
+  value: $30,000–40,000
+  label: approximate annual profit by the fifth year
+  narration: It was also making money, with an annual profit of about thirty to forty thousand dollars.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s4
+- kind: stat
+  value: No. 1
+  label: in sales and profits in a six-state region by 1950
+  narration: By 1950 it led its Butler Brothers region in both sales and profits. That region covered six states,
+    which is a fair distance beyond the other side of Front Street.
+  fact: true
+  sources:
+  - s6
+  - s10
+- kind: chapter
+  label: Part 4
+  title: '1950: The Missing Line in the Lease'
+  narration: '1950: The Missing Line in the Lease.'
+- kind: text
+  text: 'Missing from the lease: an option to renew'
+  narration: And in that same stretch, the first five years of the lease came to an end. By Walton's own account,
+    he had failed to include a clause giving him the option to renew.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s4
+- kind: text
+  text: Landlord P.K. Holmes refused to renew at any price
+  narration: So the decision belonged to the landlord, P.K. Holmes, who owned a department store. Holmes refused
+    to renew at any price, and wanted the location for his son.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s3
+- kind: stat
+  value: $50,000
+  label: paid by Holmes for the inventory and fixtures
+  narration: Moving might have saved the business, but there was nowhere else in town to put it. Walton sold the
+    inventory and fixtures to Holmes for fifty thousand dollars.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s2
+- kind: text
+  text: Five years of building, and the store was gone
+  narration: He considered the price fair. The store he had spent five years building, though, was no longer his.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s2
+- kind: chapter
+  label: Part 5
+  title: '1969: Back to Newport'
+  narration: '1969: Back to Newport.'
+- kind: date
+  value: '1969'
+  label: Walton returns to Newport with Wal-Mart No. 18
+  narration: Newport had not seen the last of him. In 1969 Walton returned as a merchant, this time with Wal-Mart
+    Number 18.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: text
+  text: 'Walton''s account: shoppers left the landlord''s son''s store'
+  narration: By his account, the store belonging to the landlord's son lost out, as customers voted with their feet.
+  fact: true
+  sources:
+  - s1
+  - s6
+- kind: list
+  title: Traces of the first store
+  items:
+  - 'Bill of sale: given to the Walmart Museum'
+  - 'Memorial: corner of Front and Hazel'
+  narration: The Holmes family later gave the bill of sale for that first store to the Walmart Museum. In Newport,
+    a memorial to the store now stands at the corner of Front and Hazel streets.
+  fact: true
+  sources:
+  - s10
+  - s9
+- kind: stat
+  value: About $250,000
+  label: annual sales in the fifth year, with Walton still owner
+  narration: But go back to the fifth year, before the lease ran out. The doors on Front Street are open, sales
+    are about two hundred and fifty thousand dollars, and the store is still Walton's.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s4
+  - s6
+  - s10
+- kind: milestones
+  title: What Walton built
+  items:
+  - value: At purchase
+    label: a poor store, mostly borrowed money
+  - value: By 1950
+    label: the leader of a six-state region
+  narration: Those years had already shown that a poor store, bought with mostly borrowed money, could be built
+    into the leader of a six-state region.
+  fact: true
+  sources:
+  - s1
+  - s4
+  - s6
+  - s10
+- kind: end
+  narration: The years nobody saw are usually the ones that mattered. This was The Unseen Years. Every source is
+    in the description.
+- kind: stat
+  value: 6 states
+  label: in the region Walton's store led before he lost it
+  narration: His store led a six-state region. He still had to give it up.
+  fact: true
+  sources:
+  - s6
+  - s10
+  - s1
+  - s3
+  short_only: true
+- kind: text
+  text: His lease had no option to renew after five years
+  narration: By Sam Walton's own account, his lease had no clause giving him an option to renew after five years.
+  fact: true
+  sources:
+  - s2
+  - s1
+  - s4
+  - s6
+  - s3
+  short_only: true
+- kind: list
+  title: Landlord P.K. Holmes
+  items:
+  - Refused to renew at any price
+  - Wanted the location for his son
+  narration: The landlord, P.K. Holmes, refused to renew at any price and wanted the location for his son.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s3
+  - s2
+  short_only: true
+- kind: text
+  text: No other place in town to move the store
+  narration: With nowhere else in town to go, Walton sold Holmes the inventory and fixtures.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s2
+  - s4
+  short_only: true
+- kind: stat
+  value: $50,000
+  label: sale price of inventory and fixtures, fair to Walton
+  narration: The price was fifty thousand dollars, which Walton considered fair. The missing clause had cost him
+    the store.
+  fact: true
+  sources:
+  - s1
+  - s6
+  - s2
+  - s10
+  short_only: true
+- kind: end
+  short_only: true
+  narration: The full story is on The Unseen Years.

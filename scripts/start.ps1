@@ -27,7 +27,7 @@ if (-not (Test-Path $VenvPy)) {
 
 if ($WithCreatorOs) {
     if (-not $CreatorOsPath) {
-        $CreatorOsPath = Join-Path (Split-Path -Parent $Root) "ai-creator-os"
+        $CreatorOsPath = Join-Path $Root "creator-os"
         $local = Join-Path $Root "studio.env"
         if (Test-Path $local) {
             $line = Get-Content $local | Where-Object { $_ -like "CREATOR_OS_HOME=*" } | Select-Object -First 1

@@ -1,0 +1,307 @@
+{
+  "slug": "vajont-two-clocks",
+  "title": "Vajont Dam Held. What Did the Scale Model Miss?",
+  "thumbnail_text": "IT HELD",
+  "summary": "Why a model valley needs a different clock. A scale calculation tests what the Vajont experiment could tell us about the wave that reached Longarone.",
+  "sources": {
+    "study": {
+      "title": "3D WCSPH modelling of landslide-water dynamics during 1963 Vajont disaster",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11554770/",
+      "locator": "Historical account and physical tests, references 6–10"
+    },
+    "crest": {
+      "title": "3D simulation of Vajont disaster, Part 2",
+      "url": "https://re.public.polimi.it/retrieve/da280ad8-07d7-4e4d-b0c5-7e7a43b3a5ae/11311-1155860_Cremonesi.pdf#page=5",
+      "locator": "Reservoir and crest elevations, p. 5"
+    },
+    "case": {
+      "title": "Association of State Dam Safety Officials",
+      "url": "https://damfailures.org/case-study/vajont-dam-italy-1963",
+      "locator": "Incident description and lessons learned"
+    }
+  },
+  "experiment": {
+    "scale": 200,
+    "crest_m": 725,
+    "reference_m": 700,
+    "trial_s": 120,
+    "event_s": [
+      20,
+      25
+    ]
+  },
+  "conclusion": "The apparatus took slide timing as an input. A scaled stopwatch explains the consequence of an assumed duration. It cannot reconstruct inundation.",
+  "scenes": [
+    {
+      "section": "The spare height",
+      "source": "case",
+      "text": "The dam is still there. So how did a wave reach the town on the other side? At the Vajont reservoir in northern Italy, the answer starts with a gap you could measure with a school ruler.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "arch",
+        "label": "The dam is still there.",
+        "shots": [
+          "valley",
+          "spill",
+          "lab"
+        ],
+        "opening": true
+      }
+    },
+    {
+      "section": "The spare height",
+      "source": "crest",
+      "text": "Put a pencil on the top edge of the dam. That line sits seven hundred and twenty five metres above sea level. Now draw a second line at seven hundred metres. That's close to where the lake stood on the night of the disaster.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "level",
+        "label": "Two elevations",
+        "shots": [
+          "valley",
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "The spare height",
+      "source": "study",
+      "text": "Subtract those elevations and you get twenty five metres. Engineers call that gap freeboard. The water was actually a little higher than our lower mark, so the real gap was slightly smaller. Keep that distinction in mind.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "ruler",
+        "label": "Space above the lake",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "Inside the experiment",
+      "source": "study",
+      "text": "Three years earlier, in November nineteen sixty, rock had already fallen into the reservoir. A wave struck the upstream face of the dam. So the possibility of a wave was already very real.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "archive",
+        "label": "The first warning",
+        "note": "4 NOV 1960   /   Earlier rockfall",
+        "shots": [
+          "valley",
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "Inside the experiment",
+      "source": "study",
+      "text": "Researchers built a physical model of the valley. Every two hundred metres of the real landscape became one metre on the model. What happens to our gap when you shrink the valley that far?",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "bench",
+        "label": "A valley on a bench",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "Inside the experiment",
+      "source": "study",
+      "text": "Divide twenty five metres by two hundred. That's an eighth of a metre. On a ruler, it's twelve and a half centimetres. That's all the space between the water and the top of the wall in our scaled example.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "scale",
+        "label": "A ruler check",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "Inside the experiment",
+      "source": "study",
+      "text": "Here's a detail worth stopping for in the published account. A mechanical system controlled how the material went into the water. The time the slide took was an input to the experiment. The model could show how the water responded to that choice.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "archive",
+        "label": "What the machine controlled",
+        "note": "MECHANICAL INPUT   /   Slide duration",
+        "shots": [
+          "lab",
+          "dial"
+        ]
+      }
+    },
+    {
+      "section": "Two clocks",
+      "source": "study",
+      "text": "A ruler scales distance. A stopwatch works differently. Imagine a drop of water falling under gravity. Double the time it falls and it travels four times as far, if we ignore air resistance. Time scales with the square root of distance.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "time",
+        "label": "How fast is the model?",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "Two clocks",
+      "source": "study",
+      "text": "The researchers used a scaling rule called Froude similarity. Under that rule our model clock needs the square root of two hundred. That's about fourteen. Fourteen seconds in the valley play out in roughly one second on the bench.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "clocks",
+        "label": "Same gravity, different clocks",
+        "shots": [
+          "lab",
+          "dial"
+        ]
+      }
+    },
+    {
+      "section": "Two clocks",
+      "source": "study",
+      "text": "Let's pick two minutes as a thought experiment. That's our example, not a measured setting from a particular test. Divide a hundred and twenty seconds by fourteen point one four. The model gets about eight and a half seconds.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "trial",
+        "label": "An illustrative trial",
+        "shots": [
+          "lab",
+          "dial"
+        ]
+      }
+    },
+    {
+      "section": "Two clocks",
+      "source": "study",
+      "text": "Now use the estimate from seismic recordings. On October ninth, nineteen sixty three, the slide took roughly twenty to twenty five seconds. At model scale that gives us just one point four to one point eight seconds.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "event",
+        "label": "The seismic estimate",
+        "shots": [
+          "lab",
+          "dial"
+        ]
+      }
+    },
+    {
+      "section": "Two clocks",
+      "source": "study",
+      "text": "Watch the two markers move the same distance. Before the slower one is even a quarter of the way across, the faster one has finished. Both obey the same scaling rule. We changed the time we gave the slide.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "race",
+        "label": "Equal travel, different times",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "The limit of the test",
+      "source": "study",
+      "text": "When the mountainside entered the lake, water rushed up the opposite slope. Another wave crossed the dam and swept down the gorge toward Longarone. The height water reached on the hillside and its depth over the dam are different measurements.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "surge",
+        "label": "Two paths for the water",
+        "shots": [
+          "lab",
+          "spill"
+        ]
+      }
+    },
+    {
+      "section": "The limit of the test",
+      "source": "case",
+      "text": "The arch remained standing. Downstream, entire streets were gone. Looking only at the concrete would miss the failure that mattered most to the people living below it.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "arch",
+        "label": "What survived",
+        "shots": [
+          "valley"
+        ]
+      }
+    },
+    {
+      "section": "The limit of the test",
+      "source": "study",
+      "text": "Our two clocks cannot tell us how high the wave went. We would need the shape of the valley, the way the rock broke apart and the path it took through the water. The timing comparison alone cannot tell us which lake level would have been safe.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "limits",
+        "label": "What the clocks leave out",
+        "shots": [
+          "lab"
+        ]
+      }
+    },
+    {
+      "section": "The limit of the test",
+      "source": "study",
+      "text": "Here is the question I'd take back to the laboratory. Which numbers did the experiment give us, and which numbers did we have to give it first? At Vajont, the stopwatch belongs on the second list.",
+      "visual": {
+        "type": "scale_lab",
+        "mode": "archive",
+        "label": "The question to ask",
+        "note": "OBSERVED OUTPUT   /   Water response",
+        "shots": [
+          "lab",
+          "dial"
+        ]
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "title": "How Much Room Was Left Above Vajont Lake?",
+      "lines": [
+        "How big is a twenty five metre gap on this model?",
+        "Just twelve and a half centimetres.",
+        "The valley was built at one two hundredth scale. Divide the height by two hundred and you can mark it on a ruler.",
+        "That's the approximate room a wave had before it crossed the wall."
+      ],
+      "shots": [
+        2,
+        5,
+        4,
+        1
+      ]
+    },
+    {
+      "title": "Why a Miniature Landslide Needs a Different Clock",
+      "lines": [
+        "Shrink a valley two hundred times. Should the clock run two hundred times faster?",
+        "Only about fourteen times faster for this gravity driven model.",
+        "The trick is the square root of two hundred. A twenty second slide plays out in just over a second on the bench.",
+        "Subscribe for the next engineering puzzle."
+      ],
+      "shots": [
+        4,
+        8,
+        10,
+        7
+      ]
+    },
+    {
+      "title": "What Did the Vajont Experiment Actually Measure?",
+      "lines": [
+        "Which did the machine control, the wave or the slide?",
+        "The slide. A mechanism set the material in motion.",
+        "That choice shaped the wave the researchers saw. It couldn't tell them how fast a real mountain would move.",
+        "The full investigation compares the two clocks."
+      ],
+      "shots": [
+        6,
+        11,
+        12,
+        8
+      ]
+    }
+  ],
+  "cover_art": "vajont-art",
+  "alternate": "TOO SLOW?"
+}
